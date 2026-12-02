@@ -25,6 +25,16 @@ No cloning first. In Claude Code:
 
 Then type `/resume-story:resume-story setup` in any folder. It asks where the app may go (`~/resume-story` unless you name another folder), fetches it, installs it, starts it, switches on agent mode and asks for your CV. On Claude Code 2.1.275 or later the two lines can be one: `/plugin install resume-story --marketplace kishlayakumar/resume-story`.
 
+### With the skills installer
+
+For Codex, Cursor, Copilot, Claude Code and the other agents the [`skills`](https://github.com/vercel-labs/skills) installer knows:
+
+```bash
+npx skills add kishlayakumar/resume-story
+```
+
+It asks which agents to install to. One copy in `.agents/skills` serves every agent that reads that folder (Codex, Cursor, Copilot and more), and it is always included. Agents that keep skills in a folder of their own, Claude Code among them, are in the list below it: tick the ones you use, or name one in the command, for example `npx skills add kishlayakumar/resume-story -a claude-code`. Then ask your agent to *"set up Resume Story"*; it fetches the app and carries on as above.
+
 ### With any coding agent
 
 ```bash
