@@ -149,6 +149,22 @@ def test_the_manual_sets_rules_for_the_user_s_machine_before_anything_runs() -> 
     assert "docker compose down" in undo and "`data_dir`" in undo
 
 
+def test_the_plugin_has_an_icon_a_directory_accepts() -> None:
+    """A square PNG, 512 to 2048 px on each side and under 2 MB, where it is looked for."""
+    icon = _plugin_dir() / ".claude-plugin/icon.png"
+    data = icon.read_bytes()
+
+    assert data[:8] == b"\x89PNG\r\n\x1a\n" and data[12:16] == b"IHDR"
+    width = int.from_bytes(data[16:20], "big")
+    height = int.from_bytes(data[20:24], "big")
+    assert width == height
+    assert 512 <= width <= 2048
+    assert len(data) < 2 * 1024 * 1024
+    # It is the app's own mark, in the app's own blue and ink.
+    mark = (ROOT / "apps/frontend/app/icon.svg").read_text(encoding="utf-8")
+    assert "#2b4acb" in mark and "#141c28" in mark
+
+
 def test_the_app_s_address_is_read_before_the_health_check() -> None:
     """A second session on a machine whose ports were moved must not check :3000."""
     manual = _manual()
