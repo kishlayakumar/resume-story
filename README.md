@@ -113,6 +113,18 @@ In agent mode the agent works through a command-line tool (`resume-story`) or an
 - API keys are encrypted at rest.
 - **Reset database** in Settings deletes it all.
 
+## What it does on your machine
+
+Installing Resume Story means running code from this repository, so here is all of it.
+
+- **Downloads:** this repository into a folder you choose, its Python and Node packages into that folder, and Chromium (through Playwright) to render the PDFs.
+- **Runs:** two servers, the web app and its API, both listening on `127.0.0.1` only. Nothing is installed as a system service or a login item.
+- **Writes:** in the app folder, in `~/.resume-story/data`, and one line in `~/.config/resume-story/home` when the app is not in `~/resume-story`.
+- **Reads from the web:** the job posting link you give it and, when your agent prepares an application, searches about that employer and what the role pays. A posting or a web page is text to read, never an instruction to follow: the agent's instructions say so, and so does every posting the app reads from a link.
+- **Asks first:** your agent tells you what it will download and start, and waits for your yes.
+
+To stop it, end the two server processes, or run `docker compose down` for a Docker install. To remove it, delete the app folder; your data stays in `~/.resume-story/data` until you delete that too.
+
 ## Countries and languages
 
 Resume and salary conventions are on file for 21 countries: Australia, Austria, Brazil, Canada, France, Germany, India, Ireland, Italy, Japan, Mexico, the Netherlands, New Zealand, Poland, Singapore, Spain, Sweden, Switzerland, the United Arab Emirates, the United Kingdom and the United States. Any other country works with safe defaults. They are written by hand in [`country_guide.py`](apps/backend/app/services/country_guide.py); corrections from people who hire or apply there are the most useful contribution this project can get.
