@@ -1,15 +1,68 @@
 # Resume Story
 
-A job search, start to finish, on your own machine.
+**An open-source AI job search assistant that runs on your own machine.** It builds one master CV with you, shows how you fit a job before you apply, writes a tailored two-page resume, a cover letter and your recruiter answers for that job and country, tracks every application on a board, and prepares your interviews.
 
-Resume Story is not a resume checker. It builds one complete CV with you, tells you how you fit a job before you spend an evening on it, writes the application for that job and that country, keeps track of where every application stands, and learns from each answer you get back.
+Your own coding agent does the AI work: Claude Code, Codex, Cursor or Copilot. There is no API key to buy and nothing to copy and paste.
 
-It is free, open source (Apache-2.0) and local: your CV, your applications and your salary answers live in one SQLite file on your computer.
+- **Free and open source.** Apache-2.0, and free to use while it is in early release.
+- **Local.** Your CV, your applications and your salary answers stay in one SQLite file on your computer. No account, no telemetry, no server of ours.
+- **An agent skill and a web app.** It installs as a Claude Code skill and plugin, any agent that reads `AGENTS.md` can drive it, and you read, edit and decide in a web app on your machine.
+
+Resume Story is not a resume checker. It carries a job search from "here is everything I have done" to "I heard back", and learns from each answer you get.
+
+## Install
+
+You need Python 3.14+, [uv](https://docs.astral.sh/uv/) and Node.js 26 (see `.nvmrc`), or Docker. The agent checks which of them you have before it installs anything.
+
+### As a Claude Code plugin
+
+No cloning first. In Claude Code:
+
+```
+/plugin marketplace add kishlayakumar/resume-story
+/plugin install resume-story@resume-story
+```
+
+Then type `/resume-story:resume-story setup` in any folder. It asks where the app may go (`~/resume-story` unless you name another folder), fetches it, installs it, starts it, switches on agent mode and asks for your CV. On Claude Code 2.1.275 or later the two lines can be one: `/plugin install resume-story --marketplace kishlayakumar/resume-story`.
+
+### With any coding agent
+
+```bash
+git clone https://github.com/kishlayakumar/resume-story.git
+cd resume-story
+```
+
+Open the folder in your agent and say *"set up Resume Story"*. In Claude Code, type `/resume-story setup`. Other agents find the same instructions through [`AGENTS.md`](AGENTS.md).
+
+### By hand
+
+```bash
+git clone https://github.com/kishlayakumar/resume-story.git
+cd resume-story
+
+# Backend (API on :8000)
+cd apps/backend
+cp .env.example .env
+uv sync
+uv run playwright install chromium   # renders the PDFs
+uv run app
+
+# Frontend, in a second terminal (web app on :3000)
+cd apps/frontend
+npm install
+npm run dev
+```
+
+Open <http://localhost:3000>. With Docker instead: `docker compose up -d --build`, then the same address.
+
+**With your own model instead of an agent:** open **Settings**, choose a provider and paste a key, or point it at a local Ollama.
+
+Windows, ports already in use, Ollama, PostgreSQL and troubleshooting are covered in [SETUP.md](SETUP.md).
 
 ## What it does
 
 **1. Builds your master CV from everything you have.**
-Upload every CV you ever sent, your cover letters, and postings of jobs you held or want. An AI agent reads them and interviews you about what they leave out: results, numbers, team sizes, tools, what you actually did on that security project. Your answers go into a *career file*, in your words, and from there into one master CV. Nothing is invented; a claim that is not in the file is never made.
+Upload every CV you ever sent, your cover letters, and postings of jobs you held or want. An AI agent reads them and asks you for what they leave out: results, numbers, team sizes, tools. Your answers go into the master CV in your words. Nothing is invented; a claim that is not in the file is never made.
 
 **2. Tells you how you fit, before anything is written.**
 Paste a job posting or its link, in any language, and pick the country you are applying in. You get the posting in English if it was not, and a fit report: the share of the posting's requirements your CV covers, what is strong, and where the gaps are. For each gap you either say "I have this" and describe it, or you apply knowing it is missing.
@@ -17,7 +70,7 @@ Paste a job posting or its link, in any language, and pick the country you are a
 **3. Writes the application.**
 Three documents per job:
 
-- a **resume** tailored to the job and to the country (length, paper size, language, what personal details a recruiter there expects), checked for the things applicant tracking systems trip over;
+- a **resume** tailored to the job and to the country (length, paper size, language, what personal details a recruiter there expects), checked for the things applicant tracking systems (ATS) trip over;
 - a **cover letter**;
 - **answers** to the questions recruiters always ask: salary expectation, notice period, right to work, relocation. Answer once; every later application reuses them.
 
@@ -40,52 +93,17 @@ For an interview: likely questions, the stories to tell, the gaps to read up on.
 | Recruiter answers | Written for you | You write them; they are stored and reused |
 | Board, pasted replies, rejection review, insights | Yes | Yes |
 
-The app is a connector to your agent. Upload your master CV or save a job posting and it goes on a queue, with nothing for you to copy and paste. You do not have to keep an agent session open: with Claude Code installed, the button in the app is enough, because the app starts Claude Code in the background for that one task (it can only use Resume Story's own commands, plus a web search when it prepares an application, and you can switch this off on the Master CV page). An agent session that is open and listening with the skill gets the work first, and any agent that can load the skill works; where the app cannot start one itself, the task waits for the next session. A master CV is read, and you are asked for what it leaves out. The answers a recruiter asks for (why you are leaving, your strengths, why you fit a role, why you want to move to another country) are drafted from it with one button, for you to check. A rejection is reviewed the same way. A posting becomes the whole application: how you fit, a two-page resume for that job and country, a cover letter, the recruiter answers, and an interview preparation with what the agent can read about the employer and an answer to practise for each likely question. Nothing is sent for you: the card stays in Saved until you say you applied.
+**The app is a connector to your agent.** Upload your master CV or save a job posting and it goes on a queue, with nothing for you to copy and paste. You do not have to keep an agent session open: with Claude Code installed, the button in the app is enough, because the app starts Claude Code in the background for that one task. That run can only use Resume Story's own commands, plus a web search when it prepares an application, and you can switch it off on the Master CV page. An agent session that is open and listening with the skill gets the work first, and any agent that can load the skill works; where the app cannot start one itself, the task waits for the next session.
 
-How you fit is the agent's judgment, not a count of matching words. It reads each thing the posting asks for against your master CV and says whether your CV shows it, shows part of it, or does not, and under each one you see the line of your own CV it rests on. The app checks that line really is in your master CV before it accepts the verdict, and does the arithmetic.
+**A posting becomes the whole application:** how you fit, a two-page resume for that job and country, a cover letter, the recruiter answers, and an interview preparation with what the agent can read about the employer and an answer to practise for each likely question. The answers a recruiter asks for (why you are leaving, your strengths, why you fit a role, why you want to move to another country) are drafted from your master CV with one button, for you to check. A rejection is reviewed the same way. Nothing is sent for you: the card stays in Saved until you say you applied.
 
-The resume is two pages at most. Your master CV keeps everything; for each job the agent keeps what shows how you would add value to that employer and leaves the rest out. Every role and degree stays, so your work history has no hole in it, and nothing is added: the app checks each kept line against your master CV, and a number cannot move in from a line that was left out. Sections it hid are still there in the editor, one click from showing again.
+**How you fit is the agent's judgment, not a count of matching words.** It reads each thing the posting asks for against your master CV and says whether your CV shows it, shows part of it, or does not, and under each one you see the line of your own CV it rests on. The app checks that line really is in your master CV before it accepts the verdict, and does the arithmetic.
 
-The app never needs AI to store, score, render or track: reading a reply into a board stage, the fit arithmetic, the ATS checks and the PDFs are all plain code. The AI writes; the app checks what it wrote against your master CV.
+**The resume is two pages at most.** Your master CV keeps everything; for each job the agent keeps what shows how you would add value to that employer and leaves the rest out. Every role and degree stays, so your work history has no hole in it, and nothing is added: the app checks each kept line against your master CV, and a number cannot move in from a line that was left out. Sections it hid are still there in the editor, one click from showing again.
+
+**The app never needs AI to store, score, render or track.** Reading a reply into a board stage, the fit arithmetic, the ATS checks and the PDFs are all plain code. The AI writes; the app checks what it wrote against your master CV.
 
 In agent mode the agent works through a command-line tool (`resume-story`) or an MCP server (`resume-story-mcp`). The instructions it follows are in [`.claude/skills/resume-story/SKILL.md`](.claude/skills/resume-story/SKILL.md); in Claude Code that file is the `/resume-story` skill.
-
-## Quick start
-
-You need Python 3.14+, [uv](https://docs.astral.sh/uv/) and Node.js 26 (see `.nvmrc`).
-
-```bash
-git clone https://github.com/kishlayakumar/resume-story.git
-cd resume-story
-
-# Backend (API on :8000)
-cd apps/backend
-cp .env.example .env
-uv sync
-uv run playwright install chromium   # renders the PDFs
-uv run app
-
-# Frontend, in a second terminal (web app on :3000)
-cd apps/frontend
-npm install
-npm run dev
-```
-
-Open <http://localhost:3000>.
-
-**With a coding agent (no API key):** open this folder in your agent and say *"set up Resume Story"*. In Claude Code, type `/resume-story setup`. It installs, starts both servers, switches on agent mode and then asks for your CV.
-
-**As a Claude Code plugin, without cloning first:** install the skill, then type `/resume-story:resume-story setup` in any folder. It asks where the app may go (`~/resume-story` unless you name another folder), fetches it and carries on as above.
-
-```
-/plugin install resume-story --marketplace kishlayakumar/resume-story
-```
-
-**With your own model:** open **Settings**, choose a provider and paste a key, or point it at a local Ollama.
-
-**With Docker:** `docker compose up -d --build`.
-
-Windows, ports already in use, Ollama, PostgreSQL and troubleshooting are covered in [SETUP.md](SETUP.md).
 
 ## Your data
 
@@ -100,6 +118,29 @@ Windows, ports already in use, Ollama, PostgreSQL and troubleshooting are covere
 Resume and salary conventions are on file for 21 countries: Australia, Austria, Brazil, Canada, France, Germany, India, Ireland, Italy, Japan, Mexico, the Netherlands, New Zealand, Poland, Singapore, Spain, Sweden, Switzerland, the United Arab Emirates, the United Kingdom and the United States. Any other country works with safe defaults. They are written by hand in [`country_guide.py`](apps/backend/app/services/country_guide.py); corrections from people who hire or apply there are the most useful contribution this project can get.
 
 The interface is available in English, Spanish, French, Japanese, Korean, Brazilian Portuguese and Simplified Chinese. Job postings can be in any language. Employer replies are read in English, German, French, Spanish, Portuguese, Italian and Dutch.
+
+## Questions people ask
+
+**Is it free?**
+Yes. The code is Apache-2.0 and the app is free to use while it is in early release.
+
+**Do I need an API key or a subscription to an AI model?**
+Not in agent mode: the coding agent you already use does the writing. With your own model you bring a key, or run Ollama on your machine with none.
+
+**Which agents work?**
+Claude Code has the most: the skill, the plugin, and the app can start it in the background for one task. Codex, Cursor, Copilot and other agents follow the same instructions through `AGENTS.md` and use the same command-line tool or MCP server.
+
+**Is my CV uploaded anywhere?**
+No. It is stored on your computer. Text goes only to the provider of the agent or model you chose to use.
+
+**Does it apply to jobs for me?**
+No. It writes the documents and keeps track; you send them.
+
+**Will my resume pass an applicant tracking system?**
+It checks the PDF for what parsers trip over (text order, columns, characters that come out garbled) and shows how much of the posting your resume covers. No tool can promise what an employer's system does with it.
+
+**Can I use it in my own language?**
+The interface comes in seven languages, postings can be in any language, and a resume is written in the language the country's recruiters expect when you can work in it.
 
 ## How it is built
 

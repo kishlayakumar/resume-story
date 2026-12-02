@@ -12,7 +12,29 @@
       "source": "./.claude/skills/resume-story",
       "description": "Run a job search with your own coding agent and no API key: one master CV, then for each job a fit report, a two-page resume, a cover letter and recruiter answers, tracked on a board. Installs and drives the Resume Story app on your machine.",
       "category": "productivity",
-      "homepage": "https://github.com/kishlayakumar/resume-story"
+      "homepage": "https://github.com/kishlayakumar/resume-story",
+      "tags": [
+        "resume",
+        "cv",
+        "resume-builder",
+        "job-search",
+        "job-application",
+        "cover-letter",
+        "interview",
+        "ats",
+        "career"
+      ],
+      "keywords": [
+        "resume",
+        "cv",
+        "resume-builder",
+        "job-search",
+        "job-application",
+        "cover-letter",
+        "interview",
+        "ats",
+        "career"
+      ]
     }
   ]
 }
