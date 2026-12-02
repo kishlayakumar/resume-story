@@ -10,6 +10,10 @@ Your own coding agent does the AI work: Claude Code, Codex, Cursor or Copilot. T
 
 Resume Story is not a resume checker. It carries a job search from "here is everything I have done" to "I heard back", and learns from each answer you get.
 
+![How you fit one job: each thing the posting asks for, with the line of your own CV behind it](assets/screenshots/fit-report.webp)
+
+*How you fit one job, before anything is written. The screenshots show sample data.*
+
 ## Install
 
 You need Python 3.14+, [uv](https://docs.astral.sh/uv/) and Node.js 26 (see `.nvmrc`), or Docker. The agent checks which of them you have before it installs anything.
@@ -86,8 +90,12 @@ Three documents per job:
 
 The writing rule is "AI-assisted, not AI-written": it starts from your own sentences, keeps every fact and number, and avoids the phrases that make a recruiter stop reading.
 
+![The resume editor: the layout recommended for the country on the left, the resume on the right](assets/screenshots/resume.webp)
+
 **4. Tracks every application.**
 A board with seven stages, from Saved to Accepted or Rejected. A job lands in Saved when you add it and moves to Applied when its resume is written. When the employer writes back, paste the email: a rejection, an interview invitation, an offer or a recruiter's question moves the card on its own, in seven languages, and shows you the sentence that decided it. Every card keeps a timeline of replies, notes and moves.
+
+![The board: one card per application, in the stage it has reached](assets/screenshots/board.webp)
 
 **5. Learns from the answers.**
 For an interview: likely questions, the stories to tell, the gaps to read up on. For a rejection: where it ended (on the resume, after first contact, after an interview, at the offer), what that stage says to work on, and what you decide to change. The home page adds it up: your reply rate, the stage most rejections end at, and the requirements several postings ask for that your CV still lacks.
