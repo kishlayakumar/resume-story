@@ -22,7 +22,7 @@ export { toast };
 // prefers-reduced-motion); the focus ring it would add is overridden in globals.css.
 const CLASS_NAMES = {
   toast:
-    'flex w-full items-start gap-3 rounded-none border border-ink bg-white p-4 font-sans shadow-sw-default',
+    'flex w-full items-start gap-3 rounded-lg border border-ink bg-white p-4 font-sans shadow-sw-default',
   content: 'flex min-w-0 flex-1 flex-col gap-1',
   title: 'text-sm font-bold text-ink text-pretty',
   description: 'text-sm text-ink-soft text-pretty',

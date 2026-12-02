@@ -36,25 +36,6 @@
     "popupBlocked": "弹窗被阻止。请允许弹窗或手动打开此链接：{url}",
     "resumeDeleted": "此简历已被删除。请上传或选择另一份简历。"
   },
-  "home": {
-    "brandLine1": "简历",
-    "brandLine2": "匹配器",
-    "docs": "使用文档",
-    "launchApp": "启动应用"
-  },
-  "community": {
-    "follow": "关注 @srbhr",
-    "star": "加星标",
-    "starOnGithub": "在 GitHub 上加星标",
-    "sponsor": "赞助",
-    "discord": "Discord",
-    "joinDiscord": "加入 Discord",
-    "contributors": "贡献者",
-    "settingsPrompt": "喜欢 Resume Matcher 吗？",
-    "sponsorProject": "赞助本项目",
-    "joinTheDiscord": "加入 Discord 社区",
-    "aboutTitle": "关于"
-  },
   "nav": {
     "dashboard": "仪表板",
     "builder": "简历生成器",
@@ -63,7 +44,8 @@
     "backToDashboard": "返回仪表板",
     "goToSettings": "前往设置",
     "applicationTracker": "申请追踪",
-    "queue": "定制队列"
+    "queue": "定制队列",
+    "answers": "招聘方问答"
   },
   "dashboard": {
     "title": "仪表板",
@@ -104,9 +86,9 @@
       "failed": "处理失败",
       "pending": "等待中"
     },
-    "llmNotConfiguredTitle": "[ 未配置 LLM ]",
+    "llmNotConfiguredTitle": "未配置 LLM",
     "llmNotConfiguredMessage": "> 缺少 API 密钥。配置前将禁用简历定制功能。",
-    "setupRequiredTitle": "[ 需要配置 ]",
+    "setupRequiredTitle": "需要配置",
     "setupRequiredMessage": "> 请在设置中配置 API 密钥以启用简历定制。",
     "uploadDialog": {
       "success": "简历上传成功。",
@@ -262,7 +244,9 @@
       "coverLetterFooter": "提示：先完成简历定制效果更佳。",
       "outreachFooter": "提示：尽量简短并加入个性化细节。",
       "interviewPrepDescription": "基于已定制简历和职位描述生成针对性的面试准备内容。",
-      "interviewPrepFooter": "提示：定制简历后使用，准备真实且基于简历证据的回答。"
+      "interviewPrepFooter": "提示：定制简历后使用，准备真实且基于简历证据的回答。",
+      "agentTitle": "{title}：尚未撰写",
+      "agentDescription": "这份内容会随申请一起撰写。打开该申请的页面即可让它写好。"
     },
     "regenerateDialog": {
       "title": "重新生成 {title}？",
@@ -353,7 +337,7 @@
         "description": "根据此职位描述为已保存的简历评分。PDF 本身的解析情况请在 ATS 检查标签页中查看。",
         "loading": "正在加载 ATS 评分…",
         "notCalculated": "此简历尚未计算 ATS 评分。",
-        "noKeywords": "此职位没有已保存的关键词，因此无法评分。请在配置 AI 服务商后重新定制简历，或让你的编程助手为此职位运行 set_job_keywords。",
+        "noKeywords": "此职位没有已保存的关键词，因此无法评分。关键词会在准备申请时从职位信息中读取：打开该申请并在那里开始，或用你自己的 AI 模型重新定制简历。",
         "loadFailed": "无法加载已保存的 ATS 评分。请尝试重新计算，或刷新页面。",
         "lastCalculated": "上次计算：{date}",
         "recalculate": "重新计算",
@@ -434,7 +418,7 @@
           "website": "网站"
         },
         "placeholders": {
-          "projectName": "Resume Matcher",
+          "projectName": "Resume Story",
           "role": "作者",
           "years": "2023年3月",
           "github": "github.com/username/project",
@@ -444,20 +428,20 @@
       }
     },
     "formatting": {
-      "panelTitle": "模板与排版",
-      "template": "模板",
+      "panelTitle": "版式与格式",
+      "template": "版式",
       "templates": {
         "swissSingle": {
           "name": "单栏",
-          "description": "传统全宽布局，内容密度最高"
+          "description": "单栏。筛选简历的软件会按从上到下的顺序正确读取。"
         },
         "swissTwoColumn": {
           "name": "双栏",
-          "description": "以经历为主的主栏布局，侧栏展示技能"
+          "description": "双栏：技能和教育经历放在侧栏。筛选软件可能打乱两栏的阅读顺序。"
         },
         "modern": {
           "name": "现代",
-          "description": "彩色点缀，支持自定义主题色"
+          "description": "单栏，章节标题为蓝色。"
         },
         "modernTwoColumn": {
           "name": "现代双栏",
@@ -465,7 +449,7 @@
         },
         "latex": {
           "name": "LaTeX",
-          "description": "经典衬线学术版式，带分隔线的栏目标题"
+          "description": "单栏，采用工程与科研领域常见的排版风格。"
         },
         "clean": {
           "name": "简洁",
@@ -487,13 +471,6 @@
           "name": "Deedy",
           "description": "双栏布局，细体姓名、窄左栏与浅灰色标题"
         }
-      },
-      "accentColor": "强调色",
-      "accentColors": {
-        "blue": "蓝色",
-        "green": "绿色",
-        "orange": "橙色",
-        "red": "红色"
       },
       "pageSize": "纸张尺寸",
       "margins": "页边距（mm）",
@@ -520,17 +497,26 @@
       "options": "选项",
       "compactMode": "紧凑模式",
       "contactIcons": "联系方式图标",
-      "effectiveOutput": "生效预览",
-      "effectiveMargins": "页边距（mm）：上{top} 下{bottom} 左{left} 右{right}",
-      "effectiveSectionGap": "板块间距",
-      "effectiveItemGap": "条目间距",
-      "effectiveLineHeight": "行高",
-      "effectiveBaseFont": "正文字号",
-      "effectiveHeaderScale": "标题缩放",
-      "effectiveHeaderFont": "标题字体",
-      "effectiveBodyFont": "正文字体",
-      "compactHint": "紧凑模式会收紧间距与行高；页边距与正文字号保持不变。",
-      "resetDefaults": "恢复默认设置"
+      "resetDefaults": "恢复默认设置",
+      "fineTune": "微调格式",
+      "layout": {
+        "bestFit": "最合适",
+        "bestFitFor": "最适合{country}",
+        "countryFacts": "{paper} 纸张，最多 {pages} 页。",
+        "pageLimit": "最多 {pages} 页。",
+        "photo": {
+          "leave_out": "不放照片。",
+          "optional": "当地照片可放可不放。",
+          "expected": "当地通常需要照片，而这些版式没有放照片的位置。"
+        },
+        "inUse": "使用中",
+        "use": "使用此版式",
+        "retired": "{name}已不再提供。在你选择其他版式之前，简历会保留它。",
+        "overLimit": "使用此版式时简历为 {pages} 页。针对职位的简历最多 {max} 页。",
+        "fit": "调整为 {max} 页",
+        "fitted": "已收紧间距以适应 {max} 页。",
+        "cannotFit": "即使用最紧的间距也放不进 {max} 页。请删减内容：隐藏一个章节或删除一条要点。"
+      }
     },
     "personalInfoForm": {
       "placeholders": {
@@ -713,7 +699,8 @@
       "applyNote": "应用的修改会进入编辑器，并像其他编辑一样保存。",
       "discard": "放弃",
       "applyChanges": "应用修改",
-      "checkError": "无法为文字评分。"
+      "checkError": "无法为文字评分。",
+      "agentDescription": "这里为简历当前的文字评分。你的智能体每写一份简历都会做两轮文字修改，所以这里没有需要启动的操作。"
     }
   },
   "enrichment": {
@@ -812,7 +799,7 @@
     },
     "analyzeJob": "分析职位",
     "generateTailored": "生成定制简历",
-    "setupRequiredTitle": "[ 需要配置 ]",
+    "setupRequiredTitle": "需要配置",
     "noApiKeyMessage": "> 未配置 API 密钥。定制简历需要 LLM 提供商。",
     "configureApiKey": "配置 API 密钥",
     "configureApiKeyFirst": "请先配置 API 密钥",
@@ -963,11 +950,35 @@
       "error": "无法应用关键词，请重试。",
       "scoreChange": "ATS 分数 {before} → {after}",
       "limitReached": "每份简历最多可添加 {max} 个关键词。"
+    },
+    "countryLabel": "你申请的国家",
+    "countryPlaceholder": "德国",
+    "countryHint": "决定简历的篇幅、纸张尺寸和个人信息，以及薪资和工作许可的回答方式。",
+    "countryGuide": {
+      "title": "{country} 的招聘方期望什么",
+      "document": "文件",
+      "length": "篇幅",
+      "lengthValue": "最多 {pages} 页，{paper}",
+      "photo": "照片",
+      "photoValues": {
+        "leave_out": "不要放",
+        "optional": "可选",
+        "expected": "需要"
+      },
+      "personal": "个人信息",
+      "language": "语言",
+      "salary": "薪资",
+      "workAuthorization": "工作许可",
+      "paper": {
+        "A4": "A4",
+        "LETTER": "美国信纸"
+      },
+      "unknown": "尚未收录这个国家的惯例。你的智能体会使用稳妥的默认值：A4、两页、不放照片。"
     }
   },
   "settings": {
     "title": "设置",
-    "subtitle": "配置您的偏好",
+    "subtitle": "你的语言、由谁完成 AI 工作，以及你的数据。",
     "aiProvider": "AI 供应商",
     "aiProviderDescription": "选择您首选的AI供应商进行简历分析",
     "apiKey": "API 密钥",
@@ -988,12 +999,12 @@
     "lightMode": "浅色",
     "darkMode": "深色",
     "systemMode": "跟随系统",
-    "dangerZone": "危险区域",
+    "dangerZone": "删除数据",
     "clearApiKeys": "清除 API 密钥",
-    "clearApiKeysDescription": "从配置中删除所有存储的 API 密钥。此操作无法撤销。",
+    "clearApiKeysDescription": "删除所有已保存的 API 密钥。此操作无法撤销。",
     "resetDatabase": "重置数据库",
-    "resetDatabaseDescription": "删除所有数据，包括简历、职位和生成的内容。此操作无法撤销。",
-    "llmConfigurationTitle": "LLM 配置",
+    "resetDatabaseDescription": "删除全部内容：主简历、申请、简历和问答。此操作无法撤销。",
+    "llmConfigurationTitle": "由谁完成 AI 工作",
     "providerLabel": "提供商",
     "statusCards": {
       "llm": "LLM",
@@ -1019,7 +1030,7 @@
       "updateError": "无法更新 API 密钥"
     },
     "setupRequired": {
-      "title": "[ 需要配置 ]",
+      "title": "需要配置",
       "description": "> 未配置 API 密钥。请在下方添加 LLM 提供商的 API 密钥以启用简历定制。"
     },
     "systemStatus": {
@@ -1042,14 +1053,13 @@
       "claudeCliName": "Claude 订阅（通过 Claude Code）",
       "claudeCliShortName": "Claude 订阅",
       "claudeCliWarningTitle": "风险自负",
-      "claudeCliWarning": "Anthropic 不允许第三方应用通过 Claude Free、Pro 或 Max 订阅发送请求，此选项可能属于这种情况。Anthropic 可以不经通知执行该规定；如需稳定可靠的访问，请使用 Anthropic API 密钥。Resume Matcher 不会看到或存储你的 Claude 凭据，它只是运行你自己的 Claude Code CLI，你需要自行通过 `claude auth login` 登录。请求会计入你的 Claude 订阅用量上限，Anthropic 也可能改为从用量额度中扣除。",
+      "claudeCliWarning": "Anthropic 不允许第三方应用通过 Claude Free、Pro 或 Max 订阅发送请求，此选项可能属于这种情况。Anthropic 可以不经通知执行该规定；如需稳定可靠的访问，请使用 Anthropic API 密钥。Resume Story 不会看到或存储你的 Claude 凭据，它只是运行你自己的 Claude Code CLI，你需要自行通过 `claude auth login` 登录。请求会计入你的 Claude 订阅用量上限，Anthropic 也可能改为从用量额度中扣除。",
       "communityBuilt": "社区贡献的功能。",
       "chatgptName": "ChatGPT 订阅（使用 ChatGPT 登录）",
       "agentShortName": "编程智能体",
       "agentName": "你的编程智能体（Claude Code、Codex、Cursor 或 Copilot）",
       "agentNoteTitle": "无需 API 密钥",
-      "agentNote": "AI 工作由你的编程智能体完成：它读取你的简历和职位描述，撰写定制版本，并通过 resume-matcher 命令保存到这里。应用本身不调用 AI，因此点击 AI 按钮时会给你一段提示词，粘贴到智能体中即可。",
-      "agentGuideLink": "智能体设置指南",
+      "agentNote": "AI 工作由你的编程智能体完成。应用会把你上传和保存的内容（如主简历或职位信息）交给它，它再把结果写回这里。应用自身不会调用任何 AI。",
       "chatgptShortName": "ChatGPT 订阅",
       "chatgptWarningTitle": "预览版",
       "chatgptWarning": "此方式使用 OpenAI 面向开源应用的官方“使用 ChatGPT 登录”（Sign in with ChatGPT），目前为预览版，可能会有变化。适用于 ChatGPT Plus 和 Pro。请求从你的电脑直接发送到 OpenAI 的 API，登录令牌加密保存在这台电脑上。用量计入你的 ChatGPT 订阅限额：Plus 的五小时限额与你其他使用该订阅的应用共享；Pro 没有五小时限额。如需稳定可用，请使用 OpenAI API 密钥。",
@@ -1101,7 +1111,8 @@
       },
       "healthWarnings": {
         "empty_content": "健康检查返回了空内容。"
-      }
+      },
+      "useOwnModel": "改用带 API 密钥的模型"
     },
     "chatgpt": {
       "continue": "通过 ChatGPT 继续",
@@ -1111,12 +1122,12 @@
       "disconnect": "断开连接",
       "manageUsage": "管理用量",
       "disconnected": "已断开与 ChatGPT 的连接。",
-      "revocationUnconfirmed": "已在这台电脑上退出，但 OpenAI 未确认会话已结束。你也可以在 ChatGPT 设置中断开 Resume Matcher 的连接。",
+      "revocationUnconfirmed": "已在这台电脑上退出，但 OpenAI 未确认会话已结束。你也可以在 ChatGPT 设置中断开 Resume Story 的连接。",
       "returnConnected": "已连接到你的 ChatGPT 订阅。请选择模型，然后保存。",
       "returnCancelled": "已取消 ChatGPT 登录。",
       "returnError": "ChatGPT 登录未完成，请重试。",
       "planDeclined": "未允许使用 ChatGPT 订阅。请再次点击“通过 ChatGPT 继续”并允许，或使用 OpenAI API 密钥。",
-      "sameMachineOnly": "请在运行 Resume Matcher 的电脑上的浏览器中登录。",
+      "sameMachineOnly": "请在运行 Resume Story 的电脑上的浏览器中登录。",
       "signInFailed": "无法开始 ChatGPT 登录，请重试。",
       "disconnectFailed": "无法断开 ChatGPT 连接，请重试。",
       "statusFailed": "无法检查 ChatGPT 连接状态。",
@@ -1127,7 +1138,7 @@
     "subscriptionRisk": {
       "claudeCli": {
         "title": "在这里使用你的 Claude 订阅？",
-        "risk": "Anthropic 不允许第三方应用通过 Claude Free、Pro 或 Max 订阅发送请求。Resume Matcher 运行的是你自己的 Claude Code CLI，不会看到你的凭据，但 Anthropic 仍可能将其视为第三方使用，并在不通知的情况下对你的账户采取措施。",
+        "risk": "Anthropic 不允许第三方应用通过 Claude Free、Pro 或 Max 订阅发送请求。Resume Story 运行的是你自己的 Claude Code CLI，不会看到你的凭据，但 Anthropic 仍可能将其视为第三方使用，并在不通知的情况下对你的账户采取措施。",
         "usage": "请求会计入你的 Claude 订阅用量上限。此选项由社区开发，如果 Anthropic 更改 Claude Code 或其政策，可能会失效。"
       },
       "chatgpt": {
@@ -1136,8 +1147,7 @@
         "usage": "请求会计入你的 ChatGPT 订阅用量上限，该上限与使用你订阅的其他应用共享。此选项由社区开发。"
       },
       "mcpTitle": "推荐：让你的编程智能体来完成",
-      "mcpBody": "已经在用 Claude Code、Codex、Cursor 或 Copilot？请改选“编程智能体”。智能体在它自己的应用中完成 AI 工作，Resume Matcher 负责保存、检查和渲染结果。无需 API 密钥。",
-      "mcpLink": "智能体设置指南",
+      "mcpBody": "已经在用 Claude Code、Codex、Cursor 或 Copilot？请改选“编程智能体”。智能体在它自己的应用中完成 AI 工作，Resume Story 负责保存、检查和渲染结果。无需 API 密钥。",
       "alternative": "需要稳定可靠的访问？返回并使用 API 密钥或 Ollama 等本地模型。",
       "back": "不，返回",
       "accept": "是，我接受风险"
@@ -1234,7 +1244,8 @@
     "pageCountPlural": "{count} 页",
     "pageOfTotal": "第 {page} 页，共 {total} 页",
     "zoomIn": "放大",
-    "zoomOut": "缩小"
+    "zoomOut": "缩小",
+    "pageCountOver": "{count} 页，上限 {max}"
   },
   "resume": {
     "personalInfo": {
@@ -1413,7 +1424,7 @@
       "upload": {
         "kicker": "现有文件",
         "title": "上传简历",
-        "description": "从 PDF 或 DOCX 文件开始，让 Resume Matcher 将其解析为你的主档案。",
+        "description": "从 PDF 或 DOCX 文件开始，让 Resume Story 将其解析为你的主档案。",
         "action": "上传简历"
       },
       "wizard": {
@@ -1443,8 +1454,8 @@
       "next": "向右滚动",
       "hint": "滚动查看更多阶段"
     },
-    "title": "申请追踪",
-    "subtitle": "追踪每份定制简历在求职流程中的进展。",
+    "title": "看板",
+    "subtitle": "每份申请目前的进展。拖动卡片即可移动,或打开卡片选择阶段。",
     "addApplication": "添加申请",
     "columns": {
       "saved": "已保存",
@@ -1475,13 +1486,13 @@
       "saveNotes": "保存备注",
       "resumeUnavailable": "所投递的简历已不可用。",
       "loadFailed": "无法加载此申请。",
-      "editResume": "编辑简历"
+      "editResume": "编辑简历",
+      "openApplication": "打开申请"
     },
     "followUp": {
       "due": "待跟进",
       "title": "跟进",
       "description": "投递后天数：{days}",
-      "agentHint": "在代理模式下，请让你的编程助手撰写跟进邮件。",
       "draft": "起草跟进邮件",
       "drafting": "正在起草…",
       "failed": "无法起草跟进邮件。",
@@ -1592,49 +1603,539 @@
       "clearFailed": "无法清空队列，请重试。"
     }
   },
-  "agentPrompt": {
-    "instructions": "将这段提示词粘贴到在 Resume Matcher 文件夹中运行的编程智能体（Claude Code、Codex、Cursor 或 Copilot）。智能体会完成 AI 工作，并把结果保存到这里。",
-    "refresh": "智能体保存后，此页面会自动更新。",
-    "copy": "复制提示词",
-    "copied": "已复制",
-    "modeTitle": "智能体模式已开启",
-    "tailorPageMessage": "在智能体模式下，由你的编程智能体定制简历。请在下方粘贴职位描述，然后复制给智能体的提示词。",
-    "queuePageMessage": "在智能体模式下，批量处理也由编程智能体完成。将每个职位描述保存为 jobs/ 文件夹中的 .md 或 .txt 文件，然后让智能体针对该文件夹中的每个职位定制你的简历。",
-    "getPrompt": "获取给智能体的提示词",
-    "createMaster": {
-      "title": "创建主简历",
-      "prompt": "使用 Resume Matcher，根据这个文件创建我的主简历：<你的简历 PDF 或 DOCX 路径>。如果我没有简历文件，请通过提问和我一起创建。"
+  "overview": {
+    "title": "你的申请",
+    "subtitle": "输入一份主简历。针对每个职位和国家，输出一份简历、一封求职信和招聘方问答，并一直追踪到你收到回复。",
+    "loadFailed": "无法加载你的申请。",
+    "master": {
+      "heading": "1. 你的主简历",
+      "description": "关于你的一切都在这里:每段经历、每个数字、每个故事。它不会发送给任何人。每个职位的简历都从这里提取。",
+      "fallbackTitle": "主简历",
+      "open": "查看",
+      "emptyTitle": "上传你的主简历",
+      "emptyDescription": "把你最完整的职业经历文档上传上来,PDF、DOCX、Markdown 或文本均可。可以很长:它是写给你自己的,不是给招聘方看的。",
+      "notRead": "已上传,尚未读取"
     },
-    "tailor": {
-      "title": "定制你的简历",
-      "prompt": "使用 Resume Matcher，将我的主简历针对这个职位进行定制：\n\n<在此粘贴职位描述>",
-      "promptWithJob": "使用 Resume Matcher，将简历 {resumeId} 针对这个职位进行定制：\n\n{job}",
-      "note": "有多个职位？将每个职位描述保存为 jobs/ 文件夹中的 .md 或 .txt 文件，然后让智能体针对该文件夹中的每个职位定制你的简历。每份简历都会显示在仪表盘上。"
+    "apply": {
+      "heading": "2. 新建申请",
+      "description": "粘贴任意语言的职位信息或其链接，并选择你申请的国家。",
+      "action": "新建申请",
+      "needsMaster": "请先添加你的主简历。",
+      "needsBase": "主简历已上传。首次申请前,需由智能体读取一次:请使用第 1 步中的按钮。"
     },
-    "enhance": {
-      "title": "优化你的简历",
-      "prompt": "使用 Resume Matcher 优化简历 {resumeId} 中的要点。先问我遗漏了哪些成果、数据和工具，然后根据我的回答更新简历。不要添加我没有告诉你的内容。"
+    "applications": {
+      "heading": "3. 你的申请",
+      "emptyTitle": "还没有申请",
+      "emptyDescription": "你添加的每个职位都会显示在这里，附带它的阶段、简历和回答。",
+      "untitled": "定制简历",
+      "score": "关键词检查 {score}%",
+      "resume": "简历",
+      "answersCount": "回答：共 {total} 条，{ready} 条已就绪",
+      "answersNone": "回答：暂无",
+      "waiting": "{count} 条等待你填写",
+      "open": "打开",
+      "noResume": "还没有简历"
     },
-    "regenerate": {
-      "title": "让智能体改写",
-      "prompt": "使用 Resume Matcher 改写简历 {resumeId} 中的 <要改写的经历、项目或技能>：<需要改进的地方>。保持所有事实真实，并在保存前把改动给我看。"
+    "faq": {
+      "heading": "招聘方问答",
+      "description": "招聘方在通话中会问的问题:自我介绍、离职原因、下一步想要什么。回答一次,每份申请都可复用。",
+      "open": "打开问答"
+    }
+  },
+  "answers": {
+    "title": "招聘方问答",
+    "subtitle": "无论什么职位,招聘方在通话中都会问的问题。回答一次,每份申请都可复用。",
+    "applicationTitle": "本次申请的问答",
+    "applicationSubtitle": "针对这个职位和国家撰写",
+    "loadFailed": "无法加载问答。",
+    "saveFailed": "无法保存回答，请重试。",
+    "deleteFailed": "无法删除问题，请重试。",
+    "addFailed": "无法添加问题，请重试。",
+    "status": {
+      "ready": "已就绪",
+      "draft": "草稿，请核对",
+      "needs_input": "等待你填写"
     },
-    "coverLetter": {
-      "title": "撰写求职信",
-      "prompt": "使用 Resume Matcher，为简历 {resumeId} 所定制的职位撰写一封求职信，并保存到该简历。"
+    "counts": {
+      "ready": "{count} 条已就绪",
+      "draft": "{count} 条待核对",
+      "needs_input": "{count} 条等待你填写"
     },
-    "outreach": {
-      "title": "撰写联系消息",
-      "prompt": "使用 Resume Matcher，为简历 {resumeId} 所定制的职位撰写一条发给招聘负责人的简短消息，并保存到该简历。"
+    "answerLabel": "对问题的回答：{question}",
+    "placeholder": "写下你的回答...",
+    "save": "保存",
+    "confirm": "标记为已就绪",
+    "copy": "复制",
+    "copied": "回答已复制",
+    "saved": "回答已保存",
+    "deleted": "问题已删除",
+    "delete": "删除",
+    "draftHint": "这是智能体写的草稿。请核对后标记为已就绪。",
+    "addLabel": "添加问题",
+    "addPlaceholder": "招聘方问过你的问题",
+    "add": "添加问题",
+    "emptyTitle": "还没有回答",
+    "emptyDescription": "在下方添加问题。",
+    "openResume": "打开简历",
+    "deleteTitle": "删除这个问题？",
+    "deleteDescription": "问题及其回答将被删除。",
+    "questions": {
+      "salary_expectation": "你对这个职位的期望薪资是多少?",
+      "work_authorization": "你在该职位所在国家有工作许可吗,还是需要签证担保?",
+      "reason_for_leaving": "你为什么想离开目前的岗位？",
+      "management_experience": "请简要介绍你的管理经验。",
+      "about_yourself": "请介绍一下你自己。",
+      "next_role": "你对下一份工作有什么期待?",
+      "biggest_achievement": "你最自豪的成就是什么?",
+      "setback": "讲一次事情出了问题的经历,以及你是怎么处理的。",
+      "questions_for_us": "你有什么问题想问我们?",
+      "why_role": "你为什么想要这家公司的这个职位?",
+      "strengths": "你的主要优势是什么?",
+      "why_fit": "你为什么适合这个职位?",
+      "why_country": "你为什么想搬到这个职位所在的国家?"
     },
-    "interviewPrep": {
-      "title": "准备面试",
-      "prompt": "使用 Resume Matcher 读取简历 {resumeId} 及其所定制的职位，然后帮我准备面试：可能的问题、可以讲述的经历，以及我可以问对方的问题。",
-      "note": "智能体会在它自己的对话中回答。在智能体模式下，面试准备内容不会保存到简历中。"
+    "elsewhere": "薪资和工作许可取决于具体职位,因此在每份申请中回答。通知期、目前薪酬、搬迁、办公方式和语言属于你的主简历。",
+    "elsewhereLink": "打开主简历",
+    "fromMaster": "来自主简历",
+    "fromMasterHint": "取自你的主简历。要对所有职位生效请在主简历中修改;只想对这个职位另作回答,请在此输入。",
+    "aboutYou": {
+      "title": "关于你(来自主简历)",
+      "description": "招聘方也会问这些。对每个职位答案都一样,所以保存在主简历中,这里不再重复询问。",
+      "missing": "尚未回答",
+      "edit": "在主简历中回答"
     },
-    "improveWriting": {
-      "title": "改进文字",
-      "prompt": "用 Resume Matcher 改进简历 {resumeId} 的文字：进行两轮文字修改（按评分标准评审每一行，在保留所有事实的前提下改写薄弱的行，然后核对），再保存。"
+    "fill": "填写回答",
+    "fillRunning": "正在撰写"
+  },
+  "sections": {
+    "label": "栏目",
+    "applications": "申请",
+    "board": "看板",
+    "career": "主简历",
+    "answers": "问答",
+    "settings": "设置"
+  },
+  "activity": {
+    "title": "活动记录",
+    "label": "粘贴对方的回复，或写一条备注",
+    "hint": "按原样粘贴收到的邮件，任何语言都可以。如果是拒信、面试邀请、录用通知或招聘方的提问，这份申请会移到相应的阶段。",
+    "placeholder": "在此粘贴消息…",
+    "add": "添加",
+    "addNote": "仅保存为备注",
+    "failed": "无法保存，请重试。",
+    "moved": "已移到“{status}”",
+    "undone": "已移回“{status}”",
+    "undo": "撤销",
+    "suggested": "这可能属于“{status}”",
+    "moveThere": "移到“{status}”",
+    "saved": "已保存到活动记录。",
+    "empty": "还没有内容。回复、备注和阶段变动都会列在这里。",
+    "movedFromTo": "已从“{from}”移到“{to}”",
+    "reply": "回复",
+    "note": "备注",
+    "delete": "删除这条记录",
+    "signals": {
+      "rejection": "回复：拒绝",
+      "offer": "回复：录用通知",
+      "interview": "回复：面试邀请",
+      "response": "回复：招聘方的提问",
+      "received": "回复：已收到申请"
+    }
+  },
+  "fit": {
+    "title": "你与这个职位的匹配情况",
+    "gapQuestion": "你在 {keyword} 方面的经验",
+    "kinds": {
+      "required": "必备",
+      "preferred": "加分项"
+    },
+    "onFile": "已记录",
+    "haveThis": "我具备",
+    "describeLabel": "你在 {keyword} 方面做过什么？",
+    "describePlaceholder": "在哪里做的、做了多久、结果如何。用你自己的话写最好。",
+    "saveFailed": "无法保存，请重试。",
+    "save": "添加到我的主简历",
+    "bands": {
+      "strong": "高度匹配",
+      "good": "值得申请",
+      "stretch": "有些勉强"
+    },
+    "covered": "这份职位信息要求的 {total} 项中，你的主简历体现了 {covered} 项。",
+    "requiredCovered": "必备项覆盖了 {percent}%。",
+    "advice": {
+      "strong": "你的简历已经在用这份职位信息的语言说话。看一下为数不多的差距，然后准备申请。",
+      "good": "大部分要求你都满足。看看差距：把你确实具备的补上，然后在清楚其余仍有欠缺的情况下申请。",
+      "stretch": "这份职位信息要求的很多内容，你的简历里都没有体现。补上你漏写的，或者想想这个职位是否值得你花时间。"
+    },
+    "strongTitle": "优势（{count}）",
+    "strongEmpty": "你的简历中还没有与这份职位信息的要求相符的内容。",
+    "gapsTitle": "差距（{count}）",
+    "gapsEmpty": "没有差距。职位信息要求的内容，你的简历都有体现。",
+    "gapsHint": "如果你具备其中某项,请说明。它会被添加到主简历。你不处理的差距,绝不会被写成你具备。",
+    "addedNote": "已添加到主简历:{count} 项。智能体在准备这份申请时会用到。",
+    "emptyTitle": "这份职位信息还没有被读取",
+    "emptyAgent": "你的智能体会阅读职位信息的要求，并将每项要求与你的主简历对照。完成后，匹配度、已体现的内容和差距就会显示在这里。",
+    "emptyModel": "应用会提取职位信息的要求，并与你的主简历对比。在动笔写任何内容之前，你就能看到匹配度、优势和差距。",
+    "showAll": "显示全部 {count} 项",
+    "partlyCovered": "另有 {count} 项部分体现。",
+    "partlyTitle": "部分体现（{count}）",
+    "judgedNote": "你的智能体已将每项要求与你的主简历逐一对照。每项下方引号中的那一行来自你的简历。",
+    "wordMatchNote": "这只是词语匹配：它只在你的简历中查找职位信息的原词，所以当你的简历用别的说法表达同一件事时，结果会偏低。",
+    "judgingTitle": "你的智能体正在将这条职位信息与你的主简历对比",
+    "gapsOnlyPartly": "没有完全缺失的项目。请查看你的简历只部分体现的内容。"
+  },
+  "rejection": {
+    "title": "这次被拒告诉你什么",
+    "stageLabel": "止步于哪个阶段？",
+    "stages": {
+      "resume": "简历阶段",
+      "screen": "初次联系之后",
+      "interview": "面试之后",
+      "offer": "录用阶段"
+    },
+    "stageHints": {
+      "resume": "没有人回复。对方只凭你的材料就做了决定。",
+      "screen": "招聘方来过邮件或电话，然后就没有下文了。",
+      "interview": "你和团队聊过，但他们选了别人。",
+      "offer": "你走到了录用这一步，但最终没有谈成。"
+    },
+    "guideTitle": "需要改进的地方",
+    "guide": {
+      "resume": {
+        "1": "你的简历没有通过筛选。对照本页列出的与职位信息的差距，把能如实补上的补上。",
+        "2": "把职位信息中的职位名称和最重要的要求，用职位信息的原话写进你的简介和最前面的几条要点。",
+        "3": "核对该国家的惯例：篇幅、语言和版式。双栏或过长的简历可能在有人阅读之前就被淘汰。"
+      },
+      "screen": {
+        "1": "你的简历没有问题，卡住的是第一次沟通。检查你关于薪资、离职通知期和工作许可的回答。",
+        "2": "准备一段一分钟的自我介绍，说明你是谁、为什么选择这个职位，并大声练习。",
+        "3": "如果问题出在薪酬上，请按这个国家的习惯给出一个范围，并且更早说出来。"
+      },
+      "interview": {
+        "1": "你只差一点。趁还记得，把被问到的每个问题都写下来。",
+        "2": "挑出答得最差的两个问题，为每个准备一个故事：当时的情况、你做了什么、带来了什么变化。",
+        "3": "用一条简短、礼貌的消息请招聘方给出反馈。很多人会回复，哪怕一句实话也很有价值。"
+      },
+      "offer": {
+        "1": "你曾是他们的首选。记下是什么导致没谈成：薪酬、入职日期、工作地点还是职责范围。",
+        "2": "在下一次谈录用条件之前，先定好你的底线：最低薪酬、最晚入职日期，以及你不会让步的条件。",
+        "3": "保持联系。曾经想要你的团队，往往还会有别的空缺。"
+      }
+    },
+    "reasonLabel": "对方怎么说",
+    "reasonPlaceholder": "对方给出的理由（如果有）。",
+    "lessonsLabel": "我要改变什么",
+    "lessonsHint": "写一两行。它们会显示在你的首页，并在下次申请前交给你的智能体。",
+    "lessonsPlaceholder": "例如：把迁移项目放在最前面；准备系统设计面试。",
+    "saveFailed": "无法保存，请重试。",
+    "save": "保存",
+    "saved": "已保存。",
+    "review": "复盘这次被拒",
+    "reviewRunning": "正在复盘"
+  },
+  "applicationPage": {
+    "notFoundTitle": "申请",
+    "stage": "阶段",
+    "appliedOn": "投递于 {date}",
+    "openPosting": "打开职位信息",
+    "refreshFailed": "无法刷新此页面。你看到的内容可能不是最新的。",
+    "errors": {
+      "analyse": "无法读取职位信息，请重试。",
+      "translate": "无法翻译职位信息，请重试。"
+    },
+    "analyse": "读取职位信息",
+    "tailorHere": "生成我的简历",
+    "markApplied": "我已投递",
+    "next": {
+      "label": "下一步",
+      "prepare": {
+        "title": "让你的智能体准备这份申请",
+        "description": "它会阅读职位信息，并展示你的主简历有多匹配。然后撰写针对这个职位和国家的简历、求职信、招聘方问答，以及一份包含它能查到的公司信息的面试准备。不会发送任何内容：由你阅读、修改并决定。"
+      },
+      "read": {
+        "title": "先读取职位信息",
+        "description": "如有需要会先翻译成英文，再提取其中的要求，并与你的主简历对比。然后由你决定是否申请。"
+      },
+      "make": {
+        "title": "先做决定，再准备申请",
+        "description": "先看下面的差距，把你确实具备的经验补上。然后生成三份材料：针对这个职位和国家的简历、求职信，以及对招聘方问题的回答。"
+      },
+      "send": {
+        "title": "可以投递了",
+        "description": "你的材料已经写好。投递申请，然后在这里标记。"
+      },
+      "wait": {
+        "title": "等待回复",
+        "description": "对方回复后，把消息粘贴到“活动记录”中。这份申请会自动移到相应的阶段。"
+      },
+      "reply": {
+        "title": "对方回复了",
+        "description": "用你保存的回答来答复他们的问题，并为第一次通话做准备。"
+      },
+      "interview": {
+        "title": "准备面试",
+        "description": "再读一遍职位信息，然后过一遍可能被问到的问题和要讲的故事。"
+      },
+      "offer": {
+        "title": "你收到了录用通知",
+        "description": "回复之前，先核对你关于薪资、离职通知期和入职日期的回答。"
+      }
+    },
+    "prep": {
+      "title": "面试准备",
+      "empty": "还没有保存的准备内容。",
+      "questions": "可能被问到的问题",
+      "research": "关于公司",
+      "researchNone": "这份准备中没有查阅到关于公司的内容。",
+      "fit": "你为什么合适",
+      "practiseHint": "先把你的回答大声说出来。然后展开问题进行对比。",
+      "showAnswer": "参考回答",
+      "showPoints": "需要准备的内容",
+      "remember": "需要记住的要点",
+      "noAnswer": "你的主简历中还没有可用于这个问题的内容。请在面试前想清楚。",
+      "gaps": "需要准备的差距",
+      "stories": "可以讲的经历",
+      "toAsk": "可以问对方的问题",
+      "open": "阅读面试准备",
+      "write": "准备面试"
+    },
+    "posting": {
+      "title": "职位信息",
+      "version": "版本",
+      "english": "英文",
+      "original": "原文",
+      "originalIn": "原文（{language}）",
+      "foreign": "这份职位信息的语言：{language}",
+      "foreignHint": "可以先获取一份英文版，读完再做决定。原文保持不变。",
+      "translate": "翻译成英文",
+      "foreignAgent": "你的智能体在阅读职位信息时会写一份英文版。原文保持不变。"
+    },
+    "documents": {
+      "title": "你的材料",
+      "resume": "简历",
+      "coverLetter": "求职信",
+      "answers": "招聘方问答",
+      "open": "打开",
+      "notWritten": "尚未撰写",
+      "emptyTitle": "还没有写好的材料",
+      "emptyDescription": "为这个职位写好的简历、求职信、招聘方问答和面试准备会显示在这里。",
+      "prep": "面试准备",
+      "prepSummary": "可能被问到的问题：{questions}。关于公司的笔记：{notes}。",
+      "read": "阅读",
+      "write": "撰写"
+    }
+  },
+  "apply": {
+    "title": "新建申请",
+    "subtitle": "添加职位。它会保存到你的看板，在动笔写任何内容之前，你可以先看到自己的匹配情况。",
+    "subtitleAgent": "添加职位。它会保存到你的看板并交给你的智能体，由它展示你的匹配情况并撰写你的材料。",
+    "linkLabel": "职位信息链接",
+    "linkHint": "可选。应用会读取该页面并填入下方的文本。有些招聘网站会阻止读取，这时请直接粘贴文本。",
+    "linkRead_action": "读取链接",
+    "linkReading": "读取中…",
+    "linkRead": "已从页面读取 {count} 个字符。请检查下方的文本。",
+    "linkFailed": "无法读取该页面。请改为粘贴职位信息的文本。",
+    "postingLabel": "职位信息",
+    "postingHint": "任何语言都可以。请完整粘贴，包括任职要求。",
+    "postingPlaceholder": "在此粘贴职位信息…",
+    "tooLong": "内容超出了这里允许的职位信息长度。请删掉与职位无关的部分。",
+    "roleLabel": "职位名称",
+    "companyLabel": "公司",
+    "optionalHint": "留空的话，会尽可能从职位信息中读取。",
+    "locationLabel": "城市",
+    "locationHint": "或填“远程”。",
+    "saveFailed": "无法保存职位，请重试。",
+    "save": "保存职位",
+    "saveHint": "现在还不会撰写或发送任何内容。看过匹配情况后再由你决定。",
+    "saveHintAgent": "保存后你的智能体就会开始。无需打开智能体会话。不会发送任何内容：由你阅读它写的内容后再决定。",
+    "saveAndPrepare": "保存并准备",
+    "saveHintQueued": "职位已保存，等待你的智能体。你可以在申请页面启动它。不会发送任何内容。"
+  },
+  "career": {
+    "title": "你的主简历",
+    "subtitle": "关于你的唯一完整记录:每段经历、每个数字、每个故事、每条规则。它不会发送给任何人。每个职位的简历都从这里提取。",
+    "loadFailed": "无法加载你的主简历。",
+    "saveFailed": "无法保存，请重试。",
+    "questionStatus": {
+      "open": "等待你填写",
+      "answered": "已添加到主简历",
+      "merged": "已添加到主简历",
+      "skipped": "已跳过",
+      "document": "来自你的文档"
+    },
+    "answerPlaceholder": "用你自己的话回答。数字、名称和成果最有帮助。",
+    "saveAnswer": "保存回答",
+    "skip": "跳过",
+    "deleteQuestion": "删除这个问题",
+    "ownNote": "想补充到简历里的内容",
+    "kinds": {
+      "resume": "简历（CV）",
+      "cover_letter": "求职信",
+      "job_description": "职位信息",
+      "notes": "备注"
+    },
+    "sources": {
+      "heading": "3. 其他文档",
+      "description": "旧简历、求职信,以及你做过或想做的职位信息。智能体会阅读它们,找出主简历中遗漏的内容。",
+      "kindLabel": "你要添加什么？",
+      "upload": "上传文件",
+      "uploading": "正在读取文件…",
+      "uploadHint": "支持 PDF、DOCX、TXT 或 Markdown。一次最多 10 个，每个不超过 4 MB。",
+      "added": "已添加文件：{count} 个。",
+      "failedTitle": "部分文件未能添加",
+      "pasteLabel": "或粘贴文本",
+      "pastePlaceholder": "一段项目描述、一份绩效评估、一个你在面试中会讲的故事…",
+      "pasteAdd": "添加文本",
+      "remove": "移除 {title}"
+    },
+    "questions": {
+      "heading": "2. 待回答的问题",
+      "open": "等待你填写：{count} 条",
+      "description": "你的智能体只问少量问题,一次不超过五个,而且只问简历需要、主简历却没有写到的内容:缺少的数字、团队规模、日期。文档中列出的待解决问题也在这里。可在此处或在它的对话中回答,也可以跳过。",
+      "noAgent": "你文档中列出的待解决问题在这里。其他没写到的内容请在下方补充。",
+      "ask": "询问我的简历还缺什么",
+      "emptyTitle": "还没有问题",
+      "emptyDescription": "请先上传主简历。问题来自其中没有写到的内容。",
+      "general": "通用",
+      "addsHint": "你保存的每个回答都会写入主简历。",
+      "skipAll": "跳过 {count} 个待回答的问题"
+    },
+    "own": {
+      "heading": "自己补充内容",
+      "description": "主简历中还没有写到的内容。你在申请页面补充的缺失要求也会出现在这里。",
+      "topicLabel": "主题",
+      "topicPlaceholder": "例如：应急响应",
+      "factLabel": "你做了什么",
+      "factPlaceholder": "在哪里做的、做了多久、结果如何。",
+      "add": "添加到我的主简历"
+    },
+    "master": {
+      "heading": "4. 同步到你的简历",
+      "description": "简历是从主简历的结构化副本中提取的。上传新版本或添加新回答后,请让智能体更新该副本。",
+      "waiting": "简历尚未使用的新回答:{count} 个",
+      "build": "根据主简历更新"
+    },
+    "document": {
+      "heading": "1. 文档",
+      "upload": "上传主简历",
+      "replace": "上传新版本",
+      "uploading": "正在读取文件…",
+      "failed": "无法读取该文件。请尝试 PDF、DOCX、Markdown 或文本文件。",
+      "hint": "PDF、DOCX、Markdown 或文本,最大 4 MB。",
+      "emptyTitle": "还没有主简历",
+      "emptyDescription": "上传你最完整的职业经历文档。一个很长的文件也可以:这里的内容不会被发送。",
+      "noDocumentTitle": "还没有文档",
+      "noDocument": "这份主简历是在应用内建立的,没有对应的文档。请上传一份,或通过回答下面的问题来补充。",
+      "meta": "{count} 个字符,更新于 {date}",
+      "about": "这是你的完整记录，不是用来发送的文件。可以下载一份 PDF，或下载可以编辑后重新上传的文本文件。发送的简历来自每个申请页面，并在那里选择版式。",
+      "downloadPdf": "下载 PDF",
+      "downloadText": "下载文本文件",
+      "downloadFailed": "无法生成 PDF。请重试，或下载文本文件。",
+      "viewLabel": "你的主简历",
+      "uploaded": "主简历已保存。",
+      "replaced": "新版本已保存。之前的版本保留在“其他文档”中。",
+      "questionsFound": "在文档中发现的待解决问题:{count} 个。已列在下方。",
+      "needsBaseTitle": "尚未读取用于生成简历",
+      "needsBase": "简历是从这份文档的结构化副本中提取的。请让智能体读取一次,之后即可开始新的申请。",
+      "needsBaseModel": "应用无法将这份文档读取为简历。请在设置中检查模型,然后重新上传。",
+      "showAll": "显示完整文档",
+      "showLess": "收起",
+      "replacedAgent": "你的简历仍在使用之前的版本。请让智能体根据这一版进行更新。"
+    },
+    "aboutTopic": "关于你",
+    "about": {
+      "current_compensation": "你目前的薪酬是多少?",
+      "notice_period": "你的离职通知期是多久,或者何时可以入职?",
+      "relocation": "你愿意为工作搬迁吗?",
+      "work_mode": "你更倾向远程、混合还是到岗办公?",
+      "languages": "你会哪些语言,水平如何?"
+    },
+    "questionPurpose": "用于你的简历:{line}"
+  },
+  "insights": {
+    "heading": "你的申请告诉你什么",
+    "sent": "已投递",
+    "replyRate": "有人回复",
+    "interviews": "面试",
+    "offers": "录用通知",
+    "focusTitle": "大多数被拒（{count} 次）止步于：{stage}",
+    "gapsTitle": "一再被要求，而你的简历里没有",
+    "gapsHint": "数字表示有多少个职位要求该项。如果你具备其中某项,请添加到主简历。",
+    "waitingTitle": "尚无回复",
+    "waitingDays": "已过去 {days} 天。发一条简短的跟进消息并不过分。",
+    "lessonsTitle": "你决定改变的地方"
+  },
+  "agentRun": {
+    "running": {
+      "title": "你的智能体正在阅读你的主简历",
+      "body": "它会把文档读入用来生成各份简历的副本，然后就文档没有写到的内容提问。通常需要一两分钟。你可以继续操作，本页会自动更新。",
+      "short": "正在阅读"
+    },
+    "done": {
+      "title": "你的智能体已读完你的主简历",
+      "hide": "隐藏"
+    },
+    "failed": {
+      "title": "你的智能体未能读取你的主简历",
+      "retry": "重试"
+    },
+    "notRead": "各份简历都出自这份文档的结构化副本，而它还没有被读取。",
+    "start": "让你的智能体阅读",
+    "startFailed": "无法开始。请稍后再试。",
+    "auto": {
+      "label": "没有打开的智能体时启动 Claude Code",
+      "description": "如果上传主简历或保存职位信息时没有智能体会话在等待，应用会在这台电脑上启动 Claude Code 来完成工作。准备一份完整申请的用量远多于阅读一次主简历；具体取决于模型和文档长度，并计入你自己的 Claude Code 用量。",
+      "saveFailed": "无法保存此设置。"
+    },
+    "startApp": "立即启动 Claude Code",
+    "queued": {
+      "title": "正在等待你的智能体",
+      "body": "你的主简历已进入队列。只要此项目中有一个已加载本应用技能的智能体会话打开，就会开始阅读。晚一点也不会丢失任何内容。",
+      "pickingUp": "你的智能体正在接手",
+      "short": "排队中"
+    },
+    "ask": {
+      "running": "你的智能体正在检查简历还缺什么",
+      "body": "它会阅读你的主简历和你的回答，只询问简历中某一行缺少的事实。主简历终会写满：当什么都不缺时，它会说明并且不再提问。通常需要一分钟。",
+      "done": "你的智能体已检查你的主简历",
+      "failed": "你的智能体未能检查你的主简历",
+      "short": "正在检查"
+    },
+    "application": {
+      "running": "你的智能体正在准备这份申请",
+      "body": "它会先阅读职位信息，所以匹配度会先显示出来。然后撰写简历、求职信、招聘方问答和面试准备。一份完整的申请需要一些时间，通常在半小时左右。你可以离开此页面：内容会自动填好。",
+      "queued": "这条职位信息已进入队列。只要此项目中有一个已加载本应用技能的智能体会话打开，就会准备整份申请。晚一点也不会丢失任何内容。",
+      "done": "你的智能体已准备好这份申请",
+      "failed": "你的智能体未能完成这份申请",
+      "start": "交给我的智能体",
+      "progress": "目前已完成",
+      "written": "（已完成）",
+      "pending": "（尚未完成）",
+      "steps": {
+        "posting": "已阅读职位信息",
+        "fit": "已评估匹配情况",
+        "resume": "简历",
+        "coverLetter": "求职信",
+        "answers": "招聘方问答",
+        "prep": "面试准备"
+      },
+      "queuedStart": "这条职位信息已保存并在等待。按下按钮，应用会在这台电脑上启动 Claude Code 来准备整份申请。无需打开智能体会话。"
+    },
+    "answers": {
+      "running": "你的智能体正在撰写回答",
+      "body": "它会根据你的主简历为每个空着的回答起草；对于某份申请，还会参考职位信息。已有的回答保持不变。通常需要几分钟。你可以继续工作：此页面会自动更新。",
+      "queued": "这些回答已进入队列。只要此项目中有一个已加载本应用技能的智能体会话打开，就会开始撰写。晚一点也不会丢失任何内容。",
+      "queuedStart": "这些回答正在等待。按下按钮，应用会在这台电脑上启动 Claude Code 来撰写。无需打开智能体会话。",
+      "done": "你的智能体已写好回答",
+      "failed": "你的智能体未能写好回答"
+    },
+    "rejection": {
+      "running": "你的智能体正在复盘这次被拒",
+      "body": "它会阅读职位信息、你提交的材料和对方的回复，然后保存最可能的决定因素以及需要改变的地方。你在这里写的内容会保留。通常需要几分钟。",
+      "queued": "复盘已进入队列。只要此项目中有一个已加载本应用技能的智能体会话打开，就会开始。晚一点也不会丢失任何内容。",
+      "queuedStart": "复盘正在等待。按下按钮，应用会在这台电脑上启动 Claude Code 来完成。无需打开智能体会话。",
+      "done": "你的智能体已复盘这次被拒",
+      "failed": "你的智能体未能复盘这次被拒"
     }
   }
 }

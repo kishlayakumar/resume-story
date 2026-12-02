@@ -20,7 +20,7 @@ async def test_monitor_seed_is_awaited_and_uses_the_app_database(
     tmp_path: Path, sample_resume: dict[str, Any]
 ) -> None:
     resume_id = await seed_master_db(tmp_path, sample_resume)
-    db = Database(db_path=tmp_path / "resume_matcher.db")
+    db = Database(db_path=tmp_path / "resume_story.db")
     try:
         saved = await db.get_resume(resume_id)
         assert saved is not None and saved["is_master"] is True

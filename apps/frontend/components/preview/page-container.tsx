@@ -109,7 +109,7 @@ export function PageContainer({
 
         {/* Page number indicator */}
         <div
-          className="absolute bottom-2 right-3 font-mono text-xs text-steel uppercase tracking-wider tabular-nums"
+          className="absolute bottom-2 right-3 font-mono text-xs text-steel tabular-nums"
           style={{ transform: `scale(${1 / scale})`, transformOrigin: 'bottom right' }}
         >
           {t('preview.pageOfTotal', { page: pageNumber, total: totalPages })}

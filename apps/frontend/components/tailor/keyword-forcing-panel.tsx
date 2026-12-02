@@ -51,9 +51,7 @@ function Chip({
         )}
       >
         <span>{keyword}</span>
-        <span className={cn('uppercase tracking-wider', selected ? 'text-white' : 'text-ink-soft')}>
-          {actionLabel}
-        </span>
+        <span className={cn('', selected ? 'text-white' : 'text-ink-soft')}>{actionLabel}</span>
       </button>
     </li>
   );
@@ -104,10 +102,7 @@ export function KeywordForcingPanel({
       className="space-y-4 border-2 border-ink bg-white p-4"
     >
       <div>
-        <h3
-          id="keyword-forcing-heading"
-          className="font-mono text-sm font-bold uppercase tracking-wider text-ink"
-        >
+        <h3 id="keyword-forcing-heading" className="font-mono text-sm font-bold text-ink">
           {t('tailor.forceKeywords.title')}
         </h3>
         <p className="mt-1 text-sm text-ink-soft">{t('tailor.forceKeywords.description')}</p>
@@ -115,7 +110,7 @@ export function KeywordForcingPanel({
 
       {supported.length > 0 && (
         <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink-soft">
+          <p className="mb-2 font-mono text-xs font-bold text-ink-soft">
             {t('tailor.forceKeywords.supported')}
           </p>
           <ul className="flex flex-wrap gap-2">
@@ -135,7 +130,7 @@ export function KeywordForcingPanel({
 
       {unsupported.length > 0 && (
         <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink-soft">
+          <p className="mb-2 font-mono text-xs font-bold text-ink-soft">
             {t('tailor.forceKeywords.unsupported')}
           </p>
           <ul className="flex flex-wrap gap-2">
@@ -161,7 +156,7 @@ export function KeywordForcingPanel({
             checked={addToMaster}
             onChange={(event) => setAddToMaster(event.target.checked)}
             disabled={busy}
-            className="size-4 rounded-none border border-ink accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
+            className="size-4 rounded-md border border-ink accent-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas"
           />
           {t('tailor.forceKeywords.addToMaster')}
         </label>

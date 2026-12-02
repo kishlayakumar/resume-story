@@ -92,7 +92,7 @@ class Servers:
         (self.bundle.data_dir / "config.json").write_text(
             json.dumps(config), encoding="utf-8"
         )
-        db = Database(db_path=self.bundle.data_dir / "resume_matcher.db")
+        db = Database(db_path=self.bundle.data_dir / "resume_story.db")
         self._credentials_prepared = True
         try:
             db.clear_api_keys()
@@ -264,7 +264,7 @@ class Servers:
         if self._credentials_prepared:
             from app.database import Database
 
-            db = Database(db_path=self.bundle.data_dir / "resume_matcher.db")
+            db = Database(db_path=self.bundle.data_dir / "resume_story.db")
             try:
                 db.clear_api_keys()
             finally:

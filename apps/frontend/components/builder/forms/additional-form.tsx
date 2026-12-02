@@ -40,9 +40,7 @@ export const AdditionalForm: React.FC<AdditionalFormProps> = ({ data, onChange }
 
   return (
     <div className="space-y-6">
-      <p className="font-mono text-xs uppercase tracking-wider text-ink">
-        {t('builder.additionalForm.instructions')}
-      </p>
+      <p className="font-mono text-xs text-ink">{t('builder.additionalForm.instructions')}</p>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div className="space-y-2">

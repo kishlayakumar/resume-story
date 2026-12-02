@@ -14,12 +14,7 @@ export function DefaultBadge({
   className?: string;
 }) {
   return (
-    <span
-      className={cn(
-        'shrink-0 rounded-none border border-ink px-1 font-mono text-xs uppercase',
-        className
-      )}
-    >
+    <span className={cn('shrink-0 rounded-md border border-ink px-1 font-mono text-xs', className)}>
       {children}
     </span>
   );

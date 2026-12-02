@@ -15,10 +15,14 @@ const translate = (key: string, params?: Record<string, string | number>) =>
   params ? `${key}:${Object.values(params).join(',')}` : key;
 
 vi.mock('@/lib/i18n', () => ({ useTranslations: () => ({ t: translate, locale: 'en' }) }));
-const systemStatus = vi.hoisted(() => ({ loading: false }));
+const systemStatus = vi.hoisted(() => ({ loading: false, agentMode: false }));
+const router = vi.hoisted(() => ({ replace: vi.fn(), push: vi.fn() }));
+vi.mock('next/navigation', () => ({ useRouter: () => router }));
 vi.mock('@/lib/context/status-cache', () => ({
   useStatusCache: () => ({
-    status: systemStatus.loading ? null : { llm_configured: true },
+    status: systemStatus.loading
+      ? null
+      : { llm_configured: true, agent_mode: systemStatus.agentMode },
     isLoading: systemStatus.loading,
     incrementJobs: vi.fn(),
   }),
@@ -62,6 +66,8 @@ const item = (id: string, status: QueueItem['status'], extra: Partial<QueueItem>
   }) satisfies QueueItem;
 
 beforeEach(() => {
+  systemStatus.agentMode = false;
+  router.replace.mockClear();
   vi.clearAllMocks();
   // Drop queued one-off results a failed test may leave behind.
   for (const fn of [listResumes, fetchQueue, addJob, removeItem, clearItems, parseMetadata]) {
@@ -524,5 +530,24 @@ describe('provider status', () => {
     const add = screen.getByRole('button', { name: 'common.checking' });
     expect(add).toBeDisabled();
     expect(screen.queryByText('tailor.configureApiKeyFirst')).toBeNull();
+  });
+});
+
+describe("with the user's agent", () => {
+  it("sends the user to the New application page: the batch runs on the app's own model", async () => {
+    systemStatus.agentMode = true;
+    render(<QueuePage />);
+
+    await waitFor(() => expect(router.replace).toHaveBeenCalledWith('/apply'));
+    // Nothing of the form is shown on the way, and no prompt box opens.
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(screen.queryByRole('textbox')).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
+  });
+
+  it("stays put with the app's own model", async () => {
+    render(<QueuePage />);
+    await screen.findByRole('heading', { level: 1 });
+    expect(router.replace).not.toHaveBeenCalled();
   });
 });

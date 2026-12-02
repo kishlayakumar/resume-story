@@ -1,9 +1,35 @@
 import { fireEvent, render, screen } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { FormattingControls } from '@/components/builder/formatting-controls';
-import { DEFAULT_TEMPLATE_SETTINGS } from '@/lib/types/template-settings';
+import type { LayoutAdvice } from '@/lib/api/layout';
+import {
+  ACCENT_COLOR_MAP,
+  DEFAULT_TEMPLATE_SETTINGS,
+  OFFERED_TEMPLATES,
+} from '@/lib/types/template-settings';
 
-vi.mock('@/lib/i18n', () => ({ useTranslations: () => ({ t: (key: string) => key }) }));
+vi.mock('@/lib/i18n', () => ({
+  useTranslations: () => ({
+    t: (key: string, params?: Record<string, string | number>) =>
+      params ? `${key} ${JSON.stringify(params)}` : key,
+  }),
+}));
+
+/** A resume written for a job in the United Arab Emirates. */
+const ADVICE: LayoutAdvice = {
+  template: 'swiss-single',
+  offered: ['swiss-single', 'modern', 'swiss-two-column', 'latex'],
+  tailored: true,
+  max_pages: 2,
+  country: 'United Arab Emirates',
+  country_code: 'AE',
+  page_size: 'A4',
+  photo: 'optional',
+};
+
+/** The paper, margin, spacing and type controls are folded away until asked for. */
+const openFineTune = () =>
+  fireEvent.click(screen.getByRole('button', { name: 'builder.formatting.fineTune' }));
 
 const renderControls = () => {
   const onChange = vi.fn();
@@ -35,56 +61,166 @@ describe('FormattingControls', () => {
     }
 
     fireEvent.click(
-      screen.getByRole('radio', { name: 'builder.formatting.templates.modernTwoColumn.name' })
+      screen.getByRole('radio', { name: 'builder.formatting.templates.swissTwoColumn.name' })
     );
     expect(onChange).toHaveBeenCalledWith(
-      expect.objectContaining({ template: 'modern-two-column' })
+      expect.objectContaining({ template: 'swiss-two-column' })
     );
   });
 
-  it('offers the accent colours for both Vivid layouts but not for the plain ones', () => {
-    for (const template of ['vivid', 'vivid-single'] as const) {
+  it('offers no accent colour: a resume is drawn in the one blue of the app', () => {
+    // Blue, green, orange and red used to be on offer for these layouts.
+    for (const template of ['modern', 'vivid', 'vivid-single'] as const) {
       const { unmount } = render(
         <FormattingControls
           settings={{ ...DEFAULT_TEMPLATE_SETTINGS, template }}
           onChange={vi.fn()}
         />
       );
-      expect(
-        screen.getByRole('radiogroup', { name: 'builder.formatting.accentColor' })
-      ).toBeInTheDocument();
+      expect(screen.queryByText(/accentColor/)).not.toBeInTheDocument();
       unmount();
     }
+    // A resume saved in another colour draws in the same blue as the rest.
+    const colours = new Set(Object.values(ACCENT_COLOR_MAP).map((colour) => colour.primary));
+    expect([...colours]).toEqual(['#2B4ACB']);
+  });
+
+  it('offers the few layouts that are up to standard, not all ten', () => {
     renderControls();
-    expect(
-      screen.queryByRole('radiogroup', { name: 'builder.formatting.accentColor' })
-    ).not.toBeInTheDocument();
+    const group = screen.getByRole('radiogroup', { name: 'builder.formatting.template' });
+    const names = screen
+      .getAllByRole('radio')
+      .filter((radio) => group.contains(radio))
+      .map((radio) => radio.textContent);
+    expect(names).toEqual([
+      'builder.formatting.templates.swissSingle.name',
+      'builder.formatting.templates.modern.name',
+      'builder.formatting.templates.swissTwoColumn.name',
+      'builder.formatting.templates.latex.name',
+    ]);
+    expect(OFFERED_TEMPLATES).toHaveLength(4);
+    for (const gone of ['vivid', 'vividSingle', 'deedy', 'modernDeedy', 'clean']) {
+      expect(
+        screen.queryByRole('radio', { name: `builder.formatting.templates.${gone}.name` })
+      ).not.toBeInTheDocument();
+    }
   });
 
-  it('picks the Vivid single-column template from the tiles', () => {
-    const onChange = renderControls();
-    fireEvent.click(
-      screen.getByRole('radio', { name: 'builder.formatting.templates.vividSingle.name' })
-    );
-    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ template: 'vivid-single' }));
-  });
-
-  it('offers the Deedy template without the accent colour control', () => {
-    const onChange = renderControls();
-    fireEvent.click(screen.getByRole('radio', { name: 'builder.formatting.templates.deedy.name' }));
-    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ template: 'deedy' }));
-
+  it('keeps a layout that is no longer offered for a resume that is on it', () => {
+    const onChange = vi.fn();
     render(
       <FormattingControls
         settings={{ ...DEFAULT_TEMPLATE_SETTINGS, template: 'deedy' }}
-        onChange={vi.fn()}
+        onChange={onChange}
       />
     );
-    expect(screen.queryByText('builder.formatting.accentColor')).not.toBeInTheDocument();
+    // It still shows what the resume is on, and says it can be changed.
+    expect(
+      screen.getByRole('radio', { name: 'builder.formatting.templates.deedy.name' })
+    ).toHaveAttribute('aria-checked', 'true');
+    expect(screen.getByText(/builder\.formatting\.layout\.retired/)).toBeInTheDocument();
+    // One press moves it to the layout that fits.
+    fireEvent.click(screen.getByRole('button', { name: 'builder.formatting.layout.use' }));
+    expect(onChange).toHaveBeenCalledWith(expect.objectContaining({ template: 'swiss-single' }));
+  });
+
+  it('says which layout fits the job and its country, and why', () => {
+    render(
+      <FormattingControls settings={DEFAULT_TEMPLATE_SETTINGS} onChange={vi.fn()} advice={ADVICE} />
+    );
+    expect(
+      screen.getByText('builder.formatting.layout.bestFitFor {"country":"United Arab Emirates"}')
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText('builder.formatting.templates.swissSingle.description')
+    ).toBeInTheDocument();
+    // Paper, length and photo follow the country.
+    expect(
+      screen.getByText(
+        'builder.formatting.layout.countryFacts {"paper":"A4","pages":2} builder.formatting.layout.photo.optional'
+      )
+    ).toBeInTheDocument();
+    // The resume is already on it: nothing to press.
+    expect(screen.getByText('builder.formatting.layout.inUse')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'builder.formatting.layout.use' })).toBeNull();
+  });
+
+  it('recommends a layout for a master CV without a country or a page limit', () => {
+    render(
+      <FormattingControls
+        settings={DEFAULT_TEMPLATE_SETTINGS}
+        onChange={vi.fn()}
+        advice={{ ...ADVICE, tailored: false, max_pages: null, country: null, page_size: null }}
+        pages={5}
+      />
+    );
+    expect(screen.getByText('builder.formatting.layout.bestFit')).toBeInTheDocument();
+    expect(screen.queryByText(/countryFacts|pageLimit/)).toBeNull();
+    // A master CV holds everything and is not sent: five pages is not a problem.
+    expect(screen.queryByText(/builder\.formatting\.layout\.overLimit/)).toBeNull();
+  });
+
+  it('says when a layout takes the resume over two pages, and fits it on request', () => {
+    const onFit = vi.fn();
+    const { rerender } = render(
+      <FormattingControls
+        settings={{ ...DEFAULT_TEMPLATE_SETTINGS, template: 'swiss-two-column' }}
+        onChange={vi.fn()}
+        advice={ADVICE}
+        pages={3}
+        onFit={onFit}
+      />
+    );
+    expect(
+      screen.getByText('builder.formatting.layout.overLimit {"pages":3,"max":2}')
+    ).toBeInTheDocument();
+    fireEvent.click(
+      screen.getByRole('button', { name: 'builder.formatting.layout.fit {"max":2}' })
+    );
+    expect(onFit).toHaveBeenCalledTimes(1);
+
+    // Tightened and now two pages: the warning goes, and it says what was done.
+    rerender(
+      <FormattingControls
+        settings={{ ...DEFAULT_TEMPLATE_SETTINGS, template: 'swiss-two-column' }}
+        onChange={vi.fn()}
+        advice={ADVICE}
+        pages={2}
+        onFit={onFit}
+        fitOutcome="fitted"
+      />
+    );
+    expect(screen.queryByText(/builder\.formatting\.layout\.overLimit/)).toBeNull();
+    expect(screen.getByText('builder.formatting.layout.fitted {"max":2}')).toBeInTheDocument();
+
+    // Nothing left to tighten: the user is told to leave something out, not offered the button again.
+    rerender(
+      <FormattingControls
+        settings={{ ...DEFAULT_TEMPLATE_SETTINGS, template: 'swiss-two-column' }}
+        onChange={vi.fn()}
+        advice={ADVICE}
+        pages={3}
+        onFit={onFit}
+        fitOutcome="cannot"
+      />
+    );
+    expect(screen.getByText('builder.formatting.layout.cannotFit {"max":2}')).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /builder\.formatting\.layout\.fit/ })).toBeNull();
+  });
+
+  it('keeps the fine-tuning controls folded until asked for', () => {
+    renderControls();
+    expect(screen.queryByRole('radiogroup', { name: 'builder.formatting.pageSize' })).toBeNull();
+    expect(screen.queryByText(/effective/i)).toBeNull();
+    openFineTune();
+    expect(
+      screen.getByRole('radiogroup', { name: 'builder.formatting.pageSize' })
+    ).toBeInTheDocument();
   });
 
   it('sets spacing levels and page size through radio groups', () => {
     const onChange = renderControls();
+    openFineTune();
     const sectionSpacing = screen.getByRole('radiogroup', {
       name: 'builder.formatting.spacingSection:',
     });
@@ -108,6 +244,7 @@ describe('FormattingControls', () => {
 
   it('draws the reset icon at the Button primitive’s 16px, not a sub-16px override', () => {
     renderControls();
+    openFineTune();
     const icon = screen
       .getByRole('button', { name: 'builder.formatting.resetDefaults' })
       .querySelector('svg');
@@ -118,6 +255,7 @@ describe('FormattingControls', () => {
 
   it('toggles compact mode with a switch', () => {
     const onChange = renderControls();
+    openFineTune();
     const compact = screen.getByRole('switch', { name: 'builder.formatting.compactMode' });
     expect(compact).toHaveAttribute('aria-checked', String(DEFAULT_TEMPLATE_SETTINGS.compactMode));
     fireEvent.click(compact);

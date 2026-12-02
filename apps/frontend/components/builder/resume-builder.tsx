@@ -4,14 +4,13 @@ import React, { useState, useEffect, Suspense, useCallback, useMemo, useRef } fr
 import { useSearchParams, useRouter } from 'next/navigation';
 import { type ResumeData } from '@/components/dashboard/resume-component';
 import { ResumeForm } from './resume-form';
-import { FormattingControls } from './formatting-controls';
+import { FormattingControls, type FitOutcome } from './formatting-controls';
 import { CoverLetterEditor } from './cover-letter-editor';
 import { OutreachEditor } from './outreach-editor';
 import { CoverLetterPreview } from './cover-letter-preview';
 import { OutreachPreview } from './outreach-preview';
 import { GeneratePrompt } from './generate-prompt';
 import { InterviewPrepView } from './interview-prep-view';
-import { CommunityLinks } from '@/components/common/community-links';
 import { Button } from '@/components/ui/button';
 import { RetroTabs } from '@/components/ui/retro-tabs';
 import { PageHeader } from '@/components/ui/page-header';
@@ -48,6 +47,7 @@ import {
   fetchJobDescription,
   updateResumeTemplateSettings,
 } from '@/lib/api/resume';
+import { fetchLayoutAdvice, measureResumePages, type LayoutAdvice } from '@/lib/api/layout';
 import { JDComparisonView } from './jd-comparison-view';
 import { AtsCheckView } from './ats-check-view';
 import { WritingPanel } from './writing-panel';
@@ -55,7 +55,11 @@ import { AtsScorePanel } from './ats-score-panel';
 import { RegenerateWizard } from './regenerate-wizard';
 import { useRegenerateWizard } from '@/hooks/use-regenerate-wizard';
 import { useTranslations } from '@/lib/i18n';
-import { DEFAULT_TEMPLATE_SETTINGS, type TemplateSettings } from '@/lib/types/template-settings';
+import {
+  DEFAULT_TEMPLATE_SETTINGS,
+  tightenSettings,
+  type TemplateSettings,
+} from '@/lib/types/template-settings';
 import { withLocalizedDefaultSections } from '@/lib/utils/section-helpers';
 import { useLanguage } from '@/lib/context/language-context';
 import { buildResumeFilename, downloadBlobAsFile, openUrlInNewTab } from '@/lib/utils/download';
@@ -72,7 +76,6 @@ import {
   type ResumeDraftEnvelope,
 } from '@/lib/utils/resume-draft-storage';
 import type { RegenerateItemInput } from '@/lib/api/enrichment';
-import { AgentPromptDialog, type AgentTask } from '@/components/agent/agent-prompt-dialog';
 import { useAgentRefresh } from '@/hooks/use-agent-refresh';
 import { clearResumeWizardCompletion } from '@/lib/utils/resume-wizard-storage';
 import {
@@ -102,6 +105,10 @@ const TAB_IDS: TabId[] = [
   'writing',
 ];
 const RESUME_AUTOSAVE_DEBOUNCE_MS = 2500;
+/** Tightening steps before the builder says the resume cannot fit its page limit. */
+const MAX_FIT_STEPS = 16;
+/** Quiet time after a formatting change before the PDF is measured. */
+const PAGE_MEASURE_DEBOUNCE_MS = 400;
 const FORMATTING_SAVE_DEBOUNCE_MS = 600;
 const RESUME_AUTOSAVE_MAX_WAIT_MS = 12000;
 // Floor for the computed delay. Without it, once an unsynced streak exceeds the
@@ -355,7 +362,6 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
   const [showRegenerateDialog, setShowRegenerateDialog] = useState<
     'cover-letter' | 'outreach' | 'interview-prep' | null
   >(null);
-  const [agentTask, setAgentTask] = useState<AgentTask | null>(null);
   // Agent mode: the agent's saved version, waiting while the user has unsaved
   // edits to the same part, and when one was last applied here.
   const [agentUpdate, setAgentUpdate] = useState<ServerResume | null>(null);
@@ -735,6 +741,137 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
       formattingTimerRef.current = setTimeout(flushFormattingSave, FORMATTING_SAVE_DEBOUNCE_MS);
     },
     [resumeId, loadingState, flushFormattingSave]
+  );
+
+  // Which layout fits this resume, and the page limit a resume for a job is held to.
+  const [layoutAdvice, setLayoutAdvice] = useState<LayoutAdvice | null>(null);
+  const [pageCount, setPageCount] = useState<number | null>(null);
+  const [measureTick, setMeasureTick] = useState(0);
+  const [fitOutcome, setFitOutcome] = useState<FitOutcome>(null);
+  const fittingRef = useRef(false);
+  const fitStepsRef = useRef(0);
+  // The user's own spacing from before the builder tightened anything. A fit belongs
+  // to one layout: when the layout changes, the spacing goes back to this first.
+  const preFitRef = useRef<
+    | (Pick<TemplateSettings, 'compactMode' | 'spacing' | 'margins'> & {
+        base: TemplateSettings['fontSize']['base'];
+      })
+    | null
+  >(null);
+  const maxPages = layoutAdvice?.tailored ? layoutAdvice.max_pages : null;
+
+  useEffect(() => {
+    if (!resumeId || loadingState !== 'loaded') return;
+    let current = true;
+    fetchLayoutAdvice(resumeId).then(
+      (advice) => {
+        if (current) setLayoutAdvice(advice);
+      },
+      () => {
+        // Without advice the builder still works: the layouts on offer, no limit.
+        if (current) setLayoutAdvice(null);
+      }
+    );
+    return () => {
+      current = false;
+    };
+  }, [resumeId, loadingState]);
+
+  // The page count that holds a resume to its limit is the real PDF's, measured by the
+  // backend for the formatting on screen. Only a resume with a limit is measured.
+  const measureSeqRef = useRef(0);
+  useEffect(() => {
+    if (!resumeId || maxPages == null || loadingState !== 'loaded') return;
+    const seq = ++measureSeqRef.current;
+    // Until the new formatting is measured, the old count says nothing about it.
+    setPageCount(null);
+    const timer = setTimeout(() => {
+      measureResumePages(resumeId, templateSettings, uiLanguage).then(
+        (measured) => {
+          // A slower answer for older formatting is dropped.
+          if (seq !== measureSeqRef.current) return;
+          setPageCount(measured.page_count);
+          setMeasureTick((tick) => tick + 1);
+        },
+        (error) => {
+          if (seq !== measureSeqRef.current) return;
+          console.error('Could not measure the resume:', error);
+          fittingRef.current = false;
+          setPageCount(null);
+        }
+      );
+    }, PAGE_MEASURE_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+    // lastAutoSavedAt and lastSavedData: the PDF is drawn from the saved resume, so it is
+    // measured again after each save.
+  }, [
+    resumeId,
+    maxPages,
+    loadingState,
+    templateSettings,
+    uiLanguage,
+    lastAutoSavedAt,
+    lastSavedData,
+  ]);
+
+  // ``measured``: the page count on screen is of the settings as they are now, so the
+  // fit may act on it at once. After a change of layout it is not: the count shown is
+  // still the old layout's, and the fit waits for the preview's next measurement.
+  const startFit = useCallback((measured: boolean) => {
+    fittingRef.current = true;
+    fitStepsRef.current = 0;
+    setFitOutcome(null);
+    if (measured) setMeasureTick((tick) => tick + 1);
+  }, []);
+
+  // One step per measurement: tighten, let the preview measure again, stop when it fits.
+  const settingsRef = useRef(templateSettings);
+  settingsRef.current = templateSettings;
+  useEffect(() => {
+    if (!fittingRef.current || maxPages == null || pageCount == null) return;
+    if (pageCount <= maxPages) {
+      fittingRef.current = false;
+      if (fitStepsRef.current > 0) setFitOutcome('fitted');
+      return;
+    }
+    const next = tightenSettings(settingsRef.current);
+    if (!next || fitStepsRef.current >= MAX_FIT_STEPS) {
+      fittingRef.current = false;
+      setFitOutcome('cannot');
+      return;
+    }
+    if (fitStepsRef.current === 0 && preFitRef.current === null) {
+      const { compactMode, spacing, margins, fontSize } = settingsRef.current;
+      preFitRef.current = { compactMode, spacing, margins, base: fontSize.base };
+    }
+    fitStepsRef.current += 1;
+    handleSettingsChange(next);
+    // Runs once per measurement, not per settings change: each step waits for its page count.
+    // oxlint-disable-next-line react-hooks/exhaustive-deps -- see above
+  }, [measureTick]);
+
+  // A new layout is held to the limit at once: whatever is chosen, it fits or says why not.
+  const handleFormattingChange = useCallback(
+    (next: TemplateSettings) => {
+      const layoutChanged = next.template !== settingsRef.current.template;
+      if (layoutChanged && preFitRef.current) {
+        // Undo what was tightened for the old layout: the new one is fitted from scratch.
+        const own = preFitRef.current;
+        next = {
+          ...next,
+          compactMode: own.compactMode,
+          spacing: own.spacing,
+          margins: own.margins,
+          fontSize: { ...next.fontSize, base: own.base },
+        };
+      }
+      // Any other change is the user's own: it becomes the spacing to go back to.
+      preFitRef.current = null;
+      if (layoutChanged && maxPages != null) startFit(false);
+      else if (!fittingRef.current) setFitOutcome(null);
+      handleSettingsChange(next);
+    },
+    [handleSettingsChange, maxPages, startFit]
   );
 
   // Save pending formatting before switching resumes, leaving the builder, or a
@@ -1279,10 +1416,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
 
   const handleStartRegenerate = async () => {
     const didSave = await flushResumeChanges(true);
-    if (didSave) {
-      if (agentMode) setAgentTask('regenerate');
-      else regenerateWizard.startRegenerate();
-    }
+    if (didSave) regenerateWizard.startRegenerate();
   };
 
   const handleDownload = async () => {
@@ -1541,11 +1675,8 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
   };
 
   const handleGenerateCoverLetter = () => {
-    if (!resumeId || loadingState !== 'loaded') return;
-    if (agentMode) {
-      setAgentTask('coverLetter');
-      return;
-    }
+    // With the user's agent the letter is written with the application, not here.
+    if (!resumeId || loadingState !== 'loaded' || agentMode) return;
     // If content exists, show confirmation dialog
     if (coverLetter) {
       setShowRegenerateDialog('cover-letter');
@@ -1590,11 +1721,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
   };
 
   const handleGenerateOutreach = () => {
-    if (!resumeId || loadingState !== 'loaded') return;
-    if (agentMode) {
-      setAgentTask('outreach');
-      return;
-    }
+    if (!resumeId || loadingState !== 'loaded' || agentMode) return;
     // If content exists, show confirmation dialog
     if (outreachMessage) {
       setShowRegenerateDialog('outreach');
@@ -1603,19 +1730,24 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
     void doGenerateOutreach();
   };
 
+  // With the user's agent the preparation is written with the application, and
+  // shown on the application's page: nothing is generated from the builder.
   const canGenerateInterviewPrep =
     Boolean(resumeId) &&
     loadingState === 'loaded' &&
     isTailoredResume &&
-    jobContextStatus === 'available';
+    jobContextStatus === 'available' &&
+    !agentMode;
 
   const interviewPrepUnavailableMessage = !resumeId
     ? t('interviewPrep.saveRequiredDescription')
-    : jobContextStatus === 'loading'
-      ? t('interviewPrep.loadingContextDescription')
-      : jobContextStatus === 'missing'
-        ? t('interviewPrep.missingContextDescription')
-        : null;
+    : agentMode
+      ? t('builder.generatePrompt.agentDescription')
+      : jobContextStatus === 'loading'
+        ? t('interviewPrep.loadingContextDescription')
+        : jobContextStatus === 'missing'
+          ? t('interviewPrep.missingContextDescription')
+          : null;
 
   const doGenerateInterviewPrep = async () => {
     if (!canGenerateInterviewPrep || !resumeId) return;
@@ -1645,10 +1777,6 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
 
   const handleGenerateInterviewPrep = () => {
     if (!canGenerateInterviewPrep) return;
-    if (agentMode) {
-      setAgentTask('interviewPrep');
-      return;
-    }
     if (interviewPrep) {
       setShowRegenerateDialog('interview-prep');
       return;
@@ -1707,9 +1835,9 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
   const nothingYet = <EmptyState className="px-6" title={t('builder.panels.nothingYet')} />;
 
   return (
-    <div className="h-screen w-full bg-canvas flex justify-center items-center p-2 md:p-4">
-      {/* Main Container */}
-      <div className="w-full h-full border border-ink bg-canvas shadow-sw-lg flex flex-col">
+    <div className="h-screen w-full bg-canvas flex justify-center items-center">
+      {/* Main container: the page has no frame; the two panels carry the structure */}
+      <div className="w-full h-full bg-canvas flex flex-col">
         {/* Header: one compact toolbar row (owner F2, builder only) */}
         <PageHeader className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 px-6 py-3 md:px-6 md:py-3 no-print">
           <div className="flex min-w-0 flex-wrap items-center gap-x-4 gap-y-2">
@@ -1720,10 +1848,6 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
             <PageHeader.Title className="text-2xl leading-tight md:text-3xl">
               {t('nav.builder')}
             </PageHeader.Title>
-            <p className="font-mono text-xs font-bold uppercase tracking-wide text-steel">
-              {'// '}
-              {resumeId ? t('builder.editMode') : t('builder.createAndPreview')}
-            </p>
             <span role="status">
               {resumeSaveStatus && (
                 <StatusIndicator tone={resumeSaveStatus.tone} live={false}>
@@ -1734,20 +1858,21 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
-            {/* Community links: quiet ghost actions, left of the tab's own actions */}
-            <CommunityLinks variant="builder" />
-
             {/* Resume tab actions */}
             {activeTab === 'resume' && (
               <>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleStartRegenerate}
-                  disabled={!resumeId || isSaving}
-                >
-                  {t('builder.regenerate.buttonLabel')}
-                </Button>
+                {/* The app's own model rewrites parts on request; the user's agent
+                    writes the whole resume when the posting is saved. */}
+                {!agentMode && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleStartRegenerate}
+                    disabled={!resumeId || isSaving}
+                  >
+                    {t('builder.regenerate.buttonLabel')}
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   size="sm"
@@ -1786,17 +1911,19 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
             {/* Cover letter tab actions */}
             {activeTab === 'cover-letter' && coverLetter && (
               <>
-                <Button
-                  variant="outline"
-                  size="sm"
-                  onClick={handleGenerateCoverLetter}
-                  disabled={isGeneratingCoverLetter}
-                >
-                  {isGeneratingCoverLetter && (
-                    <SpinnerGap aria-hidden="true" className="animate-spin" />
-                  )}
-                  {t('coverLetter.regenerate')}
-                </Button>
+                {!agentMode && (
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleGenerateCoverLetter}
+                    disabled={isGeneratingCoverLetter}
+                  >
+                    {isGeneratingCoverLetter && (
+                      <SpinnerGap aria-hidden="true" className="animate-spin" />
+                    )}
+                    {t('coverLetter.regenerate')}
+                  </Button>
+                )}
                 <Button
                   variant="outline"
                   size="sm"
@@ -1810,7 +1937,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
             )}
 
             {/* Outreach tab actions (Copy lives in the editor) */}
-            {activeTab === 'outreach' && outreachMessage && (
+            {activeTab === 'outreach' && outreachMessage && !agentMode && (
               <Button
                 variant="outline"
                 size="sm"
@@ -1823,7 +1950,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
             )}
 
             {/* Interview prep tab actions */}
-            {activeTab === 'interview-prep' && interviewPrep && (
+            {activeTab === 'interview-prep' && interviewPrep && !agentMode && (
               <Button
                 variant="outline"
                 size="sm"
@@ -1888,7 +2015,11 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                   <>
                     <FormattingControls
                       settings={templateSettings}
-                      onChange={handleSettingsChange}
+                      onChange={handleFormattingChange}
+                      advice={layoutAdvice}
+                      pages={pageCount}
+                      onFit={() => startFit(true)}
+                      fitOutcome={fitOutcome}
                     />
                     <ResumeForm
                       key={resumeFormKey}
@@ -1913,6 +2044,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                     isGenerating={isGeneratingCoverLetter}
                     onGenerate={handleGenerateCoverLetter}
                     isTailoredResume={isTailoredResume}
+                    agentMode={agentMode}
                   />
                 ))}
 
@@ -1931,6 +2063,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                     isGenerating={isGeneratingOutreach}
                     onGenerate={handleGenerateOutreach}
                     isTailoredResume={isTailoredResume}
+                    agentMode={agentMode}
                   />
                 ))}
 
@@ -1966,7 +2099,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                   )}
 
                   <div className="border-2 border-ink bg-white p-4">
-                    <h3 className="font-mono text-sm font-bold uppercase mb-2">
+                    <h3 className="font-mono text-sm font-bold mb-2">
                       {t('builder.jdMatch.aboutTitle')}
                     </h3>
                     <p className="text-sm text-ink-soft leading-relaxed">
@@ -1975,7 +2108,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                   </div>
 
                   <div className="border-2 border-ink bg-canvas p-4">
-                    <h3 className="font-mono text-sm font-bold uppercase mb-2">
+                    <h3 className="font-mono text-sm font-bold mb-2">
                       {t('builder.jdMatch.highlightedKeywordsTitle')}
                     </h3>
                     <p className="text-sm text-ink-soft leading-relaxed">
@@ -2007,7 +2140,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                   </div>
 
                   <div className="border-2 border-ink bg-white p-4">
-                    <h3 className="font-mono text-sm font-bold uppercase mb-2">
+                    <h3 className="font-mono text-sm font-bold mb-2">
                       {t('builder.jdMatch.tipsTitle')}
                     </h3>
                     <ul className="text-sm text-ink-soft space-y-1 list-disc list-inside">
@@ -2028,7 +2161,6 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                     setResumeFormKey((key) => key + 1);
                   }}
                   agentMode={agentMode}
-                  onAgentPrompt={() => setAgentTask('improveWriting')}
                 />
               )}
 
@@ -2036,7 +2168,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
               {activeTab === 'ats-check' && (
                 <div className="space-y-4">
                   <div className="border-2 border-ink bg-white p-4">
-                    <h3 className="font-mono text-sm font-bold uppercase mb-2">
+                    <h3 className="font-mono text-sm font-bold mb-2">
                       {t('builder.atsCheck.aboutTitle')}
                     </h3>
                     <p className="text-sm text-ink-soft leading-relaxed">
@@ -2044,7 +2176,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                     </p>
                   </div>
                   <div className="border-2 border-ink bg-canvas p-4">
-                    <h3 className="font-mono text-sm font-bold uppercase mb-2">
+                    <h3 className="font-mono text-sm font-bold mb-2">
                       {t('builder.atsCheck.roundTripTitle')}
                     </h3>
                     <p className="text-sm text-ink-soft leading-relaxed">
@@ -2052,7 +2184,7 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                     </p>
                   </div>
                   <div className="border-2 border-ink bg-white p-4">
-                    <h3 className="font-mono text-sm font-bold uppercase mb-2">
+                    <h3 className="font-mono text-sm font-bold mb-2">
                       {t('builder.atsCheck.tipsTitle')}
                     </h3>
                     <ul className="text-sm text-ink-soft space-y-1 list-disc list-inside">
@@ -2085,11 +2217,17 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                     label: t('builder.previewTabs.coverLetter'),
                     disabled: !coverLetter,
                   },
-                  {
-                    id: 'outreach',
-                    label: t('builder.previewTabs.outreach'),
-                    disabled: !outreachMessage,
-                  },
+                  // The user's agent writes no outreach message, so the tab would
+                  // only ever be a dead one there.
+                  ...(agentMode && !outreachMessage
+                    ? []
+                    : [
+                        {
+                          id: 'outreach',
+                          label: t('builder.previewTabs.outreach'),
+                          disabled: !outreachMessage,
+                        },
+                      ]),
                   {
                     id: 'interview-prep',
                     label: t('builder.previewTabs.interviewPrep'),
@@ -2124,6 +2262,8 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
                 <PaginatedPreview
                   resumeData={localizedResumeDataForPreview}
                   settings={templateSettings}
+                  pdfPages={maxPages != null ? pageCount : undefined}
+                  maxPages={maxPages}
                 />
               )}
 
@@ -2191,14 +2331,6 @@ const ResumeBuilderContent = ({ agentMode = false }: ResumeBuilderProps) => {
           </div>
         </div>
       </div>
-
-      {agentMode && (
-        <AgentPromptDialog
-          task={agentTask}
-          resumeId={resumeId ?? ''}
-          onClose={() => setAgentTask(null)}
-        />
-      )}
 
       {/* Regenerate Confirmation Dialog */}
       <ConfirmDialog

@@ -1,6 +1,6 @@
-# Contributing to Resume-Matcher on GitHub
+# Contributing to Resume Story
 
-Thank you for taking the time to contribute to [Resume-Matcher](https://github.com/srbhr/Resume-Matcher).
+Thank you for taking the time to contribute to Resume Story.
 
 We want you to have a great experience making your first contribution.
 
@@ -42,13 +42,13 @@ Follow these steps to set up the environment and run the application.
 
 ## How to install
 
-1. Fork the repository [here](https://github.com/srbhr/Resume-Matcher/fork).
+1. Fork this repository on GitHub.
 
 2. Clone the forked repository.
 
    ```bash
-   git clone https://github.com/<YOUR-USERNAME>/Resume-Matcher.git
-   cd Resume-Matcher
+   git clone https://github.com/<YOUR-USERNAME>/resume-story.git
+   cd resume-story
    ```
 
 3. Follow [SETUP.md](../SETUP.md) to install prerequisites (Python 3.14+, Node.js, [uv](https://docs.astral.sh/uv/)) and configure an LLM provider.
@@ -104,18 +104,14 @@ git config core.hooksPath .githooks
 
 See [`.githooks/README.md`](../.githooks/README.md) for details.
 
-## Join Us, Contribute!
+## What helps most
 
-Pull Requests & Issues are not just welcomed, they're celebrated! Let's create together.
+Pull requests and issues are welcome.
 
-🎉 Join our lively [Discord](https://dsc.gg/resume-matcher) community and discuss away!
+- **Country conventions.** `apps/backend/app/services/country_guide.py` holds what a recruiter in each country expects (length, paper, photo, salary, right to work). If you hire or apply in a country and an entry is wrong or missing, fix it and say what you checked it against.
+- **Reply reading.** `apps/backend/app/services/reply_signals.py` reads an employer's email into a board stage in seven languages. Add phrases for your language, with a test in `tests/unit/test_reply_signals.py` for each.
+- **Job boards.** `apps/backend/app/services/job_fetch.py` reads a posting from a link. If a board you use is read badly, open an issue with the link.
+- **Translations** of the interface, in `apps/frontend/messages/`.
+- Bugs: open an issue with what you did, what you expected and what happened.
 
-💡 Spot a problem? Create an issue!
-
-👩‍💻 Dive in and help resolve existing [issues](https://github.com/srbhr/Resume-Matcher/issues).
-
-🔔 Share your thoughts in our [Discussions & Announcements](https://github.com/srbhr/Resume-Matcher/discussions).
-
-🚀 Explore and improve our [Landing Page](https://github.com/srbhr/website-for-resume-matcher). PRs always welcome!
-
-📚 Contribute to the [Resume Matcher Docs](https://github.com/srbhr/Resume-Matcher-Docs) and help people get started with using the software.
+Never attach your own CV, a real job application or anything from `apps/backend/data/` or `jobs/` to an issue.

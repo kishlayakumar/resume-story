@@ -26,14 +26,14 @@ describe('Toaster', () => {
     // data-styled="false" switches off every sonner rule that sets colour or shape.
     expect(element).toHaveAttribute('data-styled', 'false');
     expect(element).toHaveClass(
-      'rounded-none',
+      'rounded-lg',
       'border',
       'border-ink',
       'bg-white',
       'shadow-sw-default',
       'font-sans'
     );
-    expect(element.className).not.toMatch(/rounded-(?!none)|shadow-(?!sw-)/);
+    expect(element.className).not.toMatch(/shadow-(?!sw-)/);
     expect(screen.getByText('Resume downloaded')).toHaveClass('text-ink');
   });
 
@@ -77,7 +77,7 @@ describe('Toaster', () => {
     // The close button matches the Dialog's: a ghost icon button with a 44px hit area.
     expect(close).toHaveClass('h-8', 'w-8', 'before:absolute');
     // The action button presses in on hover like every other Button.
-    expect(action).toHaveClass('shadow-sw-sm', 'hover:translate-x-px', 'hover:shadow-none');
+    expect(action).toHaveClass('shadow-sw-sm', 'active:shadow-none');
   });
 
   it('labels the region and the close button in the UI language, and closes on click', async () => {

@@ -346,9 +346,7 @@ export function ResumeUploadDialog({
                   aria-hidden="true"
                   className="w-10 h-10 animate-spin text-primary mb-4"
                 />
-                <p className="font-mono text-sm font-bold uppercase text-primary">
-                  {t('common.uploading')}
-                </p>
+                <p className="font-mono text-sm font-bold text-primary">{t('common.uploading')}</p>
               </div>
             ) : currentFile ? (
               <div className="flex items-center justify-between gap-4">
@@ -383,13 +381,13 @@ export function ResumeUploadDialog({
               </div>
             ) : (
               <div className="flex flex-col items-center py-4">
-                <div className="w-12 h-12 border border-ink bg-white shadow-sw-nested flex items-center justify-center mb-4">
+                <div className="w-12 h-12 border border-ink bg-white rounded-lg shadow-sw-nested flex items-center justify-center mb-4">
                   <UploadSimple aria-hidden="true" className="w-6 h-6 text-ink" />
                 </div>
                 <p id={dropzoneTitleId} className="font-bold text-lg mb-1">
                   {t('dashboard.uploadDialog.dropzoneTitle')}
                 </p>
-                <p id={dropzoneHintId} className="font-mono text-xs text-steel uppercase">
+                <p id={dropzoneHintId} className="font-mono text-xs text-steel">
                   {t('dashboard.uploadDialog.dropzoneSubtitle')}
                 </p>
               </div>

@@ -320,8 +320,8 @@ describe('dashboard tiles are keyboard-reachable', () => {
       section.compareDocumentPosition(firstTile) & Node.DOCUMENT_POSITION_FOLLOWING
     ).toBeTruthy();
 
-    // The visible "Resume Matcher" text next to the logo already names it.
-    expect(screen.queryByAltText('Resume Matcher')).toBeNull();
+    // The visible "Resume Story" text next to the logo already names it.
+    expect(screen.queryByAltText('Resume Story')).toBeNull();
   });
 
   it('makes the add-track tile a native button', async () => {
@@ -456,12 +456,12 @@ describe('dashboard tile highlight and the one blue action', () => {
     expect(document.querySelectorAll('button.bg-primary, a.bg-primary')).toHaveLength(1);
 
     // The tile is not highlighted: only the + button reacts to the pointer, through the Button
-    // primitive's own hover (darker blue, 1px press-in) and its primary focus ring.
+    // primitive's own hover (darker blue) and its primary focus ring.
     expect(classes(create)).toEqual(
       expect.arrayContaining([
         'hover:bg-primary-hover',
-        'hover:translate-x-px',
-        'hover:translate-y-px',
+        'shadow-sw-sm',
+        'active:shadow-none',
         'focus-visible:ring-primary',
       ])
     );

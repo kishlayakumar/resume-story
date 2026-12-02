@@ -1,17 +1,17 @@
 import * as React from 'react';
 import { cn } from '@/lib/utils';
 
+/** Kept so callers need not change. A header no longer draws a mark for it. */
 export type PanelTone = 'input' | 'output' | 'neutral';
 
-const SQUARE: Record<PanelTone, string> = {
-  input: 'bg-primary',
-  output: 'bg-success',
-  neutral: 'bg-ink',
-};
-
-/** Swiss panel header: role square + mono caption, optional right-hand actions. Server-safe. */
+/**
+ * Section header: a heading on a hairline, with optional right-hand actions. Server-safe.
+ *
+ * It used to open with a dot coloured by ``tone`` (blue, green or ink). The dot meant
+ * nothing to a user and read as a status mark beside the real ones, so it is gone:
+ * colour in this app is for meaning.
+ */
 export function PanelHeader({
-  tone = 'neutral',
   title,
   level: Heading = 'h2',
   titleId,
@@ -29,19 +29,13 @@ export function PanelHeader({
   return (
     <div
       className={cn(
-        'mb-4 flex items-center justify-between gap-4 border-b-2 border-ink pb-2',
+        'mb-4 flex items-center justify-between gap-4 border-b border-ink pb-3',
         className
       )}
     >
-      <div className="flex min-w-0 items-center gap-2">
-        <span aria-hidden="true" className={cn('size-3 shrink-0', SQUARE[tone])} />
-        <Heading
-          id={titleId}
-          className="truncate font-mono text-xs font-bold uppercase tracking-wider text-ink"
-        >
-          {title}
-        </Heading>
-      </div>
+      <Heading id={titleId} className="min-w-0 truncate font-sans text-base font-semibold text-ink">
+        {title}
+      </Heading>
       {children != null && children !== false && (
         <div className="flex shrink-0 items-center gap-2">{children}</div>
       )}

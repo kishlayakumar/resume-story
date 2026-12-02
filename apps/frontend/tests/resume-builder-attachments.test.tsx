@@ -273,7 +273,7 @@ describe('builder preview tabs', () => {
 });
 
 describe('builder footer', () => {
-  it('has no footer bar: the page frame ends with the panel grid', async () => {
+  it('has no footer bar and no frame: the page ends with the panel grid', async () => {
     fetchResume.mockResolvedValue(response());
     const Builder = await importBuilder();
     const { container } = render(<Builder />);
@@ -283,15 +283,18 @@ describe('builder footer', () => {
 
     // The module label and its logo are gone with the bar.
     expect(screen.queryByText('builder.footer.moduleLabel')).not.toBeInTheDocument();
-    expect(screen.queryByAltText('Resume Matcher')).not.toBeInTheDocument();
+    expect(screen.queryByAltText('Resume Story')).not.toBeInTheDocument();
 
-    // The frame's last child is the content grid, which takes the freed height (flex-1) so the
-    // panels fill the frame down to its border with no gap left behind.
-    const frame = container.querySelector('.shadow-sw-lg') as HTMLElement;
-    expect(frame).toHaveClass('flex', 'flex-col', 'h-full');
-    const grid = frame.lastElementChild as HTMLElement;
+    // The page has no frame any more: no border and no shadow round the whole builder.
+    expect(container.querySelector('.shadow-sw-lg')).toBeNull();
+    // The column's last child is the content grid, which takes the freed height (flex-1) so
+    // the panels fill the window with no gap left behind.
+    const column = (container.firstElementChild as HTMLElement).firstElementChild as HTMLElement;
+    expect(column).toHaveClass('flex', 'flex-col', 'h-full');
+    expect(column).not.toHaveClass('border', 'border-ink');
+    const grid = column.lastElementChild as HTMLElement;
     expect(grid).toHaveClass('grid', 'flex-1', 'min-h-0');
-    expect(frame.querySelector(':scope > .border-t')).toBeNull();
+    expect(column.querySelector(':scope > .border-t')).toBeNull();
   });
 });
 
@@ -665,27 +668,52 @@ it('retains a matching restored attachment backup when replacement storage write
 });
 
 describe('builder in agent mode', () => {
-  it.each([
-    ['cover-letter', 'agentPrompt.coverLetter.title'],
-    ['outreach', 'agentPrompt.outreach.title'],
-    ['interview-prep', 'agentPrompt.interviewPrep.title'],
-  ] as const)('%s shows a prompt for the agent instead of generating', async (kind, title) => {
+  // With the user's agent these are written together with the application. Nothing is
+  // generated from the builder, and no prompt is handed to the user to carry elsewhere.
+  it.each(['cover-letter', 'outreach', 'interview-prep'] as const)(
+    '%s generates nothing and opens no prompt',
+    async (kind) => {
+      fetchResume.mockResolvedValue(response());
+      currentSearch = `id=a&tab=${kind}`;
+      const Builder = await importBuilder();
+      render(<Builder agentMode />);
+      await act(async () => {
+        await fetchResume.mock.results[0].value;
+      });
+      const buttons = await screen.findAllByRole('button', { name: `generate-${kind}` });
+      if (kind === 'interview-prep') {
+        await waitFor(() => expect(fetchJobDescription).toHaveBeenCalledWith('a'));
+      }
+      await act(async () => buttons.at(-1)?.click());
+
+      expect(screen.queryByRole('dialog')).toBeNull();
+      expect(generateCoverLetter).not.toHaveBeenCalled();
+      expect(generateOutreachMessage).not.toHaveBeenCalled();
+      expect(generateInterviewPrep).not.toHaveBeenCalled();
+    }
+  );
+
+  it('offers no rewrite by the app and no dead outreach tab', async () => {
     fetchResume.mockResolvedValue(response());
-    currentSearch = `id=a&tab=${kind}`;
+    currentSearch = 'id=a';
     const Builder = await importBuilder();
-    render(<Builder agentMode />);
+    const agent = render(<Builder agentMode />);
     await act(async () => {
       await fetchResume.mock.results[0].value;
     });
-    const buttons = await screen.findAllByRole('button', { name: `generate-${kind}` });
-    if (kind === 'interview-prep') {
-      await waitFor(() => expect(fetchJobDescription).toHaveBeenCalledWith('a'));
-    }
-    await act(async () => buttons.at(-1)?.click());
+    await screen.findByRole('tab', { name: 'builder.previewTabs.resume' });
+    expect(screen.queryByRole('button', { name: 'builder.regenerate.buttonLabel' })).toBeNull();
+    expect(screen.queryByRole('tab', { name: 'builder.previewTabs.outreach' })).toBeNull();
+    agent.unmount();
 
-    expect(await screen.findByRole('dialog', { name: title })).toBeInTheDocument();
-    expect(generateCoverLetter).not.toHaveBeenCalled();
-    expect(generateOutreachMessage).not.toHaveBeenCalled();
-    expect(generateInterviewPrep).not.toHaveBeenCalled();
+    // With the app's own model both are there.
+    render(<Builder />);
+    await act(async () => {
+      await fetchResume.mock.results[1].value;
+    });
+    expect(
+      await screen.findByRole('button', { name: 'builder.regenerate.buttonLabel' })
+    ).toBeInTheDocument();
+    expect(screen.getByRole('tab', { name: 'builder.previewTabs.outreach' })).toBeInTheDocument();
   });
 });

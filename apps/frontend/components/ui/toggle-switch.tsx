@@ -36,15 +36,13 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
     <div
       className={cn(
         'flex items-center justify-between gap-4',
-        variant === 'card' && 'border border-ink bg-white p-4 shadow-sw-nested',
+        variant === 'card' && 'rounded-lg border border-ink bg-white p-4 shadow-sw-nested',
         disabled && 'cursor-not-allowed opacity-50',
         className
       )}
     >
       <label htmlFor={switchId} className={cn('min-w-0 flex-1', !disabled && 'cursor-pointer')}>
-        <span className="block font-mono text-sm font-bold uppercase tracking-wider text-ink">
-          {label}
-        </span>
+        <span className="block font-sans text-sm font-semibold text-ink">{label}</span>
         {description && (
           <span className="mt-1 block font-sans text-xs text-steel">{description}</span>
         )}
@@ -57,7 +55,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
         disabled={disabled}
         onClick={() => !disabled && onCheckedChange(!checked)}
         className={cn(
-          'relative inline-flex h-6 w-12 shrink-0 items-center border-2 border-ink transition-colors',
+          'relative inline-flex h-6 w-11 shrink-0 items-center rounded-full border border-field transition-colors',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-canvas',
           'disabled:cursor-not-allowed',
           checked ? 'bg-ink' : 'bg-panel'
@@ -66,7 +64,7 @@ export const ToggleSwitch: React.FC<ToggleSwitchProps> = ({
         <span
           aria-hidden="true"
           className={cn(
-            'pointer-events-none block h-4 w-4 border border-ink bg-white transition-transform',
+            'pointer-events-none block size-4 rounded-full border border-field bg-white transition-transform',
             checked ? 'translate-x-6' : 'translate-x-1'
           )}
         />

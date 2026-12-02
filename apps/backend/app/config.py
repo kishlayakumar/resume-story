@@ -281,6 +281,48 @@ def _get_llm_api_key_with_fallback() -> str:
     return config_keys.get(config_provider, "")
 
 
+#: The database file's name before the project was renamed; still opened when present.
+LEGACY_SQLITE_NAME = "resume_matcher.db"
+
+#: The folder inside the app's own folder where data was kept before it moved out.
+APP_DATA_DIR = Path(__file__).parent.parent / "data"
+#: Where a new install keeps the user's data, under their home folder.
+HOME_DATA_DIR_PARTS = (".resume-story", "data")
+#: Any of these in ``APP_DATA_DIR`` means an install already keeps its data there.
+_DATA_FILES = (
+    "resume_story.db",
+    LEGACY_SQLITE_NAME,
+    "database.json",
+    "config.json",
+    ".secret_key",
+)
+
+
+def default_data_dir(
+    app_data_dir: Path | None = None, home: Path | None = None
+) -> Path:
+    """Where the user's data is kept when ``DATA_DIR`` is not set.
+
+    A new install writes to ``~/.resume-story/data``: outside the app's folder,
+    so the master CV and the applications are still there when the app is
+    fetched again or moved, and the next session finds them.
+
+    Two installs keep the folder inside the app: one that already has data
+    there (it is never moved for the user), and a container, whose data folder
+    is a mounted volume.
+    """
+    inside = app_data_dir if app_data_dir is not None else APP_DATA_DIR
+    if os.path.ismount(inside) or any((inside / name).exists() for name in _DATA_FILES):
+        return inside
+    try:
+        return (home if home is not None else Path.home()).joinpath(
+            *HOME_DATA_DIR_PARTS
+        )
+    except RuntimeError:
+        # No home folder can be worked out for this user.
+        return inside
+
+
 class Settings(BaseSettings):
     """Application settings loaded from environment variables."""
 
@@ -335,6 +377,17 @@ class Settings(BaseSettings):
     reload: bool = False
     log_level: Literal["CRITICAL", "ERROR", "WARNING", "INFO", "DEBUG"] = "INFO"
     frontend_base_url: str = "http://localhost:3000"
+
+    # How many master resumes a user may keep. One by default: every application
+    # is cut from a single master CV. Raise it (up to 5) for one per career track.
+    max_master_resumes: int = Field(default=1, ge=1, le=5)
+
+    # Unattended agent runs (agent mode). The app starts the user's Claude Code
+    # for tasks that need no decision from them, such as reading a master CV
+    # that was just uploaded. The model it is started with, and the most one run
+    # may spend in the CLI's own estimate.
+    agent_run_model: str = "sonnet"
+    agent_run_budget_usd: float = Field(default=2.0, gt=0, le=20)
 
     # Total timeout for AI operations, including validation, database preloads,
     # model attempts and persistence. Nested stages share one deadline. It MUST be
@@ -430,8 +483,14 @@ class Settings(BaseSettings):
         hosts.update(h.strip() for h in self.allowed_hosts.split(",") if h.strip())
         return sorted(hosts)
 
-    # Paths
-    data_dir: Path = Path(__file__).parent.parent / "data"
+    # Paths. DATA_DIR in the environment or in .env names another folder.
+    data_dir: Path = Field(default_factory=default_data_dir)
+
+    @field_validator("data_dir", mode="after")
+    @classmethod
+    def expand_data_dir(cls, v: Path) -> Path:
+        """``DATA_DIR=~/somewhere`` means the user's home folder."""
+        return v.expanduser()
 
     # Optional PostgreSQL backend. Unset: SQLite in data_dir.
     database_url: str | None = None
@@ -458,8 +517,14 @@ class Settings(BaseSettings):
 
     @property
     def sqlite_path(self) -> Path:
-        """Path to the SQLite database file (primary data store)."""
-        return self.data_dir / "resume_matcher.db"
+        """Path to the SQLite database file (primary data store).
+
+        An install that predates the project's rename keeps the file it has:
+        the old name is used while it exists and the new one does not.
+        """
+        current = self.data_dir / "resume_story.db"
+        legacy = self.data_dir / LEGACY_SQLITE_NAME
+        return legacy if legacy.exists() and not current.exists() else current
 
     @property
     def config_path(self) -> Path:

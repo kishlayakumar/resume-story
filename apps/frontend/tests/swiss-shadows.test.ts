@@ -13,35 +13,38 @@ const shadows = Object.fromEntries(
     value.trim(),
   ])
 );
-// x y blur spread colour
+// x y blur spread colour, e.g. "0px 8px 20px -6px rgb(20 28 40 / 0.18)"
 const parse = (value: string) => {
   const [x, y, blur, spread, ...colour] = value.split(/\s+/);
-  return { x, y, blur, spread, colour: colour.join(' ') };
+  const alpha = Number(colour.join(' ').match(/\/\s*([\d.]+)\)/)?.[1] ?? 1);
+  return { x, y: parseFloat(y), blur: parseFloat(blur), spread, colour: colour.join(' '), alpha };
 };
+// From what sits lowest to what floats highest.
+const FLOATING = ['sm', 'default', 'card', 'lg', 'xl'];
 
-describe('Swiss shadow tokens', () => {
-  it('defines the solid roles and the nested role', () => {
+describe('elevation tokens', () => {
+  it('defines one shadow per role', () => {
     expect(Object.keys(shadows).sort()).toEqual(['card', 'default', 'lg', 'nested', 'sm', 'xl']);
   });
 
-  it('never blurs or spreads a shadow', () => {
-    for (const value of Object.values(shadows)) {
-      const { blur, spread } = parse(value);
-      expect(blur).toBe('0px');
-      expect(spread).toBe('0px');
+  it('keeps boxes in the page flat: their hairline carries them', () => {
+    const { y, blur, alpha } = parse(shadows.nested);
+    expect([y, blur, alpha]).toEqual([0, 0, 0]);
+  });
+
+  it('casts soft ink shadows straight down from what floats, never a hard sideways offset', () => {
+    for (const name of FLOATING) {
+      const shadow = parse(shadows[name]);
+      expect(shadow.x, name).toBe('0px');
+      expect(shadow.blur, name).toBeGreaterThan(0);
+      expect(shadow.colour, name).toMatch(/^rgb\(20 28 40 \/ 0\.\d+\)$/);
+      expect(shadow.alpha, name).toBeLessThanOrEqual(0.3);
     }
   });
 
-  it('keeps floating and pressable roles solid ink and the nested role translucent ink', () => {
-    for (const name of ['sm', 'default', 'lg', 'xl', 'card']) {
-      expect(parse(shadows[name]).colour).toBe('#000000');
-    }
-    expect(parse(shadows.nested)).toEqual({
-      x: '4px',
-      y: '4px',
-      blur: '0px',
-      spread: '0px',
-      colour: 'rgb(0 0 0 / 0.15)',
-    });
+  it('grows the shadow with the height of the layer', () => {
+    const offsets = FLOATING.map((name) => parse(shadows[name]).y);
+    expect(offsets).toEqual([...offsets].sort((a, b) => a - b));
+    expect(new Set(offsets).size).toBe(offsets.length);
   });
 });

@@ -156,7 +156,7 @@ export function ChatGptConnection({
   const showPlanDeclined = status?.plan_declined && outcome !== 'plan_declined';
 
   return (
-    <div className="space-y-4 border border-ink bg-white p-4 shadow-sw-nested">
+    <div className="space-y-4 border border-ink bg-white p-4 rounded-lg shadow-sw-nested">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="flex min-w-0 flex-wrap items-center gap-2">
           {status === null ? (
@@ -174,7 +174,7 @@ export function ChatGptConnection({
           href={CHATGPT_USAGE_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-primary underline-offset-4 hover:underline"
+          className="inline-flex items-center gap-1 font-mono text-xs text-primary underline-offset-4 hover:underline"
         >
           {t('settings.chatgpt.manageUsage')}
           <ArrowSquareOut aria-hidden="true" className="size-3.5" />

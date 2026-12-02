@@ -148,12 +148,12 @@ export const SectionHeader: React.FC<SectionHeaderProps> = ({
                 </Button>
               )}
               {!section.isDefault && (
-                <span className="font-mono text-xs uppercase tracking-wider text-steel bg-paper px-2 py-1 border border-paper">
+                <span className="font-mono text-xs text-steel bg-paper px-2 py-1 border border-paper">
                   {t('builder.sectionHeader.customTag')}
                 </span>
               )}
               {isHidden && (
-                <span className="font-mono text-xs uppercase tracking-wider text-warning-text bg-white px-2 py-1 border border-warning">
+                <span className="font-mono text-xs text-warning-text bg-white px-2 py-1 border border-warning">
                   {t('builder.sectionHeader.hiddenFromPdfTag')}
                 </span>
               )}

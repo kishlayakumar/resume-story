@@ -86,7 +86,7 @@ function SubScoreRow({ label, value }: { label: string; value: number }) {
   return (
     <div>
       <div className="mb-1 flex items-center justify-between">
-        <span className="font-mono text-xs uppercase tracking-wider text-ink-soft">{label}</span>
+        <span className="font-mono text-xs text-ink-soft">{label}</span>
         <span className={cn('font-mono text-sm font-bold tabular-nums', BAND_TEXT[band(value)])}>
           {Number.isFinite(value) ? value.toFixed(1) : '—'}%
         </span>
@@ -107,9 +107,7 @@ function KeywordList({
 }) {
   return (
     <div>
-      <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-steel">
-        {title}
-      </p>
+      <p className="mb-2 font-mono text-xs font-bold text-steel">{title}</p>
       <ul className="flex flex-wrap gap-2">
         {keywords.map((keyword, i) => (
           <li
@@ -137,7 +135,7 @@ export function ATSScoreCard({ atsScore, template, previousScore }: ATSScoreCard
   return (
     <section
       aria-labelledby="ats-score-heading"
-      className="space-y-6 border border-ink bg-white p-6 shadow-sw-nested"
+      className="space-y-6 border border-ink bg-white p-6 rounded-lg shadow-sw-nested"
     >
       <div className="flex items-end justify-between gap-4">
         <h2 id="ats-score-heading" className="font-serif text-xl font-bold text-ink">
@@ -188,7 +186,7 @@ export function ATSScoreCard({ atsScore, template, previousScore }: ATSScoreCard
       )}
       {recommendations.length > 0 && (
         <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-steel">
+          <p className="mb-2 font-mono text-xs font-bold text-steel">
             {t('tailor.atsScore.recommendations')}
           </p>
           <ul className="list-disc space-y-2 pl-4 text-sm text-ink-soft marker:text-primary">

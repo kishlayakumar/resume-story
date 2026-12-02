@@ -1,7 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BackgroundEffect } from '@/components/effects/background-effect';
-import Hero from '@/components/home/hero';
 import { PageFrame } from '@/components/ui/page-frame';
 import { EffectsProvider } from '@/lib/context/effects-context';
 
@@ -34,7 +33,7 @@ describe('BackgroundEffect', () => {
   });
 
   it('renders no canvas at all when the stored choice is off', () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     const { container } = render(
       <EffectsProvider>
         <BackgroundEffect />
@@ -64,11 +63,12 @@ describe('PageFrame with the effect', () => {
     expect(outer).not.toHaveClass('bg-blueprint');
     const field = screen.getByTestId('field');
     expect(field.parentElement).toBe(outer);
-    expect(screen.getByText('content').parentElement).toHaveClass('bg-canvas', 'border-ink');
+    expect(screen.getByText('content').parentElement).toHaveClass('bg-canvas');
+    expect(screen.getByText('content').parentElement).toHaveAttribute('data-page-frame');
   });
 
   it('leaves plain Canvas when effects are off', () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     const { container } = render(
       <EffectsProvider>
         <PageFrame>
@@ -78,27 +78,5 @@ describe('PageFrame with the effect', () => {
     );
     expect(container.querySelector('canvas')).toBeNull();
     expect(container.firstChild).toHaveClass('bg-canvas');
-  });
-});
-
-describe('Hero with the effect', () => {
-  it('puts the effect behind the framed hero, and leaves plain Canvas when off', () => {
-    const { container, unmount } = render(
-      <EffectsProvider>
-        <Hero />
-      </EffectsProvider>
-    );
-    expect(screen.getByTestId('field').parentElement).toBe(container.firstChild);
-    expect(container.firstChild).toHaveClass('relative', 'isolate', 'bg-canvas');
-    unmount();
-
-    localStorage.setItem('resume_matcher_effects', 'false');
-    const off = render(
-      <EffectsProvider>
-        <Hero />
-      </EffectsProvider>
-    );
-    expect(off.container.querySelector('canvas')).toBeNull();
-    expect(off.container.firstChild).toHaveClass('bg-canvas');
   });
 });

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, within } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { KanbanBoard } from '@/components/tracker/kanban-board';
 import {
@@ -35,7 +35,7 @@ describe('KanbanBoard header', () => {
     expect(screen.getByRole('status')).toHaveTextContent('common.loading');
   });
 
-  it('is a compact single-row toolbar: one short H1, an inline back link, a mono caption', async () => {
+  it('opens like every other page: the five places, one short H1 and a plain caption', async () => {
     vi.mocked(listApplications).mockResolvedValue({ columns: columnsWith([]) });
     render(<KanbanBoard />);
     await screen.findByText('tracker.empty.title');
@@ -48,8 +48,7 @@ describe('KanbanBoard header', () => {
       'font-serif',
       'text-2xl',
       'md:text-3xl',
-      'font-bold',
-      'uppercase',
+      'font-semibold',
       'leading-tight'
     );
     expect(title).not.toHaveClass('text-4xl', 'md:text-5xl');
@@ -57,17 +56,28 @@ describe('KanbanBoard header', () => {
     expect(title.parentElement).toHaveClass('min-w-[14rem]', 'flex-1');
     expect(title.parentElement).not.toHaveClass('min-w-0');
 
-    const back = screen.getByRole('link', { name: 'nav.backToDashboard' });
-    expect(back).toHaveAttribute('href', '/dashboard');
-    expect(back).toHaveClass('border-ink', 'h-8');
-    expect(back).not.toHaveClass('mb-8');
+    // The board is one of the five places, marked as the current one. There is no
+    // separate "back to dashboard" link: the navigation is how every page gets around.
+    expect(screen.queryByRole('link', { name: 'nav.backToDashboard' })).toBeNull();
+    const nav = screen.getByRole('navigation', { name: 'sections.label' });
+    expect(within(nav).getByRole('link', { name: 'sections.board' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(within(nav).getByRole('link', { name: 'sections.applications' })).toHaveAttribute(
+      'href',
+      '/dashboard'
+    );
 
-    expect(screen.getByText(/tracker\.subtitle/)).toHaveClass('font-mono', 'text-xs', 'text-steel');
+    // A caption in the reading face, not the old mono label.
+    const caption = screen.getByText(/tracker\.subtitle/);
+    expect(caption).toHaveClass('font-sans', 'text-sm', 'text-steel');
+    expect(caption).not.toHaveClass('font-mono');
 
     const band = title.closest('header');
-    expect(band).toHaveClass('px-6', 'py-3', 'border-b', 'border-ink');
+    expect(band).toHaveClass('px-4', 'md:px-12', 'border-b', 'border-ink');
     expect(band).not.toHaveClass('p-8', 'md:p-12');
-    expect(band).toContainElement(back);
+    expect(band).toContainElement(nav);
 
     // Every control in the band is h-8, so the band height never changes.
     const manage = screen.getByRole('button', { name: 'tracker.manage' });

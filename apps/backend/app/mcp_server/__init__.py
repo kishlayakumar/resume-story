@@ -1,1 +1,1 @@
-"""MCP server exposing Resume Matcher as deterministic agent tools."""
+"""MCP server exposing Resume Story as deterministic agent tools."""

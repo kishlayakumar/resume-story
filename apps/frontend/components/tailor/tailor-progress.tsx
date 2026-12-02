@@ -77,13 +77,10 @@ export function TailorProgress({
   return (
     <section
       aria-labelledby="tailor-progress-heading"
-      className="space-y-3 border border-ink bg-white p-4 shadow-sw-nested"
+      className="space-y-3 border border-ink bg-white p-4 rounded-lg shadow-sw-nested"
     >
       <div className="flex items-center justify-between gap-4">
-        <h2
-          id="tailor-progress-heading"
-          className="font-mono text-xs font-bold uppercase tracking-wider text-ink"
-        >
+        <h2 id="tailor-progress-heading" className="font-mono text-xs font-bold text-ink">
           {t('tailor.progress.title')}
         </h2>
         <span className="font-mono text-xs tabular-nums text-ink-soft">

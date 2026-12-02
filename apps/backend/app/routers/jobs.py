@@ -15,6 +15,8 @@ from app.schemas import (
     JobUploadRequest,
     JobUploadResponse,
 )
+from app.schemas.applications import JobFetchRequest
+from app.services.job_fetch import FetchedPosting, JobFetchError, fetch_job_posting
 from app.services.queue_worker import extract_job_details, queue_manager
 
 router = APIRouter(prefix="/jobs", tags=["Jobs"])
@@ -56,6 +58,22 @@ async def upload_job_descriptions(request: JobUploadRequest) -> JobUploadRespons
             "resume_id": request.resume_id,
         },
     )
+
+
+@router.post("/fetch", response_model=FetchedPosting)
+async def fetch_job(request: JobFetchRequest) -> FetchedPosting:
+    """Read a job posting from its public web page. Nothing is stored."""
+    try:
+        return await fetch_job_posting(request.url)
+    except JobFetchError as e:
+        # These messages are written for the user and carry no page content.
+        raise HTTPException(status_code=422, detail=str(e)) from e
+    except Exception as exc:
+        logger.exception("Job page fetch failed")
+        raise HTTPException(
+            status_code=502,
+            detail="That page could not be read. Paste the posting's text instead.",
+        ) from exc
 
 
 def _format_queue_item(item: dict) -> JobQueueItemResponse:

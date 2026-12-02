@@ -14,7 +14,8 @@ export default function DefaultLayout({ children }: { children: React.ReactNode 
         <ResumePreviewProvider>
           <LocalizedErrorBoundary>
             <MotionProvider>
-              <EffectsProvider>
+              {/* The desk is plain until the user turns the background on in Settings. */}
+              <EffectsProvider defaultEnabled={false}>
                 <BlockDissolveProvider>
                   <main className="min-h-screen flex flex-col">{children}</main>
                 </BlockDissolveProvider>

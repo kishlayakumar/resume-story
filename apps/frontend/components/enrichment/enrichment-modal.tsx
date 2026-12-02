@@ -154,7 +154,7 @@ export function EnrichmentModal({ resumeId, isOpen, onClose, onComplete }: Enric
           <div className="flex items-center justify-between px-6 py-4 border-b border-ink bg-paper">
             <h2
               id={titleId}
-              className="font-serif text-2xl font-bold uppercase leading-tight tracking-tight text-balance text-ink"
+              className="font-serif text-2xl font-bold leading-tight tracking-tight text-balance text-ink"
             >
               {t('enrichment.title')}
             </h2>

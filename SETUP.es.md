@@ -1,8 +1,8 @@
-# Guía de configuración de Resume Matcher
+# Guía de configuración de Resume Story
 
 [English](SETUP.md) | [**Español**](SETUP.es.md) | [简体中文](SETUP.zh-CN.md) | [日本語](SETUP.ja.md) | [Português (BR)](SETUP.pt-BR.md)
 
-¡Bienvenido! Esta guía te acompaña para configurar Resume Matcher en tu máquina local. Tanto si eres desarrollador y quieres contribuir como si solo quieres ejecutarlo localmente, aquí tienes todo lo necesario.
+¡Bienvenido! Esta guía te acompaña para configurar Resume Story en tu máquina local. Tanto si eres desarrollador y quieres contribuir como si solo quieres ejecutarlo localmente, aquí tienes todo lo necesario.
 
 ---
 
@@ -21,7 +21,7 @@
   - [Opción C: Tu plan de ChatGPT (Sign in with ChatGPT)](#option-c-your-chatgpt-plan-sign-in-with-chatgpt)
 - [Despliegue con Docker](#docker-deployment)
 - [Acceder a la aplicación](#accessing-the-application)
-- [Usar Resume Matcher desde Claude Code o Claude Desktop (MCP)](#use-resume-matcher-from-claude-code-or-claude-desktop-mcp)
+- [Usar Resume Story desde Claude Code o Claude Desktop (MCP)](#use-resume-story-from-claude-code-or-claude-desktop-mcp)
 - [Referencia de comandos comunes](#common-commands-reference)
 - [Solución de problemas](#troubleshooting)
 - [Estructura del proyecto](#project-structure-overview)
@@ -44,7 +44,7 @@ Antes de empezar, asegúrate de tener lo siguiente instalado en tu sistema:
 
 ### Instalar uv (gestor de paquetes de Python)
 
-Resume Matcher usa `uv` para una gestión de dependencias de Python rápida y fiable. Instálalo con:
+Resume Story usa `uv` para una gestión de dependencias de Python rápida y fiable. Instálalo con:
 
 ```bash
 # macOS/Linux
@@ -66,8 +66,8 @@ Si ya estás familiarizado con herramientas de desarrollo y quieres arrancar rá
 
 ```bash
 # 1. Clona el repositorio
-git clone https://github.com/srbhr/Resume-Matcher.git
-cd Resume-Matcher
+git clone https://github.com/kishlayakumar/resume-story.git
+cd resume-story
 
 # 2. Inicia el backend (Terminal 1)
 cd apps/backend
@@ -110,11 +110,11 @@ También puedes usar los instaladores de los enlaces de la tabla de [Requisitos 
 Clona con Git:
 
 ```powershell
-git clone https://github.com/srbhr/Resume-Matcher.git
-cd Resume-Matcher
+git clone https://github.com/kishlayakumar/resume-story.git
+cd resume-story
 ```
 
-O, sin Git, abre la [página del repositorio](https://github.com/srbhr/Resume-Matcher), haz clic en **Code → Download ZIP**, extrae el ZIP y entra con `cd` en la carpeta extraída desde PowerShell.
+O, sin Git, abre la página del repositorio, haz clic en **Code → Download ZIP**, extrae el ZIP y entra con `cd` en la carpeta extraída desde PowerShell.
 
 ### 3. Iniciar el backend (ventana 1 de PowerShell)
 
@@ -130,10 +130,10 @@ En `.env`, cambia `HOST=0.0.0.0` por `HOST=127.0.0.1` para que el backend solo s
 
 ### 4. Iniciar el frontend (ventana 2 de PowerShell)
 
-Una ventana nueva de PowerShell se abre en tu carpeta de usuario, así que primero cámbiate a la carpeta donde clonaste o extrajiste Resume Matcher (sustituye la ruta por la tuya):
+Una ventana nueva de PowerShell se abre en tu carpeta de usuario, así que primero cámbiate a la carpeta donde clonaste o extrajiste Resume Story (sustituye la ruta por la tuya):
 
 ```powershell
-cd C:\path\to\Resume-Matcher
+cd C:\path\to\resume-story
 cd apps\frontend
 npm install
 npm run dev
@@ -141,7 +141,7 @@ npm run dev
 
 Abre **<http://localhost:3000>** en el navegador.
 
-> **Exportar PDF:** Resume Matcher genera los PDF con Chromium headless. Prefiere Google Chrome si está instalado, con el sandbox de Chrome activado, porque Chrome se mantiene actualizado solo. Sin Chrome usa el Chromium de Playwright (instálalo desde `apps\backend` con `uv run playwright install chromium`) y, si no, Microsoft Edge (Edge viene con Windows 11).
+> **Exportar PDF:** Resume Story genera los PDF con Chromium headless. Prefiere Google Chrome si está instalado, con el sandbox de Chrome activado, porque Chrome se mantiene actualizado solo. Sin Chrome usa el Chromium de Playwright (instálalo desde `apps\backend` con `uv run playwright install chromium`) y, si no, Microsoft Edge (Edge viene con Windows 11).
 
 > **¿Prefieres Docker?** Instala [Docker Desktop para Windows](https://docs.docker.com/desktop/setup/install/windows-install/) y sigue [Despliegue con Docker](#docker-deployment). Para definir variables como `PORT` en PowerShell, usa `$env:PORT="4000"; docker compose up -d`. Para la [configuración opcional de PostgreSQL](#optional-postgresql), ejecuta `$env:POSTGRES_PASSWORD=[guid]::NewGuid().ToString('N'); docker compose -f docker-compose.yml -f docker-compose.postgres.yml up -d`; fuera de Docker, define `DATABASE_URL` en `apps\backend\.env`.
 
@@ -156,8 +156,8 @@ Abre **<http://localhost:3000>** en el navegador.
 Primero, trae el código a tu máquina:
 
 ```bash
-git clone https://github.com/srbhr/Resume-Matcher.git
-cd Resume-Matcher
+git clone https://github.com/kishlayakumar/resume-story.git
+cd resume-story
 ```
 
 <a id="2-backend-setup"></a>
@@ -262,14 +262,14 @@ Deberías ver:
 - Local:        http://localhost:3000
 ```
 
-Abre **<http://localhost:3000>** en el navegador. Deberías ver el panel de Resume Matcher.
+Abre **<http://localhost:3000>** en el navegador. Deberías ver el panel de Resume Story.
 
 ---
 
 <a id="configuring-your-ai-provider"></a>
 ## Configurar tu proveedor de IA
 
-Resume Matcher admite múltiples proveedores de IA. Puedes configurarlo desde la página de Settings en la app o editando el archivo `.env` del backend.
+Resume Story admite múltiples proveedores de IA. Puedes configurarlo desde la página de Settings en la app o editando el archivo `.env` del backend.
 
 <a id="option-a-cloud-providers"></a>
 ### Opción A: Proveedores en la nube
@@ -334,12 +334,12 @@ Un proveedor creado por la comunidad que usa el [Sign in with ChatGPT for open-s
 
 1. Inicia el backend y el frontend y abre **Settings** en un navegador **de la misma máquina que el backend**.
 2. Elige **ChatGPT plan** y haz clic en **Continue with ChatGPT**.
-3. Inicia sesión en OpenAI y permite que Resume Matcher use tu plan de ChatGPT. La primera vez, OpenAI registra la app para tu cuenta; los inicios de sesión posteriores reutilizan ese registro.
+3. Inicia sesión en OpenAI y permite que Resume Story use tu plan de ChatGPT. La primera vez, OpenAI registra la app para tu cuenta; los inicios de sesión posteriores reutilizan ese registro.
 4. Volverás a Settings. Elige uno de los modelos de tu cuenta y haz clic en **Save**.
 
-OpenAI redirige el navegador a `http://127.0.0.1:<port>/auth/callback`, donde `<port>` es el puerto en el que abriste Resume Matcher (`3000` por defecto). El frontend reenvía esa ruta al backend, y el backend solo acepta la devolución de llamada desde la máquina en la que se ejecuta. Por eso el navegador debe ejecutarse en la máquina que ejecuta Resume Matcher, y debes abrirlo como `http://localhost:<port>` o `http://127.0.0.1:<port>`. Los tokens se guardan cifrados en el directorio de datos del backend (`chatgpt_credentials.enc`). **Disconnect** revoca la sesión en OpenAI y elimina los tokens; **Manage usage** abre los ajustes de uso de tu ChatGPT.
+OpenAI redirige el navegador a `http://127.0.0.1:<port>/auth/callback`, donde `<port>` es el puerto en el que abriste Resume Story (`3000` por defecto). El frontend reenvía esa ruta al backend, y el backend solo acepta la devolución de llamada desde la máquina en la que se ejecuta. Por eso el navegador debe ejecutarse en la máquina que ejecuta Resume Story, y debes abrirlo como `http://localhost:<port>` o `http://127.0.0.1:<port>`. Los tokens se guardan cifrados en el directorio de datos del backend (`chatgpt_credentials.enc`). **Disconnect** revoca la sesión en OpenAI y elimina los tokens; **Manage usage** abre los ajustes de uso de tu ChatGPT.
 
-**Docker:** el inicio de sesión funciona con la configuración por defecto, que solo publica el puerto 3000: abre Resume Matcher en `http://localhost:3000` (o en el `PORT` que publicaste) en la máquina que ejecuta el contenedor. OpenAI devuelve el navegador a ese mismo puerto, y el frontend reenvía `/auth/callback` al backend dentro del contenedor. No funciona desde otro ordenador ni a través de un dominio con proxy inverso, porque OpenAI solo permite redirecciones a `http://127.0.0.1`.
+**Docker:** el inicio de sesión funciona con la configuración por defecto, que solo publica el puerto 3000: abre Resume Story en `http://localhost:3000` (o en el `PORT` que publicaste) en la máquina que ejecuta el contenedor. OpenAI devuelve el navegador a ese mismo puerto, y el frontend reenvía `/auth/callback` al backend dentro del contenedor. No funciona desde otro ordenador ni a través de un dominio con proxy inverso, porque OpenAI solo permite redirecciones a `http://127.0.0.1`.
 
 El `.env` equivalente (sigues iniciando sesión desde Settings):
 
@@ -353,7 +353,7 @@ LLM_MODEL=gpt-6.1-sol  # sustituye por un modelo de la lista de tu cuenta en Set
 <a id="docker-deployment"></a>
 ## Despliegue con Docker
 
-¿Prefieres un despliegue en contenedor? Resume Matcher incluye soporte para Docker.
+¿Prefieres un despliegue en contenedor? Resume Story incluye soporte para Docker.
 
 ### Usando Docker Compose (recomendado)
 
@@ -373,7 +373,7 @@ docker-compose down
 
 SQLite es la opción por defecto y no requiere configuración. Para copias de seguridad, o para mantener la base de datos en otro servidor que controles, puedes usar PostgreSQL en su lugar.
 
-> **Seguridad:** Resume Matcher no tiene cuentas de usuario ni autenticación, y PostgreSQL no añade ninguna. Úsalo solo para ti o en una red privada de confianza, nunca expuesto públicamente. Para cualquier uso más allá del local, conéctate con un rol de base de datos de mínimos privilegios (el usuario `resume` del archivo Compose es superusuario).
+> **Seguridad:** Resume Story no tiene cuentas de usuario ni autenticación, y PostgreSQL no añade ninguna. Úsalo solo para ti o en una red privada de confianza, nunca expuesto públicamente. Para cualquier uso más allá del local, conéctate con un rol de base de datos de mínimos privilegios (el usuario `resume` del archivo Compose es superusuario).
 
 Para iniciarlo con Docker Compose:
 
@@ -386,17 +386,17 @@ docker compose -f docker-compose.yml -f docker-compose.postgres.yml up -d
 
 Fuera de Docker, define `DATABASE_URL=postgresql://user:password@host:5432/dbname` (y opcionalmente `DATABASE_SCHEMA`) en `apps/backend/.env`, codificando con porcentaje cualquier carácter especial de la contraseña. Para una base de datos remota, añade `?sslmode=require` a la URL. Las tablas se crean al iniciar.
 
-Para mover los datos existentes de una instalación local, ejecuta `uv run python -m app.scripts.copy_sqlite_to_postgres` desde `apps/backend` con `DATABASE_URL` definida. Su `--source` por defecto es `apps/backend/data/resume_matcher.db`, que solo existe en instalaciones locales; pasa `--source <file>` para usar otro archivo SQLite. Se niega a escribir en una base de datos que no esté vacía. Detén primero la app: las escrituras posteriores al inicio de la copia no se copian.
+Para mover los datos existentes de una instalación local, ejecuta `uv run python -m app.scripts.copy_sqlite_to_postgres` desde `apps/backend` con `DATABASE_URL` definida. Su `--source` por defecto es el `resume_story.db` de tu carpeta de datos (`~/.resume-story/data`, o `apps/backend/data/` en una instalación que ya guardaba sus datos ahí), que solo existe en instalaciones locales; pasa `--source <file>` para usar otro archivo SQLite. Se niega a escribir en una base de datos que no esté vacía. Detén primero la app: las escrituras posteriores al inicio de la copia no se copian.
 
 Una instalación con Docker guarda su base de datos SQLite en el volumen `resume-data`, no en el host. Detén la app y ejecuta el script dentro del contenedor, donde ese volumen es el origen por defecto (con el mismo `POSTGRES_PASSWORD` definido que antes):
 
 ```bash
 docker compose stop
-docker compose -f docker-compose.yml -f docker-compose.postgres.yml run --rm -w /app/backend resume-matcher python -m app.scripts.copy_sqlite_to_postgres
+docker compose -f docker-compose.yml -f docker-compose.postgres.yml run --rm -w /app/backend resume-story python -m app.scripts.copy_sqlite_to_postgres
 docker compose -f docker-compose.yml -f docker-compose.postgres.yml up -d
 ```
 
-Como alternativa, copia el archivo fuera del contenedor detenido (`docker cp resume-matcher:/app/backend/data/resume_matcher.db .`) y pásalo con `--source ./resume_matcher.db` desde un host que pueda acceder a la base de datos. Conserva `data/.secret_key` (permanece en el volumen): descifra tus API keys guardadas.
+Como alternativa, copia el archivo fuera del contenedor detenido (`docker cp resume-story:/app/backend/data/resume_story.db .`) y pásalo con `--source ./resume_story.db` desde un host que pueda acceder a la base de datos. Conserva `data/.secret_key` (permanece en el volumen): descifra tus API keys guardadas.
 
 ### Notas importantes sobre Docker
 
@@ -432,17 +432,17 @@ Cuando ambos servidores estén ejecutándose, abre el navegador:
 
 ---
 
-<a id="use-resume-matcher-from-claude-code-or-claude-desktop-mcp"></a>
-## Usar Resume Matcher desde Claude Code o Claude Desktop (MCP)
+<a id="use-resume-story-from-claude-code-or-claude-desktop-mcp"></a>
+## Usar Resume Story desde Claude Code o Claude Desktop (MCP)
 
-Resume Matcher incluye un servidor [MCP](https://modelcontextprotocol.io) que permite que Claude Code, Claude Desktop, Cursor o Codex lo controlen directamente. Funciona por stdio y **no necesita ninguna API key de LLM**: Claude escribe el contenido, y Resume Matcher lo almacena, valida, puntúa y renderiza. Comparte la base de datos con la app web, así que todo lo que Claude guarde aparece en la UI.
+Resume Story incluye un servidor [MCP](https://modelcontextprotocol.io) que permite que Claude Code, Claude Desktop, Cursor o Codex lo controlen directamente. Funciona por stdio y **no necesita ninguna API key de LLM**: Claude escribe el contenido, y Resume Story lo almacena, valida, puntúa y renderiza. Comparte la base de datos con la app web, así que todo lo que Claude guarde aparece en la UI.
 
 **Requisito previo:** una instalación local (sin Docker). Clona el repositorio y ejecuta `cd apps/backend && uv sync` (consulta [Configurar el backend](#2-backend-setup)).
 
 ### Claude Code
 
 ```bash
-claude mcp add resume-matcher -- uv run --directory /abs/path/to/Resume-Matcher/apps/backend resume-matcher-mcp
+claude mcp add resume-story -- uv run --directory /abs/path/to/resume-story/apps/backend resume-story-mcp
 ```
 
 ### Claude Desktop
@@ -452,9 +452,9 @@ Añade esto a `claude_desktop_config.json` (macOS: `~/Library/Application Suppor
 ```json
 {
   "mcpServers": {
-    "resume-matcher": {
+    "resume-story": {
       "command": "/absolute/path/to/uv",
-      "args": ["run", "--directory", "/abs/path/to/Resume-Matcher/apps/backend", "resume-matcher-mcp"]
+      "args": ["run", "--directory", "/abs/path/to/resume-story/apps/backend", "resume-story-mcp"]
     }
   }
 }
@@ -464,11 +464,11 @@ Usa la **ruta absoluta** de `uv` en `command` (búscala con `which uv` en macOS/
 
 ### Otros clientes MCP
 
-Cursor, Codex y otros clientes usan el mismo comando (`uv`) y los mismos argumentos (`run --directory <path>/apps/backend resume-matcher-mcp`).
+Cursor, Codex y otros clientes usan el mismo comando (`uv`) y los mismos argumentos (`run --directory <path>/apps/backend resume-story-mcp`).
 
 ### Notas
 
-- **Mismo repositorio, mismos datos.** Ejecuta la app web desde el mismo repositorio para que ambas usen la misma base de datos. `DATA_DIR` mueve el archivo SQLite; `DATABASE_URL` selecciona [PostgreSQL](#optional-postgresql) en su lugar.
+- **Una carpeta de datos.** La app web y estas herramientas usan la misma carpeta de datos, sea cual sea la carpeta de la app: `~/.resume-story/data` en una instalación nueva, `apps/backend/data/` en una instalación que ya guardaba sus datos ahí. `get_status` la muestra como `data_dir`. `DATA_DIR` indica otra carpeta; `DATABASE_URL` selecciona [PostgreSQL](#optional-postgresql) en su lugar.
 - **Frontend para PDF y verify.** La exportación a PDF, `verify_resume`, `tailor_and_verify` y `parse_check_resume` necesitan el frontend en ejecución (por defecto <http://localhost:3000>, configurable con `FRONTEND_BASE_URL`). Las demás herramientas funcionan sin él.
 - **Docker aún no está soportado.** La base de datos de la app vive dentro del volumen de Docker, así que un servidor iniciado en el host vería una base de datos vacía.
 
@@ -530,17 +530,17 @@ npm run dev -- -p 3001
 
 ### Gestión de base de datos
 
-Resume Matcher usa TinyDB (almacenamiento en archivos JSON). Todos los datos están en `apps/backend/data/`:
+Resume Story guarda sus datos en una carpeta: un archivo SQLite, tus exportaciones y un almacén de claves cifrado. Una instalación nueva usa `~/.resume-story/data`, fuera de la carpeta de la app, así que tus datos siguen ahí cuando vuelves a descargar la app. Una instalación que ya guardaba sus datos en `apps/backend/data/` sigue usando esa carpeta (usa esa ruta en los comandos de abajo), y Docker usa el volumen `resume-data`. `DATA_DIR` en `apps/backend/.env` indica otra carpeta.
 
 ```bash
 # Ver archivos de la base de datos
-ls apps/backend/data/
+ls ~/.resume-story/data
 
 # Hacer backup de tus datos
-cp -r apps/backend/data apps/backend/data-backup
+cp -r ~/.resume-story/data ~/.resume-story/data-backup
 
 # Resetear todo (empezar de cero)
-rm -rf apps/backend/data
+rm -rf ~/.resume-story/data
 ```
 
 ---
@@ -612,7 +612,7 @@ CORS_ORIGINS=["http://localhost:3001", "http://127.0.0.1:3001"]
 ## Estructura del proyecto
 
 ```text
-Resume-Matcher/
+resume-story/
 ├─ apps/
 │  ├─ backend/                 # Python FastAPI backend
 │  │  ├─ app/
@@ -645,11 +645,6 @@ Resume-Matcher/
 
 ¿Atascado? Estas son tus opciones:
 
-- **Comunidad de Discord:** [dsc.gg/resume-matcher](https://dsc.gg/resume-matcher) - Comunidad activa para preguntas y discusiones
-- **Issues de GitHub:** [Abrir un issue](https://github.com/srbhr/Resume-Matcher/issues) para bugs o solicitudes de funcionalidades
-- **Documentación:** consulta la [documentación en línea](https://resumematcher.fyi/docs/) para guías detalladas
+- **Issues de GitHub:** Abrir un issue para bugs o solicitudes de funcionalidades
 
 ---
-
-¡Feliz creación de currículums! Si Resume Matcher te resulta útil, considera [darle una estrella al repo](https://github.com/srbhr/Resume-Matcher) y [unirte a nuestro Discord](https://dsc.gg/resume-matcher).
-

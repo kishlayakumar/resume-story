@@ -160,12 +160,9 @@ export function DiffPreviewModal({
       <DialogContent size="xl">
         <DialogHeader>
           <DialogTitle>{t('tailor.diffModal.title')}</DialogTitle>
-          <p className="font-mono text-xs text-ink-soft">
-            {'// '}
-            {t('tailor.diffModal.subtitle')}
-          </p>
+          <p className="font-mono text-xs text-ink-soft">{t('tailor.diffModal.subtitle')}</p>
           {heavyMode && (
-            <p className="mt-1 w-fit border border-ink bg-ink px-2 py-1 font-mono text-xs uppercase tracking-wider text-white">
+            <p className="mt-1 w-fit border border-ink bg-ink px-2 py-1 font-mono text-xs text-white">
               {t('tailor.diffModal.heavyTag')}
             </p>
           )}
@@ -205,9 +202,7 @@ export function DiffPreviewModal({
             </div>
 
             {selectionLine && (
-              <p className="mt-4 font-mono text-xs uppercase tracking-wider text-ink-soft">
-                {selectionLine}
-              </p>
+              <p className="mt-4 font-mono text-xs text-ink-soft">{selectionLine}</p>
             )}
 
             {diffSummary.high_risk_changes > 0 && (
@@ -459,7 +454,7 @@ function StatCard({ label, value, variant }: StatCardProps) {
   return (
     <div className={`border-2 p-3 ${colors[variant]}`}>
       <div className="font-mono text-2xl font-bold tabular-nums">{value}</div>
-      <div className="font-mono text-xs uppercase tracking-wider mt-1">{label}</div>
+      <div className="font-mono text-xs mt-1">{label}</div>
     </div>
   );
 }
@@ -484,7 +479,7 @@ function ChangeSection({ title, count, isExpanded, onToggle, children }: ChangeS
       >
         <div className="flex items-center gap-2">
           {isExpanded ? <CaretDown className="size-4" /> : <CaretRight className="size-4" />}
-          <span className="font-mono text-sm font-bold uppercase tracking-wider tabular-nums">
+          <span className="font-mono text-sm font-bold tabular-nums">
             {title} ({count})
           </span>
         </div>
@@ -530,7 +525,7 @@ function ChangeItem({ change, highlight = [] }: ChangeItemProps) {
     <div className={`border border-ink p-3 ${typeBackgrounds[change.change_type]}`}>
       <div className="flex items-start gap-2">
         <span
-          className={`font-mono text-base font-bold uppercase tracking-wider ${typeGlyphColors[change.change_type]}`}
+          className={`font-mono text-base font-bold ${typeGlyphColors[change.change_type]}`}
           aria-hidden="true"
         >
           {typeLabels[change.change_type]}
@@ -591,10 +586,7 @@ function KeywordPlacementList({
       aria-labelledby="keyword-placements-heading"
       className="border-2 border-primary bg-info-tint p-4"
     >
-      <h3
-        id="keyword-placements-heading"
-        className="mb-3 font-mono text-sm font-bold uppercase tracking-wider text-primary"
-      >
+      <h3 id="keyword-placements-heading" className="mb-3 font-mono text-sm font-bold text-primary">
         {t('tailor.forceKeywords.placementsTitle')}
       </h3>
       {scoreChange && (

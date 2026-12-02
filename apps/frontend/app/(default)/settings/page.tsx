@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import Image from 'next/image';
 import { AnimatePresence, m } from 'motion/react';
 import {
   fetchLlmConfig,
@@ -37,11 +36,9 @@ import { API_URL } from '@/lib/api/client';
 import { CHATGPT_RETURN_OUTCOMES, type ChatGptReturnOutcome } from '@/lib/api/chatgpt';
 import { ChatGptConnection } from '@/components/settings/chatgpt-connection';
 import {
-  AGENT_SETUP_URL,
   SubscriptionRiskDialog,
   type SubscriptionProvider,
 } from '@/components/settings/subscription-risk-dialog';
-import { getVersionString } from '@/lib/config/version';
 import { ToggleSwitch } from '@/components/ui/toggle-switch';
 import { useStatusCache } from '@/lib/context/status-cache';
 import { Button } from '@/components/ui/button';
@@ -54,27 +51,17 @@ import { SegmentedControl } from '@/components/ui/segmented-control';
 import { BrandIcon, hasBrandIcon } from '@/components/ui/brand-icon';
 import { PageFrame } from '@/components/ui/page-frame';
 import { PageHeader } from '@/components/ui/page-header';
-import { SettingsAbout, SettingsSupportStrip } from '@/components/settings/community';
+import { PanelHeader } from '@/components/ui/panel-header';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { Dropdown } from '@/components/ui/dropdown';
 import {
   FloppyDisk,
   Key,
-  Database,
   Pulse,
   SpinnerGap,
   Check,
   ArrowsClockwise,
-  HardDrives,
-  FileText,
-  Briefcase,
-  Clock,
-  SlidersHorizontal,
-  Globe,
-  Monitor,
   Trash,
-  Warning,
-  ArrowSquareOut,
 } from '@phosphor-icons/react';
 import { useLanguage } from '@/lib/context/language-context';
 import { useTranslations } from '@/lib/i18n';
@@ -83,7 +70,7 @@ import { ATTACHMENT_DRAFT_STORAGE_PREFIX } from '@/lib/utils/attachment-draft-st
 import { RESUME_DRAFT_STORAGE_PREFIX, safeStorage } from '@/lib/utils/resume-draft-storage';
 import type { SupportedLanguage } from '@/lib/api/config';
 import type { Locale } from '@/i18n/config';
-import { useEffectsEnabled, useSetEffectsEnabled } from '@/lib/context/effects-context';
+import { SectionNav } from '@/components/common/section-nav';
 
 type Status = 'idle' | 'loading' | 'saving' | 'saved' | 'error' | 'testing';
 
@@ -179,6 +166,7 @@ export default function SettingsPage() {
   // Per-provider encrypted key store status (drives the saved/empty hints and
   // the provider key list). Keyed by key-store provider name.
   const [apiKeyStatuses, setApiKeyStatuses] = useState<ApiKeyProviderStatus[]>([]);
+  const [chooseProvider, setChooseProvider] = useState(false);
   // 'auto' is the UI sentinel for "do not send reasoning_effort". Maps to
   // empty string when persisted to the backend (so gpt-5 auto-migration
   // won't re-fire on next load). Typed tightly so invalid values can't leak
@@ -195,12 +183,7 @@ export default function SettingsPage() {
   }, []);
 
   // Use cached system status (loaded on app start, refreshes every 30 min)
-  const {
-    status: systemStatus,
-    isLoading: statusLoading,
-    lastFetched,
-    refreshStatus,
-  } = useStatusCache();
+  const { status: systemStatus, isLoading: statusLoading, refreshStatus } = useStatusCache();
 
   // Health check result from manual test
   const [healthCheck, setHealthCheck] = useState<LLMHealthCheck | null>(null);
@@ -250,10 +233,6 @@ export default function SettingsPage() {
     supportedLanguages,
     isLoading: languageLoading,
   } = useLanguage();
-
-  // Display settings (client-only, like the UI language)
-  const effectsEnabled = useEffectsEnabled();
-  const setEffectsEnabled = useSetEffectsEnabled();
 
   // Translations
   const { t } = useTranslations();
@@ -736,8 +715,8 @@ export default function SettingsPage() {
         // drafts simply stay until their TTL expires.
       }
       safeStorage.remove('resume_builder_settings');
-      safeStorage.remove('resume_matcher_content_language');
-      safeStorage.remove('resume_matcher_ui_language');
+      safeStorage.remove('resume_story_content_language');
+      safeStorage.remove('resume_story_ui_language');
 
       // Refresh status to show empty counts
       await refreshStatus();
@@ -758,23 +737,16 @@ export default function SettingsPage() {
     }
   };
 
-  // Format last fetched time for display
-  const formatLastFetched = () => {
-    if (!lastFetched) return t('settings.systemStatus.lastFetched.never');
-    // oxlint-disable-next-line react/purity -- relative "last fetched" label must read the clock
-    const now = new Date();
-    const diff = Math.floor((now.getTime() - lastFetched.getTime()) / 1000);
-    if (diff < 60) return t('settings.systemStatus.lastFetched.justNow');
-    if (diff < 3600)
-      return t('settings.systemStatus.lastFetched.minutesAgo', { minutes: Math.floor(diff / 60) });
-    return t('settings.systemStatus.lastFetched.hoursAgo', { hours: Math.floor(diff / 3600) });
-  };
-
   const requiresApiKey = providerInfo.requiresKey ?? true;
   const requiresApiBase = providerInfo.requiresBaseUrl ?? false;
   const usesLocalCli = providerInfo.localCli ?? false;
   const usesChatGptSignIn = providerInfo.chatgptSignIn ?? false;
   const usesAgent = providerInfo.agentMode ?? false;
+  // While the coding agent does the work (the saved setting, not a choice being made
+  // right now) there is one row to read and nothing to save. "Use a model with an API
+  // key instead" opens the providers.
+  const agentRowOnly = Boolean(systemStatus?.agent_mode) && usesAgent && !chooseProvider;
+  const hasStoredKeys = apiKeyStatuses.some((s) => s.configured);
   // Matched as the backend does (cli_model_arg trims and lowercases).
   const cliModel = model.trim().toLowerCase();
   const savedCliModel = savedModel.trim().toLowerCase();
@@ -815,181 +787,51 @@ export default function SettingsPage() {
     <>
       <PageFrame width="narrow">
         <PageHeader>
-          <PageHeader.Back href="/dashboard">{t('common.back')}</PageHeader.Back>
+          <SectionNav current="settings" />
           <PageHeader.Title>{t('settings.title')}</PageHeader.Title>
           <PageHeader.Subtitle>{t('settings.subtitle')}</PageHeader.Subtitle>
         </PageHeader>
 
-        <div className="px-8 py-8 md:px-12 space-y-8">
-          <SettingsSupportStrip />
+        <div className="space-y-12 px-4 py-8 md:px-12">
+          {/* API Key Not Configured Warning (agent mode needs no key) */}
+          {!statusLoading &&
+            systemStatus &&
+            !systemStatus.llm_configured &&
+            !systemStatus.agent_mode && (
+              <Alert tone="warning">
+                <StatusIndicator tone="warning" live={false}>
+                  {t('settings.setupRequired.title')}
+                </StatusIndicator>
+                <p className="mt-2">{t('settings.setupRequired.description')}</p>
+              </Alert>
+            )}
 
-          {/* API Key Not Configured Warning */}
-          {!statusLoading && systemStatus && !systemStatus.llm_configured && (
-            <Alert tone="warning">
-              <StatusIndicator tone="warning" live={false}>
-                {t('settings.setupRequired.title')}
-              </StatusIndicator>
-              <p className="mt-2">{t('settings.setupRequired.description')}</p>
+          {/* The app cannot reach its backend: the one status a user can act on. The
+              tiles that used to sit here (database, counts of resumes and jobs) told a
+              person running a job search nothing. */}
+          {!statusLoading && !systemStatus && (
+            <Alert tone="error" title={t('settings.systemStatus.unableToConnect')}>
+              <p>{t('settings.systemStatus.expectedAt', { apiUrl: API_URL })}</p>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={refreshStatus}
+                className="mt-3"
+              >
+                <ArrowsClockwise aria-hidden="true" />
+                {t('common.retry')}
+              </Button>
             </Alert>
           )}
 
-          {/* System Status Panel */}
-          <section className="space-y-4">
-            <div className="flex items-center justify-between border-b border-panel-hover pb-2">
-              <div className="flex items-center gap-3">
-                <div className="flex items-center gap-2">
-                  <Pulse className="w-4 h-4" />
-                  <h2 className="font-serif text-xl font-bold text-ink text-balance">
-                    {t('settings.systemStatus.title')}
-                  </h2>
-                </div>
-                {lastFetched && (
-                  <span className="font-mono text-xs text-steel flex items-center gap-1">
-                    <Clock className="size-4" />
-                    {formatLastFetched()}
-                  </span>
-                )}
-              </div>
-              <Button
-                type="button"
-                variant="ghost"
-                size="sm"
-                onClick={refreshStatus}
-                disabled={statusLoading}
-                className="gap-1 text-xs"
-              >
-                <ArrowsClockwise className={statusLoading ? 'animate-spin' : undefined} />
-                {t('settings.systemStatus.refresh')}
-              </Button>
-            </div>
-
-            {statusLoading ? (
-              <div className="flex items-center justify-center p-8">
-                <SpinnerGap className="w-6 h-6 animate-spin text-steel" />
-              </div>
-            ) : !systemStatus ? (
-              <Alert tone="error" title={t('settings.systemStatus.unableToConnect')}>
-                <p>{t('settings.systemStatus.expectedAt', { apiUrl: API_URL })}</p>
-                <Button
-                  type="button"
-                  variant="outline"
-                  size="sm"
-                  onClick={refreshStatus}
-                  className="mt-3"
-                >
-                  <ArrowsClockwise aria-hidden="true" />
-                  {t('common.retry')}
-                </Button>
-              </Alert>
-            ) : (
-              // @container so the status cards adapt to the section width
-              // rather than the viewport — useful when the settings page is
-              // shown alongside a sidebar or in a split view.
-              <div className="@container">
-                <div className="grid grid-cols-2 @3xl:grid-cols-4 gap-4">
-                  {/* LLM Status */}
-                  <div className="border border-ink bg-white p-4 shadow-sw-nested">
-                    <div className="flex items-center gap-2 mb-2">
-                      <HardDrives className="w-4 h-4 text-steel" />
-                      <span className="font-mono text-xs uppercase text-steel">
-                        {t('settings.statusCards.llm')}
-                      </span>
-                    </div>
-                    <StatusIndicator tone={systemStatus.llm_healthy ? 'ready' : 'error'}>
-                      {systemStatus.llm_healthy
-                        ? t('settings.statusValues.healthy')
-                        : t('settings.statusValues.offline')}
-                    </StatusIndicator>
-                  </div>
-
-                  {/* Database Status */}
-                  <div className="border border-ink bg-white p-4 shadow-sw-nested">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Database className="w-4 h-4 text-steel" />
-                      <span className="font-mono text-xs uppercase text-steel">
-                        {t('settings.statusCards.database')}
-                      </span>
-                    </div>
-                    <StatusIndicator tone="ready">
-                      {t('settings.statusValues.connected')}
-                    </StatusIndicator>
-                  </div>
-
-                  {/* Resumes Count */}
-                  <div className="border border-ink bg-white p-4 shadow-sw-nested">
-                    <div className="flex items-center gap-2 mb-2">
-                      <FileText className="w-4 h-4 text-steel" />
-                      <span className="font-mono text-xs uppercase text-steel">
-                        {t('settings.statusCards.resumes')}
-                      </span>
-                    </div>
-                    <span className="font-mono text-2xl font-bold tabular-nums">
-                      {systemStatus.database_stats.total_resumes}
-                    </span>
-                  </div>
-
-                  {/* Jobs Count */}
-                  <div className="border border-ink bg-white p-4 shadow-sw-nested">
-                    <div className="flex items-center gap-2 mb-2">
-                      <Briefcase className="w-4 h-4 text-steel" />
-                      <span className="font-mono text-xs uppercase text-steel">
-                        {t('settings.statusCards.jobs')}
-                      </span>
-                    </div>
-                    <span className="font-mono text-2xl font-bold tabular-nums">
-                      {systemStatus.database_stats.total_jobs}
-                    </span>
-                  </div>
-                </div>
-              </div>
-            )}
-
-            {/* Additional Stats Row */}
-            {systemStatus && (
-              <div className="grid grid-cols-2 gap-4">
-                <div className="border border-ink bg-white p-4 shadow-sw-nested">
-                  <div className="flex items-center gap-2 mb-2">
-                    <span className="font-mono text-xs uppercase text-steel">
-                      {t('settings.statusCards.improvements')}
-                    </span>
-                  </div>
-                  <span className="font-mono text-2xl font-bold tabular-nums">
-                    {systemStatus.database_stats.total_improvements}
-                  </span>
-                </div>
-                <div className="border border-ink bg-white p-4 shadow-sw-nested">
-                  <div className="flex items-center gap-2 mb-2">
-                    <FileText className="w-4 h-4 text-steel" />
-                    <span className="font-mono text-xs uppercase text-steel">
-                      {t('settings.statusCards.masterResume')}
-                    </span>
-                  </div>
-                  {systemStatus.has_master_resume ? (
-                    <StatusIndicator tone="ready">
-                      {t('settings.statusValues.configured')}
-                    </StatusIndicator>
-                  ) : (
-                    <StatusIndicator tone="warning">
-                      {t('settings.statusValues.notSet')}
-                    </StatusIndicator>
-                  )}
-                </div>
-              </div>
-            )}
-          </section>
-
           {/* LLM Configuration */}
           <section className="space-y-6">
-            <div className="flex items-center gap-2 border-b border-panel-hover pb-2">
-              <Key className="w-4 h-4" />
-              <h2 className="font-serif text-xl font-bold text-ink text-balance">
-                {t('settings.llmConfigurationTitle')}
-              </h2>
-            </div>
+            <PanelHeader title={t('settings.llmConfigurationTitle')} />
 
             <div className="grid gap-6">
-              {/* Provider Selection */}
-              <div className="space-y-2">
+              {/* Provider Selection: folded away while the coding agent does the work */}
+              <div className="space-y-2" hidden={agentRowOnly}>
                 <Label id="provider-label">{t('settings.providerLabel')}</Label>
                 <SegmentedControl
                   aria-labelledby="provider-label"
@@ -1023,15 +865,17 @@ export default function SettingsPage() {
               {usesAgent ? (
                 <Alert tone="info" title={t('settings.llmConfiguration.agentNoteTitle')}>
                   <p>{t('settings.llmConfiguration.agentNote')}</p>
-                  <a
-                    href={AGENT_SETUP_URL}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-2 inline-flex items-center gap-1 font-mono text-xs uppercase tracking-wider text-primary underline-offset-4 hover:underline"
-                  >
-                    {t('settings.llmConfiguration.agentGuideLink')}
-                    <ArrowSquareOut aria-hidden="true" className="size-3" />
-                  </a>
+                  {agentRowOnly && (
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      className="mt-3"
+                      onClick={() => setChooseProvider(true)}
+                    >
+                      {t('settings.llmConfiguration.useOwnModel')}
+                    </Button>
+                  )}
                 </Alert>
               ) : usesLocalCli ? (
                 <>
@@ -1132,8 +976,8 @@ export default function SettingsPage() {
               {/* Saved per-provider keys — each provider keeps its own encrypted
                   key, so switching providers never wipes another's. */}
               {apiKeyStatuses.some((s) => s.configured) && (
-                <div className="space-y-2 border border-ink bg-paper p-3 shadow-sw-nested">
-                  <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
+                <div className="space-y-2 border border-ink bg-paper p-3 rounded-lg shadow-sw-nested">
+                  <p className="font-mono text-xs text-ink-soft">
                     {t('settings.apiKeys.savedTitle')}
                   </p>
                   <ul className="space-y-2">
@@ -1221,14 +1065,13 @@ export default function SettingsPage() {
                 </>
               )}
 
-              {/* Action Buttons */}
-              <div className="flex gap-4">
+              {/* Action Buttons: nothing to save while the agent row is all that shows */}
+              <div className="flex flex-wrap gap-3" hidden={agentRowOnly}>
                 <Button
                   type="button"
                   onClick={handleSave}
                   disabled={status === 'saving' || status === 'loading' || chatGptSaveBlocked}
                   aria-describedby={chatGptSaveBlocked ? 'chatgpt-save-hint' : undefined}
-                  className="flex-1"
                 >
                   <AnimatePresence mode="wait" initial={false}>
                     <m.span
@@ -1324,19 +1167,17 @@ export default function SettingsPage() {
                       {healthDetailItems.map((item) =>
                         item.key === 'reasoningContent' ? (
                           <details key={item.key} className="group">
-                            <summary className="cursor-pointer font-mono text-xs uppercase tracking-wider text-ink-soft hover:text-ink">
+                            <summary className="cursor-pointer font-mono text-xs text-ink-soft hover:text-ink">
                               {item.label}
                             </summary>
-                            <pre className="mt-1 whitespace-pre-wrap break-words rounded-none border border-ink bg-white p-3 font-mono text-xs text-ink-soft shadow-sw-nested">
+                            <pre className="mt-1 whitespace-pre-wrap break-words rounded-md border border-ink bg-white p-3 font-mono text-xs text-ink-soft shadow-sw-nested">
                               {item.value}
                             </pre>
                           </details>
                         ) : (
                           <div key={item.key}>
-                            <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
-                              {item.label}
-                            </p>
-                            <pre className="mt-1 whitespace-pre-wrap break-words rounded-none border border-ink bg-white p-3 font-mono text-xs text-ink-soft shadow-sw-nested">
+                            <p className="font-mono text-xs text-ink-soft">{item.label}</p>
+                            <pre className="mt-1 whitespace-pre-wrap break-words rounded-md border border-ink bg-white p-3 font-mono text-xs text-ink-soft shadow-sw-nested">
                               {item.value}
                             </pre>
                           </div>
@@ -1349,14 +1190,9 @@ export default function SettingsPage() {
             </div>
           </section>
 
-          {/* Content Generation Section */}
-          <section className="space-y-6">
-            <div className="flex items-center gap-2 border-b border-panel-hover pb-2">
-              <SlidersHorizontal className="w-4 h-4" />
-              <h2 className="font-serif text-xl font-bold text-ink text-balance">
-                {t('settings.contentGeneration.title')}
-              </h2>
-            </div>
+          {/* Content Generation Section: settings of the app's own AI pipeline, unused in agent mode */}
+          <section className="space-y-6" hidden={Boolean(systemStatus?.agent_mode)}>
+            <PanelHeader title={t('settings.contentGeneration.title')} />
 
             <div className="space-y-2">
               <p className="text-sm text-ink-soft mb-4">
@@ -1535,19 +1371,14 @@ export default function SettingsPage() {
 
           {/* Language Settings Section */}
           <section className="space-y-6">
-            <div className="flex items-center gap-2 border-b border-panel-hover pb-2">
-              <Globe className="w-4 h-4" />
-              <h2 className="font-serif text-xl font-bold text-ink text-balance">
-                {t('settings.languageTitle')}
-              </h2>
-            </div>
+            <PanelHeader title={t('settings.languageTitle')} />
 
             {/* UI Language */}
             <div className="space-y-4">
               <div>
                 <h3
                   id="ui-language-heading"
-                  className="font-mono text-xs font-bold uppercase tracking-wider text-ink-soft mb-2"
+                  className="mb-1 font-sans text-sm font-medium text-ink"
                 >
                   {t('settings.uiLanguage')}
                 </h3>
@@ -1572,7 +1403,7 @@ export default function SettingsPage() {
               <div>
                 <h3
                   id="content-language-heading"
-                  className="font-mono text-xs font-bold uppercase tracking-wider text-ink-soft mb-2"
+                  className="mb-1 font-sans text-sm font-medium text-ink"
                 >
                   {t('settings.contentLanguage')}
                 </h3>
@@ -1595,114 +1426,58 @@ export default function SettingsPage() {
             </div>
           </section>
 
-          {/* Display Settings Section */}
-          <section className="space-y-6">
-            <div className="flex items-center gap-2 border-b border-panel-hover pb-2">
-              <Monitor className="w-4 h-4" />
-              <h2 className="font-serif text-xl font-bold text-ink text-balance">
-                {t('settings.display.title')}
-              </h2>
-            </div>
-
-            <ToggleSwitch
-              checked={effectsEnabled}
-              onCheckedChange={setEffectsEnabled}
-              label={t('settings.display.backgroundEffects')}
-              description={t('settings.display.backgroundEffectsDescription')}
-            />
-          </section>
-
           {/* Danger Zone */}
           <section className="space-y-6">
-            <div className="flex items-center gap-2 border-b border-destructive pb-2">
-              <Warning className="w-4 h-4 text-destructive" />
-              <h2 className="font-serif text-xl font-bold text-ink text-balance">
-                {t('settings.dangerZone')}
-              </h2>
-            </div>
+            <PanelHeader title={t('settings.dangerZone')} />
 
-            <div className="grid md:grid-cols-2 gap-6">
-              {/* Clear API Keys */}
-              <div className="border border-destructive bg-destructive-tint p-6 space-y-4">
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-ink text-balance mb-1">
+            <div className="divide-y divide-ink rounded-lg border border-ink bg-white shadow-sw-nested">
+              {/* Clear API keys: only when a key is stored. The coding agent has none. */}
+              {hasStoredKeys && (
+                <div className="flex flex-wrap items-center justify-between gap-4 p-4">
+                  <div className="min-w-0 max-w-[60ch]">
+                    <h3 className="font-sans text-sm font-medium text-ink">
+                      {t('settings.clearApiKeys')}
+                    </h3>
+                    <p className="mt-1 text-sm text-ink-soft text-pretty">
+                      {t('settings.clearApiKeysDescription')}
+                    </p>
+                  </div>
+                  <Button
+                    type="button"
+                    variant="outline-destructive"
+                    size="sm"
+                    onClick={() => setShowClearApiKeysDialog(true)}
+                    disabled={isResetting}
+                  >
+                    <Key aria-hidden="true" />
                     {t('settings.clearApiKeys')}
-                  </h3>
-                  <p className="text-xs text-ink-soft text-pretty">
-                    {t('settings.clearApiKeysDescription')}
-                  </p>
+                  </Button>
                 </div>
-                <Button
-                  type="button"
-                  variant="outline-destructive"
-                  className="w-full"
-                  onClick={() => setShowClearApiKeysDialog(true)}
-                  disabled={isResetting}
-                >
-                  <Key className="w-4 h-4" />
-                  {t('settings.clearApiKeys')}
-                </Button>
-              </div>
+              )}
 
-              {/* Reset Database */}
-              <div className="border border-destructive bg-destructive-tint p-6 space-y-4">
-                <div>
-                  <h3 className="font-serif text-lg font-bold text-ink text-balance mb-1">
+              {/* Reset database */}
+              <div className="flex flex-wrap items-center justify-between gap-4 p-4">
+                <div className="min-w-0 max-w-[60ch]">
+                  <h3 className="font-sans text-sm font-medium text-ink">
                     {t('settings.resetDatabase')}
                   </h3>
-                  <p className="text-xs text-ink-soft text-pretty">
+                  <p className="mt-1 text-sm text-ink-soft text-pretty">
                     {t('settings.resetDatabaseDescription')}
                   </p>
                 </div>
                 <Button
                   type="button"
-                  variant="destructive"
-                  className="w-full"
+                  variant="outline-destructive"
+                  size="sm"
                   onClick={() => setShowResetDatabaseDialog(true)}
                   disabled={isResetting}
                 >
-                  <Trash className="w-4 h-4" />
+                  <Trash aria-hidden="true" />
                   {t('settings.resetDatabase')}
                 </Button>
               </div>
             </div>
           </section>
-
-          <SettingsAbout />
-        </div>
-
-        {/* Footer */}
-        <div className="bg-canvas p-4 border-t border-ink flex justify-between items-center">
-          <div className="flex items-center gap-2">
-            <Image
-              src="/logo.svg"
-              alt="Resume Matcher"
-              width={20}
-              height={20}
-              className="w-5 h-5"
-            />
-            <span className="font-mono text-xs text-steel">{getVersionString().toUpperCase()}</span>
-          </div>
-          <div className="flex items-center gap-2">
-            {statusLoading ? (
-              <>
-                <SpinnerGap className="size-4 animate-spin text-steel" />
-                <span className="font-mono text-xs text-steel">
-                  {t('settings.footer.status.checking')}
-                </span>
-              </>
-            ) : systemStatus ? (
-              <StatusIndicator tone={systemStatus.status === 'ready' ? 'ready' : 'warning'}>
-                {systemStatus.status === 'ready'
-                  ? t('settings.footer.status.ready')
-                  : t('settings.footer.status.setupRequired')}
-              </StatusIndicator>
-            ) : (
-              <span className="font-mono text-xs text-steel">
-                {t('settings.footer.status.offline')}
-              </span>
-            )}
-          </div>
         </div>
       </PageFrame>
 

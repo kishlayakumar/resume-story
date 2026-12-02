@@ -51,7 +51,7 @@ const EFFECTS = [
 
 describe.each(EFFECTS)('$name', ({ Effect, source, fps }) => {
   it('renders nothing, and never touches WebGL, when background effects are off', () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     // The provider reads the stored choice on mount; the effect (lazy-loaded in the app) arrives after.
     const { container, rerender } = render(<EffectsProvider>{null}</EffectsProvider>);
     rerender(on(<Effect />));
@@ -60,7 +60,7 @@ describe.each(EFFECTS)('$name', ({ Effect, source, fps }) => {
   });
 
   it('leaves no live canvas when the stored choice turns it off in the same commit', () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     const { container } = render(on(<Effect />));
     expect(container.firstChild).toBeNull();
     // Whatever context the first render opened is released.
@@ -270,7 +270,7 @@ describe('PixelBeams without WebGL', () => {
 
   it('shows no fallback when effects are off', () => {
     fake.getContext.mockReturnValue(null);
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     const { container } = render(on(<PixelBeams />));
     expect(container.firstChild).toBeNull();
   });

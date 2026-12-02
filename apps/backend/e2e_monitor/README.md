@@ -1,6 +1,6 @@
 # e2e_monitor — agentic end-to-end monitor
 
-An **opt-in, on-demand** harness that drives the real Resume-Matcher app end to end, captures a durable evidence bundle, and has a Claude Code skill judge it. It is a **report, never a gate** — it informs; it never blocks a push and is never wired into CI.
+An **opt-in, on-demand** harness that drives the real resume-story app end to end, captures a durable evidence bundle, and has a Claude Code skill judge it. It is a **report, never a gate** — it informs; it never blocks a push and is never wired into CI.
 
 ---
 
@@ -87,7 +87,7 @@ Result: approximately zero random cloners' agents will ever run or even see the 
 
 ## Isolation and evidence contracts
 
-`seed_master_db` awaits creation and close against `data/resume_matcher.db`. The server reads that exact file. Non-secret run settings are allowlisted; developer JSON, uploads, resumes, database and encryption secret are never copied wholesale. After the opt-in gate, the parent resolves the selected effective key (including encrypted-store-only or environment credentials), re-encrypts only that key with a fresh run secret, and writes it to the isolated key table. Both the run key table and secret are removed at teardown, including handled boot failures and interruption. A hard process kill can bypass cleanup; treat an interrupted run's `data/` directory as private until removed. This harness does not claim secure erasure of filesystem blocks.
+`seed_master_db` awaits creation and close against `data/resume_story.db`. The server reads that exact file. Non-secret run settings are allowlisted; developer JSON, uploads, resumes, database and encryption secret are never copied wholesale. After the opt-in gate, the parent resolves the selected effective key (including encrypted-store-only or environment credentials), re-encrypts only that key with a fresh run secret, and writes it to the isolated key table. Both the run key table and secret are removed at teardown, including handled boot failures and interruption. A hard process kill can bypass cleanup; treat an interrupted run's `data/` directory as private until removed. This harness does not claim secure erasure of filesystem blocks.
 
 Child processes inherit a small environment allowlist and explicit selected settings, not arbitrary provider-key environment variables. Keyless local providers stay keyless. The monitor owns every server it uses: an occupied port fails explicitly rather than reusing or stopping another process. Defaults remain 8000/3000; isolated runs can use:
 

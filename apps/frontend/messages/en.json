@@ -36,25 +36,6 @@
     "popupBlocked": "Popup blocked. Please allow popups or open this URL manually: {url}",
     "resumeDeleted": "This resume was deleted. Upload or select another resume."
   },
-  "home": {
-    "brandLine1": "Resume",
-    "brandLine2": "Matcher",
-    "docs": "Docs",
-    "launchApp": "Launch App"
-  },
-  "community": {
-    "follow": "Follow @srbhr",
-    "star": "Star",
-    "starOnGithub": "Star on GitHub",
-    "sponsor": "Sponsor",
-    "discord": "Discord",
-    "joinDiscord": "Join Discord",
-    "contributors": "Contributors",
-    "settingsPrompt": "Enjoying Resume Matcher?",
-    "sponsorProject": "Sponsor the project",
-    "joinTheDiscord": "Join the Discord",
-    "aboutTitle": "About"
-  },
   "nav": {
     "dashboard": "Dashboard",
     "builder": "Resume Builder",
@@ -63,7 +44,8 @@
     "backToDashboard": "Back to Dashboard",
     "goToSettings": "Go to Settings",
     "applicationTracker": "Application Tracker",
-    "queue": "Tailoring Queue"
+    "queue": "Tailoring Queue",
+    "answers": "Recruiter answers"
   },
   "dashboard": {
     "title": "Dashboard",
@@ -104,9 +86,9 @@
       "failed": "Processing failed",
       "pending": "Pending"
     },
-    "llmNotConfiguredTitle": "[ LLM NOT CONFIGURED ]",
+    "llmNotConfiguredTitle": "LLM not configured",
     "llmNotConfiguredMessage": "> API keys are missing. Resume tailoring is disabled until configured in settings.",
-    "setupRequiredTitle": "[ SETUP REQUIRED ]",
+    "setupRequiredTitle": "Setup required",
     "setupRequiredMessage": "> Configure API key in settings to enable resume tailoring.",
     "uploadDialog": {
       "success": "Resume uploaded successfully.",
@@ -240,12 +222,12 @@
       "deleteDescription": "Are you sure you want to delete \"{name}\"? This action cannot be undone."
     },
     "previewTabs": {
-      "resume": "RESUME",
-      "coverLetter": "COVER LETTER",
-      "outreach": "OUTREACH MAIL",
-      "jdMatch": "JD MATCH",
-      "interviewPrep": "INTERVIEW PREP",
-      "atsCheck": "ATS CHECK",
+      "resume": "Resume",
+      "coverLetter": "Cover letter",
+      "outreach": "Outreach mail",
+      "jdMatch": "JD match",
+      "interviewPrep": "Interview prep",
+      "atsCheck": "ATS check",
       "writing": "Writing"
     },
     "pageSize": {
@@ -262,7 +244,9 @@
       "coverLetterFooter": "Tip: tailor first for best results.",
       "outreachFooter": "Tip: keep it short and personalized.",
       "interviewPrepDescription": "Generate role-specific interview preparation based on your tailored resume and job description.",
-      "interviewPrepFooter": "Tip: use this after tailoring to prepare truthful, resume-grounded answers."
+      "interviewPrepFooter": "Tip: use this after tailoring to prepare truthful, resume-grounded answers.",
+      "agentTitle": "{title}: not written yet",
+      "agentDescription": "This is written together with the application. Open the application's page to have it written."
     },
     "regenerateDialog": {
       "title": "Regenerate {title}?",
@@ -353,7 +337,7 @@
         "description": "Scores the saved resume against this job description. The ATS CHECK tab tests how the PDF itself parses.",
         "loading": "Loading ATS score…",
         "notCalculated": "ATS score not calculated yet for this resume.",
-        "noKeywords": "This job has no saved keywords, so there's nothing to score against. Tailor the resume again with an AI provider set up, or ask your coding agent to run set_job_keywords for this job.",
+        "noKeywords": "This job has no saved keywords, so there is nothing to score against. They are read from the posting when the application is prepared: open the application and start it there, or tailor the resume again with your own AI model.",
         "loadFailed": "Couldn't load the saved ATS score. Try Recalculate, or reload the page.",
         "lastCalculated": "Last calculated {date}",
         "recalculate": "Recalculate",
@@ -434,7 +418,7 @@
           "website": "Website"
         },
         "placeholders": {
-          "projectName": "Resume Matcher",
+          "projectName": "Resume Story",
           "role": "Creator",
           "years": "Mar 2023",
           "github": "github.com/username/project",
@@ -444,20 +428,20 @@
       }
     },
     "formatting": {
-      "panelTitle": "Template & Formatting",
-      "template": "Template",
+      "panelTitle": "Layout and formatting",
+      "template": "Layouts",
       "templates": {
         "swissSingle": {
           "name": "Single Column",
-          "description": "Traditional full-width layout with maximum content density"
+          "description": "One column. Software that screens resumes reads it in order, top to bottom."
         },
         "swissTwoColumn": {
           "name": "Two Column",
-          "description": "Experience-focused main column with sidebar for skills"
+          "description": "Two columns: skills and education in a sidebar. Screening software can read two columns out of order."
         },
         "modern": {
           "name": "Modern",
-          "description": "Colorful accents with customizable theme colors"
+          "description": "One column, with section headings in blue."
         },
         "modernTwoColumn": {
           "name": "Modern Two Column",
@@ -465,7 +449,7 @@
         },
         "latex": {
           "name": "LaTeX",
-          "description": "Classic serif academic layout with ruled section headers"
+          "description": "One column in the typeset style common in engineering and research."
         },
         "clean": {
           "name": "Clean",
@@ -487,13 +471,6 @@
           "name": "Deedy",
           "description": "Two-column layout with a hairline name, a narrow left column and light gray headings"
         }
-      },
-      "accentColor": "Accent Color",
-      "accentColors": {
-        "blue": "Blue",
-        "green": "Green",
-        "orange": "Orange",
-        "red": "Red"
       },
       "pageSize": "Page Size",
       "margins": "Margins (mm)",
@@ -520,17 +497,26 @@
       "options": "Options",
       "compactMode": "Compact Mode",
       "contactIcons": "Contact Icons",
-      "effectiveOutput": "Effective Output",
-      "effectiveMargins": "Margins (mm): T{top} B{bottom} L{left} R{right}",
-      "effectiveSectionGap": "Section Gap",
-      "effectiveItemGap": "Item Gap",
-      "effectiveLineHeight": "Line Height",
-      "effectiveBaseFont": "Base Font",
-      "effectiveHeaderScale": "Header Scale",
-      "effectiveHeaderFont": "Header Font",
-      "effectiveBodyFont": "Body Font",
-      "compactHint": "Compact mode tightens spacing and line height. Margins and base font size stay literal.",
-      "resetDefaults": "Reset to Defaults"
+      "resetDefaults": "Reset to Defaults",
+      "fineTune": "Fine-tune the formatting",
+      "layout": {
+        "bestFit": "Best fit",
+        "bestFitFor": "Best fit for {country}",
+        "countryFacts": "{paper} paper, {pages} pages at most.",
+        "pageLimit": "{pages} pages at most.",
+        "photo": {
+          "leave_out": "No photo.",
+          "optional": "A photo is optional there.",
+          "expected": "A photo is expected there, and these layouts have no place for one."
+        },
+        "inUse": "In use",
+        "use": "Use this layout",
+        "retired": "{name} is no longer offered. Your resume keeps it until you pick another layout.",
+        "overLimit": "This resume is {pages} pages with this layout. A resume for a job is {max} at most.",
+        "fit": "Fit to {max} pages",
+        "fitted": "Spacing tightened to fit {max} pages.",
+        "cannotFit": "It does not fit {max} pages even at the tightest spacing. Leave something out: hide a section or remove a bullet."
+      }
     },
     "personalInfoForm": {
       "placeholders": {
@@ -594,8 +580,8 @@
         }
       },
       "templateLabel": "Template: {template}",
-      "runButton": "RUN CHECK",
-      "rerunButton": "RUN AGAIN",
+      "runButton": "Run check",
+      "rerunButton": "Run again",
       "running": "CHECKING...",
       "emptyState": "Run a check to see how an ATS reads this resume with the current template.",
       "saveFirst": "Save the resume first to run a check.",
@@ -713,7 +699,8 @@
       "applyNote": "Applied changes go into the editor and save like any edit.",
       "discard": "Discard",
       "applyChanges": "Apply changes",
-      "checkError": "Could not score the writing."
+      "checkError": "Could not score the writing.",
+      "agentDescription": "This scores the writing of the resume as it is now. Your agent runs two writing rounds on every resume it writes, so there is nothing to start from here."
     }
   },
   "enrichment": {
@@ -812,7 +799,7 @@
     },
     "analyzeJob": "Analyze Job",
     "generateTailored": "Generate Tailored Resume",
-    "setupRequiredTitle": "[ SETUP REQUIRED ]",
+    "setupRequiredTitle": "Setup required",
     "noApiKeyMessage": "> No API key configured. Resume tailoring requires an LLM provider.",
     "configureApiKey": "Configure API Key",
     "configureApiKeyFirst": "Configure API Key First",
@@ -820,7 +807,7 @@
     "matchScore": "Match Score",
     "suggestions": "Suggestions",
     "keywords": "Keywords to Include",
-    "footerTagline": "AI-POWERED OPTIMIZATION ENGINE",
+    "footerTagline": "AI-powered optimization engine",
     "diffModal": {
       "title": "Review AI Tailoring Results",
       "subtitle": "Please carefully review the changes to ensure no false information has been added",
@@ -963,19 +950,43 @@
       "error": "Could not apply the keywords. Please try again.",
       "scoreChange": "ATS score {before} → {after}",
       "limitReached": "You can add up to {max} keywords to one resume."
+    },
+    "countryLabel": "Country you are applying in",
+    "countryPlaceholder": "Germany",
+    "countryHint": "Sets the resume's length, paper size and personal details, and how salary and right to work are answered.",
+    "countryGuide": {
+      "title": "What recruiters in {country} expect",
+      "document": "Document",
+      "length": "Length",
+      "lengthValue": "Up to {pages} pages, {paper}",
+      "photo": "Photo",
+      "photoValues": {
+        "leave_out": "Leave it out",
+        "optional": "Optional",
+        "expected": "Expected"
+      },
+      "personal": "Personal details",
+      "language": "Language",
+      "salary": "Salary",
+      "workAuthorization": "Right to work",
+      "paper": {
+        "A4": "A4",
+        "LETTER": "US Letter"
+      },
+      "unknown": "No conventions on file for this country. Your agent uses safe defaults: A4, two pages, no photo."
     }
   },
   "settings": {
     "title": "Settings",
-    "subtitle": "Configure your preferences",
+    "subtitle": "Your language, who does the AI work, and your data.",
     "aiProvider": "AI Provider",
     "aiProviderDescription": "Select your preferred AI provider for resume analysis",
     "apiKey": "API Key",
     "apiKeyPlaceholder": "Enter your API key",
     "saveApiKey": "Save API Key",
-    "contentLanguage": "Content Language",
+    "contentLanguage": "Content language",
     "contentLanguageDescription": "Language for generated content (resumes, cover letters)",
-    "uiLanguage": "UI Language",
+    "uiLanguage": "Interface language",
     "uiLanguageDescription": "Language for the user interface",
     "languageTitle": "Language",
     "display": {
@@ -988,12 +999,12 @@
     "lightMode": "Light",
     "darkMode": "Dark",
     "systemMode": "System",
-    "dangerZone": "Danger zone",
+    "dangerZone": "Delete data",
     "clearApiKeys": "Clear API keys",
-    "clearApiKeysDescription": "Removes all stored API keys from the configuration. This action cannot be undone.",
+    "clearApiKeysDescription": "Removes every stored API key. This cannot be undone.",
     "resetDatabase": "Reset database",
-    "resetDatabaseDescription": "Deletes ALL data including resumes, jobs, and generated content. This action cannot be undone.",
-    "llmConfigurationTitle": "LLM configuration",
+    "resetDatabaseDescription": "Deletes everything: your master CV, applications, resumes and answers. This cannot be undone.",
+    "llmConfigurationTitle": "Who does the AI work",
     "providerLabel": "Provider",
     "statusCards": {
       "llm": "LLM",
@@ -1019,7 +1030,7 @@
       "updateError": "Unable to update API key"
     },
     "setupRequired": {
-      "title": "[ SETUP REQUIRED ]",
+      "title": "Setup required",
       "description": "> No API key configured. Add your LLM provider API key below to enable resume tailoring."
     },
     "systemStatus": {
@@ -1042,14 +1053,13 @@
       "claudeCliName": "Claude subscription (via Claude Code)",
       "claudeCliShortName": "Claude plan",
       "claudeCliWarningTitle": "Use at your own risk",
-      "claudeCliWarning": "Anthropic doesn't allow third-party apps to route requests through Claude Free, Pro or Max plans, and this option may count as one. Anthropic can enforce that without notice; for guaranteed access, use an Anthropic API key. Resume Matcher never sees or stores your Claude credentials: it runs your own Claude Code CLI, which you sign in to yourself with `claude auth login`. Requests count toward your Claude plan's usage limits, and Anthropic may draw them from usage credits instead.",
+      "claudeCliWarning": "Anthropic doesn't allow third-party apps to route requests through Claude Free, Pro or Max plans, and this option may count as one. Anthropic can enforce that without notice; for guaranteed access, use an Anthropic API key. Resume Story never sees or stores your Claude credentials: it runs your own Claude Code CLI, which you sign in to yourself with `claude auth login`. Requests count toward your Claude plan's usage limits, and Anthropic may draw them from usage credits instead.",
       "communityBuilt": "Community-built feature.",
       "chatgptName": "ChatGPT plan (Sign in with ChatGPT)",
       "agentShortName": "Coding agent",
       "agentName": "Your coding agent (Claude Code, Codex, Cursor or Copilot)",
       "agentNoteTitle": "No API key needed",
-      "agentNote": "Your coding agent does the AI work: it reads your resume and job descriptions, writes tailored versions and saves them here with the resume-matcher command. The app makes no AI calls of its own, so its AI buttons give you a prompt to paste into your agent.",
-      "agentGuideLink": "Agent setup guide",
+      "agentNote": "Your coding agent does the AI work. The app hands it what you upload and save, such as your master CV or a job posting, and it writes the result back here. The app makes no AI calls of its own.",
       "chatgptShortName": "ChatGPT plan",
       "chatgptWarningTitle": "Preview",
       "chatgptWarning": "This uses OpenAI's official Sign in with ChatGPT for open-source apps, which is a preview and may change. It works with ChatGPT Plus and Pro. Requests go from your machine directly to OpenAI's API, and the sign-in tokens stay encrypted on this machine. Usage counts toward your ChatGPT plan's limits: on Plus, the five-hour limit is shared with your other apps that use your plan; Pro has no five-hour limit. For guaranteed access, use an OpenAI API key.",
@@ -1061,7 +1071,7 @@
       "apiKeyPlaceholder": "sk-...",
       "apiKeyNotRequiredPlaceholder": "Not required for local models",
       "apiKeyOptionalPlaceholder": "Leave blank if your server has no auth",
-      "leaveBlankToKeepExistingKey": "LEAVE BLANK TO KEEP EXISTING KEY",
+      "leaveBlankToKeepExistingKey": "Leave blank to keep existing key",
       "baseUrlLabel": "Base URL (optional)",
       "baseUrlPlaceholder": "e.g. https://api.openai.com/v1",
       "baseUrlDescription": "Override the API base URL to use a proxy/aggregator endpoint. Leave blank to use provider default.",
@@ -1079,13 +1089,13 @@
       "reasoningEffortDescription": "Only affects reasoning-capable models (gpt-5 family, Claude 3.7+, DeepSeek R1, OpenAI o1/o3). Unsupported providers drop this value automatically.",
       "testConnection": "Test Connection",
       "errorPrefix": "ERROR: {error}",
-      "connectionSuccessful": "CONNECTION SUCCESSFUL",
-      "connectionFailed": "CONNECTION FAILED",
+      "connectionSuccessful": "Connection successful",
+      "connectionFailed": "Connection failed",
       "connectionDetails": "Provider: {provider} | Model: {model}",
-      "testPromptLabel": "TEST PROMPT",
-      "modelOutputLabel": "MODEL OUTPUT",
-      "reasoningContentLabel": "MODEL THINKING",
-      "errorDetailLabel": "ERROR DETAIL",
+      "testPromptLabel": "Test prompt",
+      "modelOutputLabel": "Model output",
+      "reasoningContentLabel": "Model thinking",
+      "errorDetailLabel": "Error detail",
       "healthErrors": {
         "api_key_missing": "API key not configured. Please add a key in Settings.",
         "health_check_failed": "Health check failed.",
@@ -1101,7 +1111,8 @@
       },
       "healthWarnings": {
         "empty_content": "LLM returned empty content for the health check."
-      }
+      },
+      "useOwnModel": "Use a model with an API key instead"
     },
     "chatgpt": {
       "continue": "Continue with ChatGPT",
@@ -1111,12 +1122,12 @@
       "disconnect": "Disconnect",
       "manageUsage": "Manage usage",
       "disconnected": "Disconnected from ChatGPT.",
-      "revocationUnconfirmed": "Signed out on this machine, but OpenAI didn't confirm the session ended. You can also disconnect Resume Matcher in ChatGPT settings.",
+      "revocationUnconfirmed": "Signed out on this machine, but OpenAI didn't confirm the session ended. You can also disconnect Resume Story in ChatGPT settings.",
       "returnConnected": "Connected to your ChatGPT plan. Choose a model, then save.",
       "returnCancelled": "ChatGPT sign-in was cancelled.",
       "returnError": "ChatGPT sign-in didn't complete. Try again.",
       "planDeclined": "ChatGPT plan usage wasn't allowed. Continue with ChatGPT again and allow it, or use an OpenAI API key.",
-      "sameMachineOnly": "Sign in from a browser on the machine running Resume Matcher.",
+      "sameMachineOnly": "Sign in from a browser on the machine running Resume Story.",
       "signInFailed": "Couldn't start ChatGPT sign-in. Try again.",
       "disconnectFailed": "Couldn't disconnect ChatGPT. Try again.",
       "statusFailed": "Couldn't check the ChatGPT connection.",
@@ -1127,7 +1138,7 @@
     "subscriptionRisk": {
       "claudeCli": {
         "title": "Use your Claude plan here?",
-        "risk": "Anthropic doesn't allow third-party apps to route requests through Claude Free, Pro or Max plans. Resume Matcher runs your own Claude Code CLI and never sees your credentials, but Anthropic may still treat this as third-party use and can act on your account without notice.",
+        "risk": "Anthropic doesn't allow third-party apps to route requests through Claude Free, Pro or Max plans. Resume Story runs your own Claude Code CLI and never sees your credentials, but Anthropic may still treat this as third-party use and can act on your account without notice.",
         "usage": "Requests count toward your Claude plan's usage limits. This option is community-built and may stop working if Anthropic changes Claude Code or its policy."
       },
       "chatgpt": {
@@ -1136,8 +1147,7 @@
         "usage": "Requests count toward your ChatGPT plan's usage limits, which you share with other apps that use your plan. This option is community-built."
       },
       "mcpTitle": "Recommended: let your coding agent do the work",
-      "mcpBody": "Already use Claude Code, Codex, Cursor or Copilot? Choose Coding agent instead. Your agent does the AI work in its own app, and Resume Matcher saves, checks and renders the result. No API key needed.",
-      "mcpLink": "Agent setup guide",
+      "mcpBody": "Already use Claude Code, Codex, Cursor or Copilot? Choose Coding agent instead. Your agent does the AI work in its own app, and Resume Story saves, checks and renders the result. No API key needed.",
       "alternative": "Prefer guaranteed access? Go back and use an API key or a local model such as Ollama.",
       "back": "No, take me back",
       "accept": "Yes, I accept the risk"
@@ -1170,9 +1180,9 @@
     "footer": {
       "status": {
         "checking": "Checking...",
-        "ready": "STATUS: READY",
-        "setupRequired": "STATUS: SETUP REQUIRED",
-        "offline": "STATUS: OFFLINE"
+        "ready": "Status: ready",
+        "setupRequired": "Status: setup required",
+        "offline": "Status: offline"
       }
     },
     "errors": {
@@ -1234,7 +1244,8 @@
     "pageCountPlural": "{count} pages",
     "pageOfTotal": "Page {page} of {total}",
     "zoomIn": "Zoom in",
-    "zoomOut": "Zoom out"
+    "zoomOut": "Zoom out",
+    "pageCountOver": "{count} pages, limit {max}"
   },
   "resume": {
     "personalInfo": {
@@ -1413,7 +1424,7 @@
       "upload": {
         "kicker": "Existing File",
         "title": "Upload a resume",
-        "description": "Start from a PDF or DOCX file and let Resume Matcher parse it into your master profile.",
+        "description": "Start from a PDF or DOCX file and let Resume Story parse it into your master profile.",
         "action": "Upload Resume"
       },
       "wizard": {
@@ -1443,8 +1454,8 @@
       "next": "Scroll right",
       "hint": "Scroll for more stages"
     },
-    "title": "Application Tracker",
-    "subtitle": "Track where each tailored resume stands in your pipeline.",
+    "title": "Board",
+    "subtitle": "Where each application stands. Drag a card to move it, or open it and choose its stage.",
     "addApplication": "Add Application",
     "columns": {
       "saved": "Saved",
@@ -1475,13 +1486,13 @@
       "saveNotes": "Save notes",
       "resumeUnavailable": "The applied resume is no longer available.",
       "loadFailed": "Could not load this application.",
-      "editResume": "Edit resume"
+      "editResume": "Edit resume",
+      "openApplication": "Open application"
     },
     "followUp": {
       "due": "Follow up",
       "title": "Follow-up",
       "description": "Days since applying: {days}",
-      "agentHint": "In agent mode, ask your coding agent to write the follow-up email.",
       "draft": "Draft follow-up email",
       "drafting": "Drafting…",
       "failed": "Could not draft a follow-up email.",
@@ -1592,49 +1603,539 @@
       "clearFailed": "Couldn't clear the queue. Please try again."
     }
   },
-  "agentPrompt": {
-    "instructions": "Paste this prompt into your coding agent (Claude Code, Codex, Cursor or Copilot) running in the Resume Matcher folder. The agent does the AI work and saves the result here.",
-    "refresh": "This page updates on its own as your agent saves its work.",
-    "copy": "Copy prompt",
-    "copied": "Copied",
-    "modeTitle": "Agent mode is on",
-    "tailorPageMessage": "Your coding agent tailors resumes in agent mode. Paste the job description below, then copy the prompt for your agent.",
-    "queuePageMessage": "In agent mode, your coding agent handles batches. Save each job description as a .md or .txt file in the jobs/ folder, then ask your agent to tailor your resume for every job there.",
-    "getPrompt": "Get prompt for your agent",
-    "createMaster": {
-      "title": "Create your master resume",
-      "prompt": "Use Resume Matcher to create my master resume from this file: <path to your resume PDF or DOCX>. If I don't have a resume file, ask me questions and build one with me."
+  "overview": {
+    "title": "Your applications",
+    "subtitle": "One master CV in. For each job and country: a resume, a cover letter and recruiter answers out, tracked until you hear back.",
+    "loadFailed": "Could not load your applications.",
+    "master": {
+      "heading": "1. Your master CV",
+      "description": "Everything about you, in one place: every role, number and story. It is never sent to anyone. A resume is cut from it for each job.",
+      "fallbackTitle": "Master CV",
+      "open": "View",
+      "emptyTitle": "Upload your master CV",
+      "emptyDescription": "The fullest account of your career you have, as a PDF, DOCX, Markdown or text file. It can be long: it is for you, not for a recruiter.",
+      "notRead": "Uploaded, not read yet"
     },
-    "tailor": {
-      "title": "Tailor your resume",
-      "prompt": "Use Resume Matcher to tailor my master resume to this job:\n\n<paste the job description here>",
-      "promptWithJob": "Use Resume Matcher to tailor resume {resumeId} to this job:\n\n{job}",
-      "note": "Several jobs? Save each description as a .md or .txt file in the jobs/ folder and ask your agent to tailor your resume for every job there. Each one appears on the dashboard."
+    "apply": {
+      "heading": "2. New application",
+      "description": "Paste a job posting or its link, in any language, and choose the country you are applying in.",
+      "action": "New application",
+      "needsMaster": "Add your master CV first.",
+      "needsBase": "Your master CV is uploaded. Before the first application, your agent reads it once: use the button in step 1."
     },
-    "enhance": {
-      "title": "Enhance your resume",
-      "prompt": "Use Resume Matcher to improve the bullet points in resume {resumeId}. Ask me about results, numbers and tools I left out, then update the resume with my answers. Don't add anything I didn't tell you."
+    "applications": {
+      "heading": "3. Your applications",
+      "emptyTitle": "No applications yet",
+      "emptyDescription": "Each job you add appears here with its stage, its resume and its answers.",
+      "untitled": "Tailored resume",
+      "score": "Keyword check {score}%",
+      "resume": "Resume",
+      "answersCount": "Answers: {ready} of {total} ready",
+      "answersNone": "Answers: none yet",
+      "waiting": "{count} waiting for you",
+      "open": "Open",
+      "noResume": "No resume yet"
     },
-    "regenerate": {
-      "title": "Rewrite with your agent",
-      "prompt": "Use Resume Matcher to rewrite <which experience, projects or skills> in resume {resumeId}: <what to improve>. Keep every fact true and show me the changes before you save them."
+    "faq": {
+      "heading": "Recruiter answers",
+      "description": "What a recruiter asks in a call: tell me about yourself, why you are leaving, what you want next. Answer once and every application reuses it.",
+      "open": "Open answers"
+    }
+  },
+  "answers": {
+    "title": "Recruiter answers",
+    "subtitle": "What a recruiter asks in a call, whatever the job. Answer once and every application reuses it.",
+    "applicationTitle": "Application answers",
+    "applicationSubtitle": "Written for this job and country",
+    "loadFailed": "Could not load the answers.",
+    "saveFailed": "Could not save the answer. Try again.",
+    "deleteFailed": "Could not delete the question. Try again.",
+    "addFailed": "Could not add the question. Try again.",
+    "status": {
+      "ready": "Ready",
+      "draft": "Draft, check it",
+      "needs_input": "Waiting for you"
     },
-    "coverLetter": {
-      "title": "Write a cover letter",
-      "prompt": "Use Resume Matcher to write a cover letter for resume {resumeId}, for the job it was tailored to, and save it to that resume."
+    "counts": {
+      "ready": "{count} ready",
+      "draft": "{count} to check",
+      "needs_input": "{count} waiting for you"
     },
-    "outreach": {
-      "title": "Write an outreach message",
-      "prompt": "Use Resume Matcher to write a short outreach message to the hiring manager for the job resume {resumeId} was tailored to, and save it to that resume."
+    "answerLabel": "Answer to: {question}",
+    "placeholder": "Write your answer...",
+    "save": "Save",
+    "confirm": "Mark as ready",
+    "copy": "Copy",
+    "copied": "Answer copied",
+    "saved": "Answer saved",
+    "deleted": "Question deleted",
+    "delete": "Delete",
+    "draftHint": "Your agent wrote this as a draft. Check it, then mark it ready.",
+    "addLabel": "Add a question",
+    "addPlaceholder": "A question a recruiter asked you",
+    "add": "Add question",
+    "emptyTitle": "No answers yet",
+    "emptyDescription": "Add a question below.",
+    "openResume": "Open resume",
+    "deleteTitle": "Delete this question?",
+    "deleteDescription": "The question and its answer are removed.",
+    "questions": {
+      "salary_expectation": "What are your salary expectations for this role?",
+      "work_authorization": "Do you have the right to work in the country of this job, or do you need visa sponsorship?",
+      "reason_for_leaving": "Why are you looking to leave your current role?",
+      "management_experience": "Briefly describe your managerial experience.",
+      "about_yourself": "Tell me about yourself.",
+      "next_role": "What are you looking for in your next role?",
+      "biggest_achievement": "Which achievement are you proudest of?",
+      "setback": "Tell me about a time something went wrong, and what you did.",
+      "questions_for_us": "What questions do you have for us?",
+      "why_role": "Why do you want this role, at this company?",
+      "strengths": "What are your main strengths?",
+      "why_fit": "Why are you a good fit for this role?",
+      "why_country": "Why do you want to move to the country of this job?"
     },
-    "interviewPrep": {
-      "title": "Prepare for the interview",
-      "prompt": "Use Resume Matcher to read resume {resumeId} and the job it was tailored to, then help me prepare for the interview: likely questions, the stories to tell and questions to ask them.",
-      "note": "Your agent answers in its own chat. In agent mode, interview prep is not saved to the resume."
+    "elsewhere": "Salary and right to work depend on the job, so they are answered on each application. Your notice period, current pay, relocation, work mode and languages are part of your master CV.",
+    "elsewhereLink": "Open your master CV",
+    "fromMaster": "From your master CV",
+    "fromMasterHint": "Taken from your master CV. Change it there to change it for every job, or type here to answer differently for this one.",
+    "aboutYou": {
+      "title": "About you, from your master CV",
+      "description": "A recruiter asks these too. They are the same for every job, so they are kept in your master CV and not asked again here.",
+      "missing": "Not answered yet",
+      "edit": "Answer in your master CV"
     },
-    "improveWriting": {
-      "title": "Improve the writing",
-      "prompt": "Use Resume Matcher to improve the writing of resume {resumeId}: run two writing rounds (critique every line against the rubric, rewrite the weak ones keeping every fact, verify), then save."
+    "fill": "Fill in the answers",
+    "fillRunning": "Writing now"
+  },
+  "sections": {
+    "label": "Sections",
+    "applications": "Applications",
+    "board": "Board",
+    "career": "Master CV",
+    "answers": "Answers",
+    "settings": "Settings"
+  },
+  "activity": {
+    "title": "Activity",
+    "label": "Paste their reply, or write a note",
+    "hint": "Paste the email as it arrived, in any language. A rejection, an interview invitation, an offer or a recruiter's question moves this application to the right stage.",
+    "placeholder": "Paste the message here…",
+    "add": "Add",
+    "addNote": "Save as a note only",
+    "failed": "Could not save this. Try again.",
+    "moved": "Moved to {status}",
+    "undone": "Moved back to {status}",
+    "undo": "Undo",
+    "suggested": "This may belong in {status}",
+    "moveThere": "Move to {status}",
+    "saved": "Saved to the activity list.",
+    "empty": "Nothing yet. Replies, notes and moves are listed here.",
+    "movedFromTo": "Moved from {from} to {to}",
+    "reply": "Reply",
+    "note": "Note",
+    "delete": "Delete this entry",
+    "signals": {
+      "rejection": "Reply: rejection",
+      "offer": "Reply: offer",
+      "interview": "Reply: interview invitation",
+      "response": "Reply: question from the recruiter",
+      "received": "Reply: application received"
+    }
+  },
+  "fit": {
+    "title": "How you fit this job",
+    "gapQuestion": "Your experience with {keyword}",
+    "kinds": {
+      "required": "Required",
+      "preferred": "Nice to have"
+    },
+    "onFile": "On file",
+    "haveThis": "I have this",
+    "describeLabel": "What did you do with {keyword}?",
+    "describePlaceholder": "Where, for how long, and what came of it. Your own words are best.",
+    "saveFailed": "Could not save this. Try again.",
+    "save": "Add to my master CV",
+    "bands": {
+      "strong": "Strong match",
+      "good": "Worth applying",
+      "stretch": "A stretch"
+    },
+    "covered": "Your master CV shows {covered} of the {total} things this posting asks for.",
+    "requiredCovered": "It covers {percent}% of the required ones.",
+    "advice": {
+      "strong": "Your CV already speaks this posting's language. Check the few gaps, then make the application.",
+      "good": "You cover most of it. Look at the gaps: add the ones you really have, and apply knowing the rest are missing.",
+      "stretch": "The posting asks for a lot your CV does not show. Add what you have left out, or decide whether this one is worth your time."
+    },
+    "strongTitle": "Strong ({count})",
+    "strongEmpty": "Nothing in your CV matches this posting's requirements yet.",
+    "gapsTitle": "Gaps ({count})",
+    "gapsEmpty": "No gaps. Your CV shows everything the posting asks for.",
+    "gapsHint": "If you have one of these, say so. It is added to your master CV. A gap you leave alone is never claimed.",
+    "addedNote": "Added to your master CV: {count}. Your agent uses them when it makes this application.",
+    "emptyTitle": "This posting has not been read yet",
+    "emptyAgent": "Your agent reads what the posting asks for and judges each requirement against your master CV. The match, what you show and the gaps appear here as soon as it has done that.",
+    "emptyModel": "The app pulls out what the posting asks for and compares it with your master CV. You see the match, the strong points and the gaps before anything is written.",
+    "showAll": "Show all {count}",
+    "partlyCovered": "It shows {count} more in part.",
+    "partlyTitle": "In part ({count})",
+    "judgedNote": "Your agent read each requirement against your master CV. The quoted line under each one is from your CV.",
+    "wordMatchNote": "This is a word match: it only finds the posting's exact words in your CV, so it reads low when your CV says the same thing in other words.",
+    "judgingTitle": "Your agent is comparing this posting with your master CV",
+    "gapsOnlyPartly": "Nothing is missing outright. See what your CV shows only in part."
+  },
+  "rejection": {
+    "title": "What this rejection tells you",
+    "stageLabel": "Where did it end?",
+    "stages": {
+      "resume": "On the resume",
+      "screen": "After first contact",
+      "interview": "After an interview",
+      "offer": "At the offer"
+    },
+    "stageHints": {
+      "resume": "No person answered. The decision was made on your documents alone.",
+      "screen": "A recruiter wrote or called, and it stopped there.",
+      "interview": "You talked to the team, and they chose someone else.",
+      "offer": "You reached the offer and it fell through."
+    },
+    "guideTitle": "What to work on",
+    "guide": {
+      "resume": {
+        "1": "Your resume is not getting through. Compare it with the posting's gaps on this page and close the ones you can honestly close.",
+        "2": "Put the posting's job title and its top requirements in your summary and your first bullets, in the posting's own words.",
+        "3": "Check the country's conventions: length, language and layout. A two-column or over-long resume can fail before a person reads it."
+      },
+      "screen": {
+        "1": "Your resume works; the first conversation is where it stops. Check your answers on salary, notice period and right to work.",
+        "2": "Prepare a one-minute account of who you are and why this role, and practise it aloud.",
+        "3": "If pay was the issue, quote a range the way this country expects it, and say it earlier."
+      },
+      "interview": {
+        "1": "You were close. Write down every question you were asked while you still remember them.",
+        "2": "Pick the two answers that went worst and build a story for each: the situation, what you did, what changed.",
+        "3": "Ask the recruiter for feedback in one short, polite message. Many answer, and one honest line is worth a lot."
+      },
+      "offer": {
+        "1": "You were their choice. Note what broke it: pay, start date, location or scope.",
+        "2": "Settle your limits before the next offer talk: the lowest pay, the latest start and what you will not give up.",
+        "3": "Keep the contact warm. A team that wanted you once often has another opening."
+      }
+    },
+    "reasonLabel": "What they said",
+    "reasonPlaceholder": "The reason they gave, if any.",
+    "lessonsLabel": "What I will change",
+    "lessonsHint": "One or two lines. They are shown on your home page and given to your agent before the next application.",
+    "lessonsPlaceholder": "For example: lead with the migration project; prepare the system design round.",
+    "saveFailed": "Could not save this. Try again.",
+    "save": "Save",
+    "saved": "Saved.",
+    "review": "Review this rejection",
+    "reviewRunning": "Reviewing now"
+  },
+  "applicationPage": {
+    "notFoundTitle": "Application",
+    "stage": "Stage",
+    "appliedOn": "Applied {date}",
+    "openPosting": "Open the posting",
+    "refreshFailed": "Could not refresh this page. What you see may be out of date.",
+    "errors": {
+      "analyse": "Could not read the posting. Try again.",
+      "translate": "Could not translate the posting. Try again."
+    },
+    "analyse": "Read the posting",
+    "tailorHere": "Make my resume",
+    "markApplied": "I sent it",
+    "next": {
+      "label": "Next step",
+      "prepare": {
+        "title": "Have your agent prepare this application",
+        "description": "It reads the posting and shows how your master CV fits. Then it writes a resume for this job and country, a cover letter, the recruiter answers and an interview preparation with what it can read about the employer. Nothing is sent: you read it, change it and decide."
+      },
+      "read": {
+        "title": "Have the posting read",
+        "description": "It is translated to English if it needs to be, its requirements are pulled out, and your master CV is compared with them. Then you decide whether to apply."
+      },
+      "make": {
+        "title": "Decide, then make your application",
+        "description": "Look at the gaps below first and add experience you really have. Then ask for the three documents: a resume for this job and country, a cover letter, and answers to the recruiter's questions."
+      },
+      "send": {
+        "title": "Ready to send",
+        "description": "Your documents are written. Send the application, then mark it here."
+      },
+      "wait": {
+        "title": "Waiting for a reply",
+        "description": "When they write back, paste the message under Activity. The application moves to the right stage on its own."
+      },
+      "reply": {
+        "title": "They wrote back",
+        "description": "Answer their questions from your saved answers, and prepare for a first call."
+      },
+      "interview": {
+        "title": "Prepare for the interview",
+        "description": "Read the posting again, then go through the likely questions and the stories to tell."
+      },
+      "offer": {
+        "title": "You have an offer",
+        "description": "Check your answers on salary, notice period and start date before you reply."
+      }
+    },
+    "prep": {
+      "title": "Interview preparation",
+      "empty": "No preparation saved yet.",
+      "questions": "Likely questions",
+      "research": "About the employer",
+      "researchNone": "Nothing was read about the employer for this preparation.",
+      "fit": "Why you fit",
+      "practiseHint": "Say your answer aloud first. Then open the question and compare.",
+      "showAnswer": "An answer",
+      "showPoints": "What to prepare",
+      "remember": "To remember",
+      "noAnswer": "Your master CV has nothing for this one yet. Think it through before the interview.",
+      "gaps": "Gaps to prepare for",
+      "stories": "Stories to tell",
+      "toAsk": "Questions to ask them",
+      "open": "Read the preparation",
+      "write": "Prepare the interview"
+    },
+    "posting": {
+      "title": "The posting",
+      "version": "Version",
+      "english": "English",
+      "original": "Original",
+      "originalIn": "Original ({language})",
+      "foreign": "This posting is in {language}",
+      "foreignHint": "Get an English version to read before you decide. The original stays as it is.",
+      "translate": "Translate to English",
+      "foreignAgent": "Your agent writes an English version when it reads the posting. The original stays as it is."
+    },
+    "documents": {
+      "title": "Your documents",
+      "resume": "Resume",
+      "coverLetter": "Cover letter",
+      "answers": "Recruiter answers",
+      "open": "Open",
+      "notWritten": "Not written yet",
+      "emptyTitle": "Nothing written yet",
+      "emptyDescription": "The resume, the cover letter, the recruiter answers and the interview preparation appear here once they are written for this job.",
+      "prep": "Interview preparation",
+      "prepSummary": "Likely questions: {questions}. Notes on the employer: {notes}.",
+      "read": "Read",
+      "write": "Write it"
+    }
+  },
+  "apply": {
+    "title": "New application",
+    "subtitle": "Add the job. It is saved to your board, and you see how you fit before anything is written.",
+    "subtitleAgent": "Add the job. It is saved to your board and handed to your agent, which shows how you fit and writes your documents.",
+    "linkLabel": "Link to the posting",
+    "linkHint": "Optional. The app reads the page and fills in the text below. Some job boards block this; then paste the text.",
+    "linkRead_action": "Read the link",
+    "linkReading": "Reading…",
+    "linkRead": "Read {count} characters from the page. Check the text below.",
+    "linkFailed": "Could not read that page. Paste the posting's text instead.",
+    "postingLabel": "The job posting",
+    "postingHint": "In any language. Paste all of it, requirements included.",
+    "postingPlaceholder": "Paste the job posting here…",
+    "tooLong": "This is longer than a posting can be here. Remove the parts that are not about the job.",
+    "roleLabel": "Job title",
+    "companyLabel": "Company",
+    "optionalHint": "Leave these empty and they are read from the posting where possible.",
+    "locationLabel": "City",
+    "locationHint": "Or \"Remote\".",
+    "saveFailed": "Could not save the job. Try again.",
+    "save": "Save the job",
+    "saveHint": "Nothing is written or sent yet. You decide after you see the fit.",
+    "saveHintAgent": "Saving starts your agent on it. No agent session has to be open. Nothing is sent: you read what it wrote and decide.",
+    "saveAndPrepare": "Save and prepare",
+    "saveHintQueued": "The job is saved and waits for your agent. You can start it from the application's page. Nothing is sent."
+  },
+  "career": {
+    "title": "Your master CV",
+    "subtitle": "The one record of everything about you: every role, number, story and rule. It is never sent to anyone. A resume is cut from it for each job.",
+    "loadFailed": "Could not load your master CV.",
+    "saveFailed": "Could not save this. Try again.",
+    "questionStatus": {
+      "open": "Waiting for you",
+      "answered": "Added to your master CV",
+      "merged": "Added to your master CV",
+      "skipped": "Skipped",
+      "document": "From your document"
+    },
+    "answerPlaceholder": "Answer in your own words. Numbers, names and results help most.",
+    "saveAnswer": "Save answer",
+    "skip": "Skip",
+    "deleteQuestion": "Delete this question",
+    "ownNote": "Something to add to my CV",
+    "kinds": {
+      "resume": "CV or resume",
+      "cover_letter": "Cover letter",
+      "job_description": "Job posting",
+      "notes": "Notes"
+    },
+    "sources": {
+      "heading": "3. Other documents",
+      "description": "Older CVs, cover letters, and postings of jobs you held or want. Your agent reads them for anything your master CV leaves out.",
+      "kindLabel": "What are you adding?",
+      "upload": "Upload files",
+      "uploading": "Reading files…",
+      "uploadHint": "PDF, DOCX, TXT or Markdown. Up to 10 at a time, 4 MB each.",
+      "added": "Files added: {count}.",
+      "failedTitle": "Some files could not be added",
+      "pasteLabel": "Or paste text",
+      "pastePlaceholder": "A project description, a performance review, a story you tell in interviews…",
+      "pasteAdd": "Add text",
+      "remove": "Remove {title}"
+    },
+    "questions": {
+      "heading": "2. Pending questions",
+      "open": "Waiting for you: {count}",
+      "description": "Your agent asks a few questions, never more than five at a time, and only for what a resume needs and your master CV leaves out: a missing number, a team size, a date. Open questions your document lists are here too. Answer here or in its chat, or skip them.",
+      "noAgent": "Open questions your document lists are here. Add anything else it leaves out below.",
+      "ask": "Ask what my resume still needs",
+      "emptyTitle": "No questions yet",
+      "emptyDescription": "Upload your master CV first. Questions come from what it leaves unsaid.",
+      "general": "General",
+      "addsHint": "Every answer you save is written into your master CV.",
+      "skipAll": "Skip the {count} waiting questions"
+    },
+    "own": {
+      "heading": "Add something yourself",
+      "description": "Something your master CV does not say yet. A missing requirement you add on an application's page lands here too.",
+      "topicLabel": "About",
+      "topicPlaceholder": "For example: incident response",
+      "factLabel": "What you did",
+      "factPlaceholder": "Where, for how long, and what came of it.",
+      "add": "Add to my master CV"
+    },
+    "master": {
+      "heading": "4. Keep your resumes in step",
+      "description": "Resumes are cut from a structured copy of your master CV. After a new version or new answers, have your agent bring that copy up to date.",
+      "waiting": "New answers your resumes do not use yet: {count}",
+      "build": "Update from my master CV"
+    },
+    "document": {
+      "heading": "1. The document",
+      "upload": "Upload master CV",
+      "replace": "Upload a new version",
+      "uploading": "Reading the file…",
+      "failed": "Could not read that file. Try a PDF, DOCX, Markdown or text file.",
+      "hint": "PDF, DOCX, Markdown or text, up to 4 MB.",
+      "emptyTitle": "No master CV yet",
+      "emptyDescription": "Upload the fullest account of your career you have. One long file is fine: nothing here is ever sent.",
+      "noDocumentTitle": "No document yet",
+      "noDocument": "This master CV was built in the app and has no document behind it. Upload one, or add to it by answering the questions below.",
+      "meta": "{count} characters, updated {date}",
+      "about": "This is your full record, not what you send. Download a copy as a PDF, or as a text file you can edit and upload again. The resume you send comes from each application, where you choose its design.",
+      "downloadPdf": "Download PDF",
+      "downloadText": "Download text file",
+      "downloadFailed": "The PDF could not be made. Try again, or download the text file.",
+      "viewLabel": "Your master CV",
+      "uploaded": "Master CV saved.",
+      "replaced": "New version saved. The one before is kept under Other documents.",
+      "questionsFound": "Open questions found in it: {count}. They are listed below.",
+      "needsBaseTitle": "Not read into your resumes yet",
+      "needsBase": "Resumes are cut from a structured copy of this document. Have your agent read it once; after that, new applications can start.",
+      "needsBaseModel": "The app could not read this document into a resume. Check your model in Settings, then upload it again.",
+      "showAll": "Show the whole document",
+      "showLess": "Show less",
+      "replacedAgent": "Your resumes still use the earlier version. Have your agent update them from this one."
+    },
+    "aboutTopic": "About you",
+    "about": {
+      "current_compensation": "What is your current compensation?",
+      "notice_period": "What is your notice period, or when can you start?",
+      "relocation": "Are you willing to relocate for a role?",
+      "work_mode": "Do you prefer remote, hybrid or on-site work?",
+      "languages": "Which languages do you speak, and at what level?"
+    },
+    "questionPurpose": "For your resume: {line}"
+  },
+  "insights": {
+    "heading": "What your applications tell you",
+    "sent": "Sent",
+    "replyRate": "Answered by a person",
+    "interviews": "Interviews",
+    "offers": "Offers",
+    "focusTitle": "Most rejections ({count}) end here: {stage}",
+    "gapsTitle": "Asked for again and again, missing from your CV",
+    "gapsHint": "The number is how many of your postings ask for it. If you have one of these, add it to your master CV.",
+    "waitingTitle": "No reply yet",
+    "waitingDays": "for {days} days. A short follow-up is fair.",
+    "lessonsTitle": "What you decided to change"
+  },
+  "agentRun": {
+    "running": {
+      "title": "Your agent is reading your master CV",
+      "body": "It reads the document into the copy your resumes are cut from, then asks what the document leaves unsaid. This usually takes a minute or two. You can keep working: this page updates on its own.",
+      "short": "Reading now"
+    },
+    "done": {
+      "title": "Your agent read your master CV",
+      "hide": "Hide"
+    },
+    "failed": {
+      "title": "Your agent could not read your master CV",
+      "retry": "Try again"
+    },
+    "notRead": "Resumes are cut from a structured copy of this document, and nothing has read it yet.",
+    "start": "Have your agent read it",
+    "startFailed": "This could not be started. Try again in a moment.",
+    "auto": {
+      "label": "Start Claude Code when no agent is open",
+      "description": "If you upload a master CV or save a job posting while no agent session is listening, the app starts Claude Code on this computer to do the work. A whole application uses far more than a read of your master CV; how much depends on the model and on how long the documents are. It counts toward your own Claude Code usage.",
+      "saveFailed": "This setting could not be saved."
+    },
+    "startApp": "Start Claude Code now",
+    "queued": {
+      "title": "Waiting for your agent",
+      "body": "Your master CV is in the queue. It is read as soon as an agent session is open in this project with this app's skill loaded. Nothing is lost if that is later.",
+      "pickingUp": "Your agent is picking this up",
+      "short": "In the queue"
+    },
+    "ask": {
+      "running": "Your agent is checking what your resume still needs",
+      "body": "It reads your master CV and your answers, and asks only for a fact that a line on your resume is missing. A master CV gets full: when nothing is missing, it says so and asks nothing. This usually takes a minute.",
+      "done": "Your agent checked your master CV",
+      "failed": "Your agent could not check your master CV",
+      "short": "Checking now"
+    },
+    "application": {
+      "running": "Your agent is preparing this application",
+      "body": "It reads the posting first, so the fit shows early. Then it writes the resume, the cover letter, the recruiter answers and the interview preparation. A whole application takes a while, often around half an hour. You can leave this page: it fills in on its own.",
+      "queued": "This posting is in the queue. The whole application is prepared as soon as an agent session is open in this project with this app's skill loaded. Nothing is lost if that is later.",
+      "done": "Your agent prepared this application",
+      "failed": "Your agent could not finish this application",
+      "start": "Hand it to my agent",
+      "progress": "Done so far",
+      "written": "(done)",
+      "pending": "(not yet)",
+      "steps": {
+        "posting": "Posting read",
+        "fit": "Fit judged",
+        "resume": "Resume",
+        "coverLetter": "Cover letter",
+        "answers": "Recruiter answers",
+        "prep": "Interview preparation"
+      },
+      "queuedStart": "This posting is saved and waiting. Press the button and the app starts Claude Code on this computer to prepare the whole application. No agent session has to be open."
+    },
+    "answers": {
+      "running": "Your agent is writing your answers",
+      "body": "It drafts each empty answer from your master CV, and for an application from its job posting too. Answers that are already there stay as they are. This usually takes a few minutes. You can keep working: this page updates on its own.",
+      "queued": "The answers are in the queue. They are written as soon as an agent session is open in this project with this app's skill loaded. Nothing is lost if that is later.",
+      "queuedStart": "The answers are waiting. Press the button and the app starts Claude Code on this computer to write them. No agent session has to be open.",
+      "done": "Your agent wrote your answers",
+      "failed": "Your agent could not write your answers"
+    },
+    "rejection": {
+      "running": "Your agent is reviewing this rejection",
+      "body": "It reads the posting, what you sent and their reply, then saves what most likely decided it and what to change. What you wrote here stays. This usually takes a few minutes.",
+      "queued": "The review is in the queue. It is done as soon as an agent session is open in this project with this app's skill loaded. Nothing is lost if that is later.",
+      "queuedStart": "The review is waiting. Press the button and the app starts Claude Code on this computer to do it. No agent session has to be open.",
+      "done": "Your agent reviewed this rejection",
+      "failed": "Your agent could not review this rejection"
     }
   }
 }

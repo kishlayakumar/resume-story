@@ -33,7 +33,6 @@ import {
   Copy,
 } from '@phosphor-icons/react';
 import { EnrichmentModal } from '@/components/enrichment/enrichment-modal';
-import { AgentPromptDialog } from '@/components/agent/agent-prompt-dialog';
 import { useTranslations } from '@/lib/i18n';
 import { withLocalizedDefaultSections } from '@/lib/utils/section-helpers';
 import { isSameResumeData } from '@/lib/utils/resume-draft-storage';
@@ -42,6 +41,7 @@ import { useLanguage } from '@/lib/context/language-context';
 import { downloadBlobAsFile, openUrlInNewTab, sanitizeFilename } from '@/lib/utils/download';
 import { useOperationOwner } from '@/hooks/use-operation-owner';
 import { DEFAULT_TEMPLATE_SETTINGS, type TemplateSettings } from '@/lib/types/template-settings';
+import { SectionNav } from '@/components/common/section-nav';
 
 type ProcessingStatus = 'pending' | 'processing' | 'ready' | 'failed';
 
@@ -483,7 +483,7 @@ export default function ResumeViewerPage() {
   if (loading) {
     return (
       <PageFrame>
-        <div className="flex items-center gap-3 p-8 md:p-12">
+        <div className="flex items-center gap-3 px-4 py-8 md:p-12">
           <SpinnerGap aria-hidden="true" className="size-6 animate-spin text-primary" />
           <StatusIndicator tone="active">{t('resumeViewer.loading')}</StatusIndicator>
         </div>
@@ -498,7 +498,7 @@ export default function ResumeViewerPage() {
     return (
       <>
         <PageFrame>
-          <div className="flex max-w-2xl flex-col gap-6 p-8 md:p-12">
+          <div className="flex max-w-2xl flex-col gap-6 px-4 py-8 md:p-12">
             <Alert tone={isProcessing ? 'info' : isFailed ? 'warning' : 'error'}>
               {error || t('resumeViewer.resumeNotFound')}
             </Alert>
@@ -538,7 +538,7 @@ export default function ResumeViewerPage() {
   return (
     <PageFrame>
       <PageHeader className="no-print">
-        <PageHeader.Back href="/dashboard">{t('nav.backToDashboard')}</PageHeader.Back>
+        <SectionNav />
 
         {/* Editable title (the track name for a master) */}
         <div className="flex flex-wrap items-center gap-4">
@@ -590,7 +590,9 @@ export default function ResumeViewerPage() {
         </div>
 
         <PageHeader.Actions>
-          {isMasterResume && (
+          {/* The app's own model interviews the user about weak bullets. With the
+              user's agent that is the question round on the Master CV page. */}
+          {isMasterResume && !agentMode && (
             <Button type="button" onClick={() => setShowEnrichmentModal(true)}>
               {t('resumeViewer.enhanceResume')}
             </Button>
@@ -730,13 +732,6 @@ export default function ResumeViewerPage() {
       />
 
       {/* Enrichment Modal - Only for master resume */}
-      {isMasterResume && agentMode && (
-        <AgentPromptDialog
-          task={showEnrichmentModal ? 'enhance' : null}
-          resumeId={resumeId}
-          onClose={() => setShowEnrichmentModal(false)}
-        />
-      )}
       {isMasterResume && !agentMode && (
         <EnrichmentModal
           resumeId={resumeId}

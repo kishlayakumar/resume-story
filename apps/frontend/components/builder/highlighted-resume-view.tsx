@@ -74,7 +74,7 @@ function HighlightedResume({
     <div className="h-full flex flex-col">
       {/* Header */}
       <div className="flex items-center gap-2 p-4 border-b border-paper bg-paper">
-        <h3 className="font-mono text-sm font-bold uppercase text-ink-soft">
+        <h3 className="font-mono text-sm font-bold text-ink-soft">
           {t('builder.jdMatch.yourResume')}
         </h3>
         <span className="text-xs text-steel ml-2">
@@ -201,7 +201,7 @@ function HighlightedResume({
           <Section title={t('resume.sections.skills')}>
             {visibleTechnicalSkills.length > 0 && (
               <div className="mb-3">
-                <div className="text-xs font-mono uppercase text-steel mb-1">
+                <div className="text-xs font-mono text-steel mb-1">
                   {t('resume.additional.technicalSkills')}
                 </div>
                 <div className="flex flex-wrap gap-1">
@@ -214,7 +214,7 @@ function HighlightedResume({
 
             {visibleLanguages.length > 0 && (
               <div className="mb-3">
-                <div className="text-xs font-mono uppercase text-steel mb-1">
+                <div className="text-xs font-mono text-steel mb-1">
                   {t('resume.sections.languages')}
                 </div>
                 <div className="flex flex-wrap gap-1">
@@ -227,7 +227,7 @@ function HighlightedResume({
 
             {visibleCertificationsTraining.length > 0 && (
               <div className="mb-3">
-                <div className="text-xs font-mono uppercase text-steel mb-1">
+                <div className="text-xs font-mono text-steel mb-1">
                   {t('resume.sections.certifications')}
                 </div>
                 <ul className="list-disc list-inside space-y-1 text-sm">
@@ -242,7 +242,7 @@ function HighlightedResume({
 
             {visibleAwards.length > 0 && (
               <div className="mb-3">
-                <div className="text-xs font-mono uppercase text-steel mb-1">
+                <div className="text-xs font-mono text-steel mb-1">
                   {t('resume.sections.awards')}
                 </div>
                 <ul className="list-disc list-inside space-y-1 text-sm">
@@ -332,7 +332,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <div className="border border-paper bg-white">
       <div className="flex items-center gap-2 px-3 py-2 border-b border-paper bg-paper">
-        <span className="font-mono text-xs font-bold uppercase text-ink-soft">{title}</span>
+        <span className="font-mono text-xs font-bold text-ink-soft">{title}</span>
       </div>
       <div className="p-3">{children}</div>
     </div>

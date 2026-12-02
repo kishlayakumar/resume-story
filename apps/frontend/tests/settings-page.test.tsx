@@ -1,9 +1,9 @@
 import React from 'react';
-import { act, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import SettingsPage from '@/app/(default)/settings/page';
 import { FeaturePromptsError } from '@/lib/api/config';
-import { EffectsProvider, useEffectsEnabled } from '@/lib/context/effects-context';
+import { EffectsProvider } from '@/lib/context/effects-context';
 
 const api = vi.hoisted(() => ({
   fetchLlmConfig: vi.fn(),
@@ -25,7 +25,7 @@ const t = (key: string) => key;
 const CLAUDE_CLI_LABEL = 'settings.llmConfiguration.claudeCliShortName';
 const CHATGPT_LABEL = 'settings.llmConfiguration.chatgptShortName';
 const AGENT_LABEL = 'settings.llmConfiguration.agentShortName';
-let currentStatus: typeof systemStatus | null = null;
+let currentStatus: (typeof systemStatus & { agent_mode?: boolean }) | null = null;
 const systemStatus = {
   status: 'setup_required' as const,
   llm_configured: false,
@@ -123,32 +123,41 @@ function chooseSubscription(providers: HTMLElement, label: string) {
 function expectStatusSquare(label: HTMLElement, square: string) {
   const sibling = label.previousElementSibling;
   expect(sibling?.tagName).toBe('SPAN');
-  expect(sibling).toHaveClass('size-3', square);
+  expect(sibling).toHaveClass('size-2', square);
 }
 
 describe('settings page (Swiss sweep)', () => {
-  it('has one page title and serif, sentence-case section headings', async () => {
+  it('has one page title and plain, sentence-case section headings', async () => {
     await renderLoaded();
 
     const titles = screen.getAllByRole('heading', { level: 1 });
     expect(titles).toHaveLength(1);
     expect(titles[0]).toHaveTextContent('settings.title');
 
+    // No "System status" and no "Display": what is left is what a person sets.
     const sections = screen.getAllByRole('heading', { level: 2 });
     expect(sections.map((h) => h.textContent)).toEqual([
-      'settings.systemStatus.title',
       'settings.llmConfigurationTitle',
       'settings.contentGeneration.title',
       'settings.languageTitle',
-      'settings.display.title',
       'settings.dangerZone',
-      'community.aboutTitle',
     ]);
     for (const heading of sections) {
-      expect(heading).toHaveClass('font-serif', 'font-bold', 'text-ink');
+      // The shared panel header, as on every other page.
+      expect(heading).toHaveClass('font-sans', 'text-base', 'font-semibold', 'text-ink');
       expect(heading).not.toHaveClass('font-mono');
       expect(heading).not.toHaveClass('uppercase');
     }
+  });
+
+  it('leads with the five places, not a back link', async () => {
+    await renderLoaded();
+    const nav = screen.getByRole('navigation', { name: 'sections.label' });
+    expect(within(nav).getByRole('link', { name: 'sections.settings' })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(screen.queryByRole('link', { name: 'common.back' })).toBeNull();
   });
 
   it('flags missing setup with a warning Alert', async () => {
@@ -158,12 +167,72 @@ describe('settings page (Swiss sweep)', () => {
     expectStatusSquare(screen.getByText('settings.setupRequired.title'), 'bg-warning');
   });
 
-  it('reports status with a labelled square, not an icon', async () => {
+  it('does not ask for an API key in agent mode', async () => {
+    // The backend reports llm_configured false in agent mode: there is no model to configure.
+    currentStatus = { ...systemStatus, agent_mode: true };
     await renderLoaded();
-    expectStatusSquare(screen.getByText('settings.statusValues.healthy'), 'bg-success');
-    expectStatusSquare(screen.getByText('settings.statusValues.connected'), 'bg-success');
-    expectStatusSquare(screen.getByText('settings.statusValues.notSet'), 'bg-warning');
-    expectStatusSquare(screen.getByText('settings.footer.status.setupRequired'), 'bg-warning');
+    expect(screen.queryByText('settings.setupRequired.title')).toBeNull();
+    expect(screen.queryByText('settings.setupRequired.description')).toBeNull();
+  });
+
+  it('in agent mode is one row saying who does the AI work, with nothing to save', async () => {
+    currentStatus = { ...systemStatus, llm_healthy: false, agent_mode: true };
+    api.fetchLlmConfig.mockResolvedValue({
+      provider: 'agent',
+      model: '',
+      api_base: null,
+      reasoning_effort: null,
+    });
+    await renderLoaded();
+
+    expect(screen.getByText('settings.llmConfiguration.agentNote')).toBeInTheDocument();
+    // Twelve providers and a Save button are not what someone with an agent needs to see.
+    expect(screen.queryByRole('radiogroup', { name: 'settings.providerLabel' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'common.save' })).toBeNull();
+    // And the app never calls a model it does not have "offline".
+    expect(screen.queryByText('settings.statusValues.offline')).toBeNull();
+
+    // One press opens the providers for someone who wants their own model.
+    fireEvent.click(screen.getByRole('button', { name: 'settings.llmConfiguration.useOwnModel' }));
+    expect(screen.getByRole('radiogroup', { name: 'settings.providerLabel' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'common.save' })).toBeInTheDocument();
+    expect(
+      screen.queryByRole('button', { name: 'settings.llmConfiguration.useOwnModel' })
+    ).toBeNull();
+  });
+
+  it("shows no system tiles: database, counts and model health are not a user's to read", async () => {
+    currentStatus = { ...systemStatus, llm_healthy: false };
+    await renderLoaded();
+    for (const gone of [
+      'settings.systemStatus.title',
+      'settings.statusCards.llm',
+      'settings.statusCards.database',
+      'settings.statusCards.resumes',
+      'settings.statusCards.jobs',
+      'settings.statusCards.improvements',
+      'settings.statusCards.masterResume',
+      'settings.statusValues.offline',
+      'settings.systemStatus.refresh',
+    ]) {
+      expect(screen.queryByText(gone), gone).toBeNull();
+    }
+  });
+
+  it('hides the app-side content generation settings in agent mode only', async () => {
+    await renderLoaded();
+    const section = () => screen.getByText('settings.contentGeneration.title').closest('section');
+    expect(section()).not.toHaveAttribute('hidden');
+    cleanup();
+
+    currentStatus = { ...systemStatus, agent_mode: true };
+    await renderLoaded();
+    expect(section()).toHaveAttribute('hidden');
+  });
+
+  it('has no footer status line', async () => {
+    await renderLoaded();
+    expect(screen.queryByText(/settings\.footer\.status/)).toBeNull();
   });
 
   it('chooses provider and languages through labelled radiogroups', async () => {
@@ -248,13 +317,10 @@ describe('settings page (Swiss sweep)', () => {
     expect(
       screen.queryByRole('button', { name: 'settings.llmConfiguration.testConnection' })
     ).toBeNull();
-    expect(screen.getByText('settings.llmConfiguration.agentNote')).toBeInTheDocument();
-    expect(
-      screen.getByRole('link', { name: 'settings.llmConfiguration.agentGuideLink' })
-    ).toHaveAttribute(
-      'href',
-      expect.stringContaining('SETUP.md#use-resume-matcher-with-a-coding-agent')
-    );
+    const agentNote = screen.getByText('settings.llmConfiguration.agentNote');
+    expect(agentNote).toBeInTheDocument();
+    // The note stands on its own: no link out to another project's guide.
+    expect(agentNote.closest('[role="status"]')!.querySelector('a')).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: 'common.save' }));
     await waitFor(() =>
@@ -276,7 +342,7 @@ describe('settings page (Swiss sweep)', () => {
       .getByText('settings.llmConfiguration.claudeCliWarning')
       .closest('[role="alert"]');
     expect(warning).not.toBeNull();
-    expect(warning).toHaveClass('border-2', 'border-warning', 'bg-warning-tint');
+    expect(warning).toHaveClass('border', 'border-warning', 'bg-warning-tint');
     expect(warning).toHaveTextContent('settings.llmConfiguration.claudeCliWarningTitle');
     expect(warning).toHaveTextContent('settings.llmConfiguration.communityBuilt');
 
@@ -304,7 +370,7 @@ describe('settings page (Swiss sweep)', () => {
     const note = screen
       .getByText('settings.llmConfiguration.chatgptWarning')
       .closest('[role="alert"]');
-    expect(note).toHaveClass('border-2', 'border-warning', 'bg-warning-tint');
+    expect(note).toHaveClass('border', 'border-warning', 'bg-warning-tint');
     expect(note).toHaveTextContent('settings.llmConfiguration.chatgptWarningTitle');
     expect(note).toHaveTextContent('settings.llmConfiguration.communityBuilt');
 
@@ -364,12 +430,8 @@ describe('settings page (Swiss sweep)', () => {
     const dialog = screen.getByRole('dialog', { name: `${copy}.title` });
     expect(dialog).toHaveTextContent(`${copy}.risk`);
     expect(dialog).toHaveTextContent('settings.subscriptionRisk.mcpTitle');
-    expect(
-      within(dialog).getByRole('link', { name: 'settings.subscriptionRisk.mcpLink' })
-    ).toHaveAttribute(
-      'href',
-      expect.stringContaining('SETUP.md#use-resume-matcher-with-a-coding-agent')
-    );
+    expect(dialog).toHaveTextContent('settings.subscriptionRisk.mcpBody');
+    expect(within(dialog).queryByRole('link')).toBeNull();
     // Nothing switches until the user accepts.
     expect(within(providers).getByRole('radio', { name: 'OpenAI' })).toHaveAttribute(
       'aria-checked',
@@ -561,17 +623,31 @@ describe('settings page (Swiss sweep)', () => {
       within(savedKey).getByRole('button', { name: 'settings.apiKeys.deleteAria' })
     ).toHaveClass('border-destructive', 'text-destructive');
 
-    expect(screen.getByRole('button', { name: 'settings.clearApiKeys' })).toHaveClass(
-      'border-destructive',
-      'text-destructive'
-    );
-    const dangerCards = screen
+    // Deleting is one quiet list at the foot of the page: a sheet with a row per action,
+    // each with an outlined red button sized to its label. No red boxes, no full-width bars.
+    for (const name of ['settings.clearApiKeys', 'settings.resetDatabase']) {
+      const button = screen.getByRole('button', { name });
+      expect(button).toHaveClass('border-destructive', 'text-destructive');
+      expect(button).not.toHaveClass('w-full', 'bg-destructive');
+    }
+    const dangerRows = screen
       .getAllByRole('heading', { level: 3 })
       .filter((h) =>
         ['settings.clearApiKeys', 'settings.resetDatabase'].includes(h.textContent ?? '')
       );
-    expect(dangerCards).toHaveLength(2);
-    for (const heading of dangerCards) expect(heading).toHaveClass('font-serif', 'text-ink');
+    expect(dangerRows).toHaveLength(2);
+    for (const heading of dangerRows) {
+      expect(heading).toHaveClass('font-sans', 'text-ink');
+      expect(heading.closest('.rounded-lg')).toHaveClass('border-ink', 'bg-white');
+      expect(heading.closest('.bg-destructive-tint')).toBeNull();
+    }
+  });
+
+  it('offers to clear API keys only when one is stored', async () => {
+    api.fetchApiKeyStatus.mockResolvedValue({ providers: [] });
+    render(<SettingsPage />);
+    await screen.findByRole('button', { name: 'settings.resetDatabase' });
+    expect(screen.queryByRole('button', { name: 'settings.clearApiKeys' })).toBeNull();
   });
 
   it('sits in the narrow frame and lets its form columns fill it', async () => {
@@ -583,7 +659,9 @@ describe('settings page (Swiss sweep)', () => {
     const { container } = render(<SettingsPage />);
     await screen.findByRole('button', { name: 'settings.apiKeys.deleteAria' });
 
-    const frame = screen.getByRole('heading', { level: 1 }).closest('.shadow-sw-lg') as HTMLElement;
+    const frame = screen
+      .getByRole('heading', { level: 1 })
+      .closest('[data-page-frame]') as HTMLElement;
     expect(frame).toHaveClass('max-w-4xl');
     expect(frame).not.toHaveClass('max-w-[86rem]');
 
@@ -600,14 +678,13 @@ describe('settings page (Swiss sweep)', () => {
     }
   });
 
-  it('keeps the compact vertical rhythm: tight body padding, 8-unit section gaps', async () => {
+  it('lines its body up with the page header: 16px on a phone, 48px from md up', async () => {
     await renderLoaded();
-    const body = screen.getByText('settings.systemStatus.title').closest('section')
+    const body = screen.getByText('settings.llmConfigurationTitle').closest('section')
       ?.parentElement as HTMLElement;
-    expect(body).toHaveClass('py-8', 'space-y-8');
-    for (const old of ['py-12', 'md:py-12', 'space-y-12']) expect(body).not.toHaveClass(old);
-    // The horizontal gutter matches the shared page header (md:p-12) so edges align.
-    expect(body).toHaveClass('px-8', 'md:px-12');
+    expect(body).toHaveClass('px-4', 'md:px-12', 'py-8', 'space-y-12');
+    // A phone had 32px gutters a side, which left a narrow column of text.
+    expect(body).not.toHaveClass('px-8');
   });
 
   it('gives nested boxes the nested shadow and keeps solid ink for controls', async () => {
@@ -628,19 +705,11 @@ describe('settings page (Swiss sweep)', () => {
     });
     await screen.findByText('settings.llmConfiguration.connectionSuccessful');
 
-    const statBoxes = [
-      'settings.statusCards.llm',
-      'settings.statusCards.database',
-      'settings.statusCards.resumes',
-      'settings.statusCards.jobs',
-      'settings.statusCards.improvements',
-      'settings.statusCards.masterResume',
-    ].map((label) => screen.getByText(label).closest('.border') as HTMLElement);
     const savedKeys = screen.getByText('settings.apiKeys.savedTitle').parentElement as HTMLElement;
     const detailBlocks = ['ping prompt', 'pong output', 'thinking trace'].map((text) =>
       screen.getByText(text)
     );
-    for (const box of [...statBoxes, savedKeys, ...detailBlocks]) {
+    for (const box of [savedKeys, ...detailBlocks]) {
       expect(box).toHaveClass('border-ink', 'shadow-sw-nested');
       expect(box).not.toHaveClass('shadow-sw-sm');
     }
@@ -648,7 +717,6 @@ describe('settings page (Swiss sweep)', () => {
     // Solid `sm` shadow is for pressable controls only.
     const solid = Array.from(container.querySelectorAll('.shadow-sw-sm'));
     expect(solid.length).toBeGreaterThan(0);
-    // The Back link is a link styled with buttonClass.
     for (const el of solid) expect(['BUTTON', 'A']).toContain(el.tagName);
   });
 
@@ -671,14 +739,12 @@ describe('settings page (Swiss sweep)', () => {
     }
   });
 
-  it('sets the footer on canvas, not panel', async () => {
-    await renderLoaded();
-    const footer = screen
-      .getByText('settings.footer.status.setupRequired')
-      .closest('.justify-between');
-    expect(footer).toHaveClass('bg-canvas', 'border-t');
-    expect(footer).not.toHaveClass('bg-panel');
-    expect(footer).not.toHaveClass('bg-secondary');
+  it('ends with the page, not a status bar', async () => {
+    const { container } = render(<SettingsPage />);
+    await screen.findByRole('button', { name: 'settings.apiKeys.deleteAria' });
+    // The footer was a status line ("Status: ready"): gone with the tiles.
+    expect(container.querySelector('.border-t.bg-canvas')).toBeNull();
+    expect(container).not.toHaveTextContent(/job helper|v\d+\.\d+/i);
   });
 
   it('renders health-check detail blocks in the mono face', async () => {
@@ -782,7 +848,7 @@ describe('settings page (accessibility)', () => {
     const alert = (await screen.findByText('settings.systemStatus.unableToConnect')).closest(
       '[role="alert"]'
     ) as HTMLElement;
-    expect(alert).toHaveClass('border-2', 'border-destructive', 'bg-destructive-tint');
+    expect(alert).toHaveClass('border', 'border-destructive', 'bg-destructive-tint');
     expect(alert).not.toHaveClass('border-dashed');
     expect(alert).toHaveTextContent('settings.systemStatus.expectedAt');
 
@@ -808,40 +874,24 @@ describe('settings page (accessibility)', () => {
     expect(await screen.findByRole('button', { name: 'common.checking' })).toBeDisabled();
   });
 
-  it('leads every section heading, Display included, with a 16px icon', async () => {
+  it('draws no icon beside a section heading', async () => {
     await renderLoaded();
     for (const heading of screen.getAllByRole('heading', { level: 2 })) {
-      const icon = heading.previousElementSibling;
-      expect(icon?.tagName.toLowerCase(), heading.textContent ?? '').toBe('svg');
-      expect(icon).toHaveClass('w-4', 'h-4');
+      // An icon per heading was decoration: the heading stands on its hairline.
+      expect(heading.previousElementSibling, heading.textContent ?? '').toBeNull();
     }
   });
 
-  it('switches background effects on and off, and remembers the choice', async () => {
-    localStorage.removeItem('resume_matcher_effects');
-    function Seen() {
-      return <p data-testid="effects">{String(useEffectsEnabled())}</p>;
-    }
+  it('has no switch for a background effect: the page is plain', async () => {
     render(
       <EffectsProvider>
         <SettingsPage />
-        <Seen />
       </EffectsProvider>
     );
     await screen.findByRole('button', { name: 'settings.apiKeys.deleteAria' });
-
-    const toggle = screen.getByRole('switch', { name: /settings\.display\.backgroundEffects/ });
-    expect(toggle).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByText('settings.display.backgroundEffectsDescription')).toBeInTheDocument();
-
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute('aria-checked', 'false');
-    expect(screen.getByTestId('effects')).toHaveTextContent('false');
-    expect(localStorage.getItem('resume_matcher_effects')).toBe('false');
-
-    fireEvent.click(toggle);
-    expect(toggle).toHaveAttribute('aria-checked', 'true');
-    expect(screen.getByTestId('effects')).toHaveTextContent('true');
-    expect(localStorage.getItem('resume_matcher_effects')).toBe('true');
+    expect(
+      screen.queryByRole('switch', { name: /settings\.display\.backgroundEffects/ })
+    ).toBeNull();
+    expect(screen.queryByText('settings.display.title')).toBeNull();
   });
 });

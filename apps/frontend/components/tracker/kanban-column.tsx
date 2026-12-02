@@ -42,9 +42,11 @@ export function KanbanColumn({
         items={applications.map((a) => a.application_id)}
         strategy={verticalListSortingStrategy}
       >
+        {/* A column scrolls up and down only. With a sideways scrollbar the board would
+            scroll a column under the card being dragged across it. */}
         <div
           ref={setNodeRef}
-          className={`flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto p-1 transition-colors ${isOver ? 'bg-paper' : ''}`}
+          className={`flex min-h-0 flex-1 flex-col gap-2 overflow-x-hidden overflow-y-auto p-1 transition-colors ${isOver ? 'bg-paper' : ''}`}
         >
           {applications.length === 0 && (
             <EmptyState variant="framed" title={t('tracker.columns.empty')} />

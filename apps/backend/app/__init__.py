@@ -1,4 +1,4 @@
-"""Resume Matcher Backend - Lean & Local"""
+"""Resume Story Backend - Lean & Local"""
 
 import os
 

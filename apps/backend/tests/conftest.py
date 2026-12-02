@@ -1,4 +1,4 @@
-"""Shared test fixtures for Resume Matcher backend tests."""
+"""Shared test fixtures for Resume Story backend tests."""
 
 import copy
 import os
@@ -17,7 +17,7 @@ import pytest
 # Database during collection; a function fixture would be too late to protect
 # developer state from those imports.
 _ORIGINAL_DATA_DIR = os.environ.get("DATA_DIR")
-_TEST_DATA_DIR_CONTEXT = tempfile.TemporaryDirectory(prefix="resume-matcher-tests-")
+_TEST_DATA_DIR_CONTEXT = tempfile.TemporaryDirectory(prefix="resume-story-tests-")
 _TEST_DATA_DIR = Path(_TEST_DATA_DIR_CONTEXT.name)
 os.environ["DATA_DIR"] = str(_TEST_DATA_DIR)
 # A developer DATABASE_URL must never reach the suite; TEST_DATABASE_URL opts in.
@@ -30,6 +30,11 @@ os.environ["DATABASE_SCHEMA"] = ""
 # ChatGPT origin-guard tests model a LAN deployment (192.168.1.5) that opted in.
 _ORIGINAL_ALLOWED_HOSTS = os.environ.get("ALLOWED_HOSTS")
 os.environ["ALLOWED_HOSTS"] = "test,t,192.168.1.5,other"
+# The product default is one master resume. The suite pins the multi-track limit
+# so the default-switching, promotion and limit paths stay covered, and so a
+# developer's .env cannot change it. test_master_limit_setting.py covers the default.
+_ORIGINAL_MAX_MASTER_RESUMES = os.environ.get("MAX_MASTER_RESUMES")
+os.environ["MAX_MASTER_RESUMES"] = "5"
 TEST_DATABASE_URL = os.environ.get("TEST_DATABASE_URL") or None
 
 import app.config as _config_module  # noqa: E402 - DATA_DIR must be set first
@@ -57,6 +62,10 @@ def pytest_unconfigure(config: pytest.Config) -> None:
             os.environ.pop(key, None)
         else:
             os.environ[key] = value
+    if _ORIGINAL_MAX_MASTER_RESUMES is None:
+        os.environ.pop("MAX_MASTER_RESUMES", None)
+    else:
+        os.environ["MAX_MASTER_RESUMES"] = _ORIGINAL_MAX_MASTER_RESUMES
     _TEST_DATA_DIR_CONTEXT.cleanup()
 
 
@@ -165,6 +174,33 @@ def writing_loop_llm_unavailable(monkeypatch: pytest.MonkeyPatch) -> None:
 
 
 @pytest.fixture(autouse=True)
+async def no_unattended_agent_runs(
+    monkeypatch: pytest.MonkeyPatch,
+    isolated_backend_state: Any,
+) -> AsyncIterator[None]:
+    """Never start a real Claude Code from a test.
+
+    In agent mode an uploaded master CV goes on the agent's queue, and with no
+    agent session listening the app starts Claude Code itself. On a developer
+    machine that has it installed, an upload in a test would otherwise start a
+    real, paid run. By default the app reports that it cannot start one; a test
+    of the hand-off turns ``available`` back on and replaces ``_execute`` with
+    its own fake.
+    """
+    from app.services import agent_runner, agent_tasks
+
+    async def blocked(*args: Any, **kwargs: Any) -> NoReturn:
+        del args, kwargs
+        raise RuntimeError("A real agent run was started in a deterministic test")
+
+    del isolated_backend_state  # set up first, so runs stop before its database closes
+    monkeypatch.setattr(agent_runner, "available", lambda: False)
+    monkeypatch.setattr(agent_runner, "_execute", blocked)
+    yield
+    await agent_tasks.cancel_background_work()
+
+
+@pytest.fixture(autouse=True)
 async def isolated_backend_state(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -181,7 +217,7 @@ async def isolated_backend_state(
         test_data_dir.mkdir(parents=True)
         test_db = Database(url=postgres_test_url(), schema=f"t_{uuid4().hex[:20]}")
     else:
-        test_db = Database(db_path=test_data_dir / "resume_matcher.db")
+        test_db = Database(db_path=test_data_dir / "resume_story.db")
 
     monkeypatch.setattr(config_module.settings, "data_dir", test_data_dir)
     # Preserve compatibility with code/tests that still monkeypatch the legacy

@@ -9,21 +9,26 @@
     'Noto Sans Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
     var(--font-noto-sans-sc), var(--font-noto-sans-jp), var(--font-noto-sans-kr), monospace;
 
+  /* The app's own palette (app/(default)/css/globals.css), so a resume and the
+     page around it are one design: ink for text, hairlines for rules, and one
+     blue. Keep these equal to the --sw-* values; tests/resume-palette.test.ts
+     fails when they drift. */
+
   /* Text colors */
-  --resume-text-primary: #000000;
-  --resume-text-secondary: #374151; /* gray-700 */
-  --resume-text-tertiary: #4b5563; /* gray-600 */
-  --resume-text-body: #1f2937; /* gray-800 */
+  --resume-text-primary: #141c28; /* ink */
+  --resume-text-secondary: #364152; /* ink-soft */
+  --resume-text-tertiary: #566273; /* steel */
+  --resume-text-body: #141c28; /* ink: body text prints at full strength */
 
   /* Border colors */
-  --resume-border-primary: #9ca3af; /* gray-400 */
-  --resume-border-secondary: #d1d5db; /* gray-300 */
-  --resume-border-tertiary: #e5e7eb; /* gray-200 */
+  --resume-border-primary: #77859a; /* field */
+  --resume-border-secondary: #d5dbe4; /* line */
+  --resume-border-tertiary: #e2e7ed; /* panel */
 
   /* Accent */
-  --resume-accent-bg: #f3f4f6; /* gray-100 */
+  --resume-accent-bg: #f6f8fa; /* paper */
 
-  /* Theme accent colors (defaults, overridden by JS) */
-  --resume-accent-primary: #1d4ed8; /* blue - default */
-  --resume-accent-light: #dbeafe; /* blue light - default */
+  /* The one accent (defaults; settingsToCssVars sets the same values) */
+  --resume-accent-primary: #2b4acb; /* primary */
+  --resume-accent-light: #eef2fe; /* info-tint */
 }

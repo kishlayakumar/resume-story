@@ -146,7 +146,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
         <div
           className={cn(
             'w-full border border-black bg-white',
-            'px-3 py-2 text-sm text-steel rounded-none'
+            'px-3 py-2 text-sm text-steel rounded-md'
           )}
           style={{ minHeight }}
         >
@@ -166,7 +166,7 @@ export const RichTextEditor: React.FC<RichTextEditorProps> = ({
       <div
         className={cn(
           'w-full border border-black bg-white',
-          'px-3 py-2 text-sm text-black rounded-none',
+          'px-3 py-2 text-sm text-black rounded-md',
           'focus-within:ring-1 focus-within:ring-primary',
           '[&_.ProseMirror]:outline-none [&_.ProseMirror]:min-h-[36px]',
           '[&_.ProseMirror_p]:m-0',

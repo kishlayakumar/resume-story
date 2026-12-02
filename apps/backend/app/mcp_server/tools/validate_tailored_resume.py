@@ -10,10 +10,10 @@ from app.schemas import ResumeData
 
 
 async def validate_tailored_resume(
-    source_resume_id: str, resume_data: ResumeData
+    source_resume_id: str, resume_data: ResumeData, cut: bool = False
 ) -> dict[str, Any]:
-    """Dry-run the preservation checks save_tailored_resume enforces. Writes nothing."""
+    """Dry-run the preservation checks save_tailored_resume enforces. Writes nothing. With cut=true the resume may leave parts of the source out (see tailor_and_verify), and cuts counts them."""
     source = await require_resume(source_resume_id)
     candidate = resume_data.model_dump()
     ensure_within_size_limit(candidate)
-    return tailoring_report(require_structured(source), candidate)
+    return tailoring_report(require_structured(source), candidate, cut=cut)

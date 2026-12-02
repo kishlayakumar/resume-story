@@ -47,7 +47,7 @@ export function WritingScoreCard({ writing, resume }: WritingScoreCardProps) {
   return (
     <section
       aria-labelledby="writing-score-heading"
-      className="space-y-6 border border-ink bg-white p-6 shadow-sw-nested"
+      className="space-y-6 border border-ink bg-white p-6 rounded-lg shadow-sw-nested"
     >
       <div className="flex items-end justify-between gap-4">
         <div>
@@ -74,7 +74,7 @@ export function WritingScoreCard({ writing, resume }: WritingScoreCardProps) {
       </div>
 
       {(rewritten_paths.length > 0 || rejected_rewrites > 0) && (
-        <ul className="space-y-1 font-mono text-xs uppercase tracking-wider text-ink-soft">
+        <ul className="space-y-1 font-mono text-xs text-ink-soft">
           {rewritten_paths.length > 0 && (
             <li>{t('tailor.writingScore.rewritten', { count: rewritten_paths.length })}</li>
           )}
@@ -88,15 +88,13 @@ export function WritingScoreCard({ writing, resume }: WritingScoreCardProps) {
         <p className="text-sm text-ink-soft">{t('tailor.writingScore.noFindings')}</p>
       ) : (
         <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink-soft">
+          <p className="mb-2 font-mono text-xs font-bold text-ink-soft">
             {t('tailor.writingScore.findingsTitle')}
           </p>
           <ul className="space-y-3">
             {lines.map(([path, lineFindings]) => (
               <li key={path} className="border border-ink bg-paper p-3">
-                <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
-                  {where(path)}
-                </p>
+                <p className="font-mono text-xs text-ink-soft">{where(path)}</p>
                 <p className="mt-1 text-sm text-ink">
                   {lineAt(resume, path) ?? lineFindings[0].excerpt}
                 </p>
@@ -126,16 +124,13 @@ export function WritingScoreCard({ writing, resume }: WritingScoreCardProps) {
 
       {critic_notes.length > 0 && (
         <div>
-          <p className="mb-2 font-mono text-xs font-bold uppercase tracking-wider text-ink-soft">
+          <p className="mb-2 font-mono text-xs font-bold text-ink-soft">
             {t('tailor.writingScore.notesTitle')}
           </p>
           <ul className="space-y-2">
             {critic_notes.map((note) => (
               <li key={note.path} className="text-sm text-ink-soft">
-                <span className="font-mono text-xs uppercase tracking-wider text-ink">
-                  {where(note.path)}
-                </span>{' '}
-                {note.note}
+                <span className="font-mono text-xs text-ink">{where(note.path)}</span> {note.note}
               </li>
             ))}
           </ul>

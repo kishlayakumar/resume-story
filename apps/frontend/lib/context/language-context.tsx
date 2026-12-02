@@ -8,8 +8,8 @@ import {
 } from '@/lib/api/config';
 import { locales, defaultLocale, localeNames, type Locale } from '@/i18n/config';
 
-const CONTENT_STORAGE_KEY = 'resume_matcher_content_language';
-const UI_STORAGE_KEY = 'resume_matcher_ui_language';
+const CONTENT_STORAGE_KEY = 'resume_story_content_language';
+const UI_STORAGE_KEY = 'resume_story_ui_language';
 
 interface LanguageContextValue {
   contentLanguage: SupportedLanguage;

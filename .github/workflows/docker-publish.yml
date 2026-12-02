@@ -1,9 +1,8 @@
 name: Publish Docker Image
 
+# Not on every push to main: start it by hand, or push a version tag.
 on:
   push:
-    branches:
-      - main
     tags:
       - "v*.*.*"
   workflow_dispatch:

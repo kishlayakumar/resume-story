@@ -73,11 +73,12 @@ describe('PageFrame effect prop', () => {
   it('keeps the frame opaque and the page on plain Canvas whichever effect sits behind', async () => {
     render(framed({ effect: 'bitrate', children: <p>content</p> }));
     await screen.findByTestId('retro-bitrate');
-    expect(screen.getByText('content').parentElement).toHaveClass('bg-canvas', 'border-ink');
+    expect(screen.getByText('content').parentElement).toHaveClass('bg-canvas');
+    expect(screen.getByText('content').parentElement).toHaveAttribute('data-page-frame');
   });
 
   it('renders no effect of either kind when background effects are off', async () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     for (const effect of ['beams', 'bitrate'] as const) {
       const { container, unmount } = render(framed({ effect, children: <p>content</p> }));
       await screen.findByText('content');

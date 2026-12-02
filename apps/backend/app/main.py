@@ -23,6 +23,8 @@ from app.database import DatabaseBusyError, db
 from app.host_guard import HostGuardMiddleware
 from app.pdf import close_pdf_renderer
 from app.routers import (
+    agent_router,
+    answers_router,
     applications_ai_router,
     applications_router,
     ats_router,
@@ -31,7 +33,9 @@ from app.routers import (
     config_router,
     enrichment_router,
     health_router,
+    insights_router,
     jobs_router,
+    profile_router,
     resume_wizard_router,
     resumes_router,
     writing_router,
@@ -113,7 +117,7 @@ async def _shutdown() -> None:
 
 
 app = FastAPI(
-    title="Resume Matcher API",
+    title="Resume Story API",
     description="AI-powered resume tailoring for job descriptions",
     version=__version__,
     lifespan=lifespan,
@@ -157,6 +161,10 @@ app.include_router(resume_wizard_router, prefix="/api/v1")
 app.include_router(ats_router, prefix="/api/v1")
 app.include_router(chatgpt_router, prefix="/api/v1")
 app.include_router(writing_router, prefix="/api/v1")
+app.include_router(answers_router, prefix="/api/v1")
+app.include_router(agent_router, prefix="/api/v1")
+app.include_router(insights_router, prefix="/api/v1")
+app.include_router(profile_router, prefix="/api/v1")
 # OpenAI redirects to 127.0.0.1:<port>/auth/callback; the path is fixed.
 app.include_router(chatgpt_callback_router)
 
@@ -165,7 +173,7 @@ app.include_router(chatgpt_callback_router)
 async def root():
     """Root endpoint."""
     return {
-        "name": "Resume Matcher API",
+        "name": "Resume Story API",
         "version": __version__,
         "docs": "/docs",
     }

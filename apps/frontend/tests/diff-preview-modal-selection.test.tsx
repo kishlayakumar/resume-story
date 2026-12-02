@@ -56,7 +56,7 @@ describe('DiffPreviewModal bullet selection summary', () => {
   ] as const)('renders the kept count and the %s page-fit label', (page_fit, extra, label) => {
     renderModal(selection({ page_fit, ...extra }));
     const line = screen.getByText(`${KEPT} · ${label}`);
-    expect(line).toHaveClass('font-mono', 'text-xs', 'uppercase');
+    expect(line).toHaveClass('font-mono', 'text-xs');
   });
 
   it.each([

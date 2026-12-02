@@ -14,7 +14,7 @@ interface LoadingStepProps {
 function LoadingStep({ message, submessage }: LoadingStepProps) {
   return (
     <div role="status" className="flex flex-col items-start gap-2 py-6">
-      <p className="flex items-center gap-3 font-mono text-sm font-bold uppercase tracking-wider text-ink">
+      <p className="flex items-center gap-3 font-mono text-sm font-bold text-ink">
         <SpinnerGap aria-hidden="true" className="size-5 shrink-0 animate-spin" />
         {message}
       </p>

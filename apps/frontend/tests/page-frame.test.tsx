@@ -12,12 +12,9 @@ describe('PageFrame + PageHeader', () => {
     );
     expect(container.firstChild).toHaveClass('relative', 'isolate', 'bg-canvas');
     expect(container.firstChild).not.toHaveClass('bg-blueprint');
-    expect(screen.getByText('content').parentElement).toHaveClass(
-      'border',
-      'border-ink',
-      'shadow-sw-lg',
-      'max-w-[104rem]'
-    );
+    expect(screen.getByText('content').parentElement).toHaveClass('bg-canvas', 'max-w-[104rem]');
+    // The page has no frame of its own: boxes inside carry the structure.
+    expect(screen.getByText('content').parentElement).not.toHaveClass('border', 'shadow-sw-lg');
   });
 
   it('fills the dynamic viewport in screen mode and leaves the inner frame content-sized', () => {
@@ -63,15 +60,14 @@ describe('PageFrame + PageHeader', () => {
       </PageHeader>
     );
     expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/dashboard');
-    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveClass('border-ink', 'h-8');
+    expect(screen.getByRole('link', { name: 'Dashboard' })).toHaveClass('bg-transparent', 'h-8');
     expect(screen.getByRole('heading', { level: 1, name: 'Settings' })).toHaveClass(
       'font-serif',
-      'font-bold',
-      'uppercase',
-      'text-4xl',
-      'md:text-5xl'
+      'font-semibold',
+      'text-3xl',
+      'md:text-4xl'
     );
     expect(screen.getByText(/Configure your providers/)).toHaveClass('text-steel');
-    expect(screen.getByText(/Configure your providers/).textContent?.startsWith('// ')).toBe(true);
+    expect(screen.getByText(/Configure your providers/).textContent?.startsWith('// ')).toBe(false);
   });
 });

@@ -74,7 +74,7 @@ describe('tailor page: narrow centred card', () => {
     await renderPage();
     const frame = screen
       .getByRole('heading', { level: 1, name: 'tailor.heroTitle' })
-      .closest('.shadow-sw-lg') as HTMLElement;
+      .closest('[data-page-frame]') as HTMLElement;
     expect(frame).not.toBeNull();
     expect(frame.className).toMatch(/(^|\s)max-w-4xl(\s|$)/);
     expect(frame.className).not.toContain('max-w-[86rem]');

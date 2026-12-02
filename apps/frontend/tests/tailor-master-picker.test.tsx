@@ -12,13 +12,15 @@ const api = vi.hoisted(() => ({
   list: vi.fn(),
   push: vi.fn(),
   back: vi.fn(),
+  replace: vi.fn(),
   setPreview: vi.fn(),
   jobs: vi.fn(),
   improvements: vi.fn(),
   resumes: vi.fn(),
+  countries: vi.fn(),
   agentMode: false,
 }));
-const router = { push: api.push, back: api.back };
+const router = { push: api.push, back: api.back, replace: api.replace };
 const t = (key: string) => key;
 vi.mock('next/navigation', () => ({ useRouter: () => router }));
 vi.mock('@/lib/i18n', () => ({ useTranslations: () => ({ t, locale: 'es' }) }));
@@ -31,6 +33,10 @@ vi.mock('@/lib/api/resume', () => ({
     template: settings.template,
     lang: locale,
   }),
+}));
+vi.mock('@/lib/api/answers', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('@/lib/api/answers')>()),
+  fetchCountries: (...args: unknown[]) => api.countries(...args),
 }));
 vi.mock('@/lib/api/config', () => ({
   fetchPromptConfig: async () => ({ prompt_options: [], default_prompt_id: 'keywords' }),
@@ -101,6 +107,23 @@ beforeEach(() => {
   api.upload.mockResolvedValue('job');
   api.preview.mockResolvedValue(PREVIEW_RESULT);
   api.confirm.mockResolvedValue(CONFIRMED);
+  api.countries.mockResolvedValue([
+    {
+      code: 'DE',
+      name: 'Germany',
+      known: true,
+      document_name: 'Lebenslauf (CV)',
+      page_size: 'A4',
+      max_pages: 2,
+      photo: 'optional',
+      personal_details: 'Date of birth and nationality are traditional but optional.',
+      language: 'German, unless the posting is written in English or asks for it.',
+      salary: 'Annual gross salary in EUR (Bruttojahresgehalt).',
+      currency: 'EUR',
+      work_authorization: 'Say whether you are an EU citizen or need a work permit.',
+      notes: [],
+    },
+  ]);
 });
 
 async function renderPage() {
@@ -327,21 +350,31 @@ describe('tailor page pinned preview source', () => {
 });
 
 describe('tailor page in agent mode', () => {
-  it('turns Generate into a prompt for the agent that carries the job description', async () => {
+  it('keeps the country and question fields out of the API-key flow', async () => {
+    api.list.mockResolvedValue([master('m1', true, 'DevRel')]);
+    await renderPage();
+    expect(screen.queryByRole('combobox', { name: 'tailor.countryLabel' })).toBeNull();
+    expect(screen.queryByRole('textbox', { name: 'tailor.applicationQuestionsLabel' })).toBeNull();
+    expect(screen.getByText('tailor.steps.generate')).toBeInTheDocument();
+    expect(screen.getByText('tailor.length.pageLimitLabel')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'tailor.heroTitle' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'nav.queue' })).toBeInTheDocument();
+    // The countries are only needed by the agent flow.
+    expect(api.countries).not.toHaveBeenCalled();
+  });
+
+  it('sends agent mode to the New application page: no prompt is built here', async () => {
     api.agentMode = true;
     try {
       api.list.mockResolvedValue([master('m1', true, 'DevRel')]);
-      await renderPage();
-      expect(screen.getByText('agentPrompt.tailorPageMessage')).toBeInTheDocument();
-      expect(screen.queryByText('tailor.noApiKeyMessage')).toBeNull();
+      render(<TailorPage />);
 
-      const job = 'A software engineer role building useful tools with Python and SQL.';
-      fireEvent.change(screen.getByRole('textbox'), { target: { value: job } });
-      await act(async () => screen.getByRole('button', { name: 'agentPrompt.getPrompt' }).click());
-
-      expect(screen.getByRole('dialog', { name: 'agentPrompt.tailor.title' })).toBeInTheDocument();
-      // The test t() returns keys only, so the prompt is the with-job variant's key.
-      expect(screen.getByText('agentPrompt.tailor.promptWithJob')).toBeInTheDocument();
+      // An application starts where the posting is saved and handed to the queue.
+      await waitFor(() => expect(api.replace).toHaveBeenCalledWith('/apply'));
+      // Nothing of this page's form is shown on the way, and no prompt box opens.
+      expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+      expect(screen.queryByRole('textbox')).toBeNull();
+      expect(screen.queryByRole('dialog')).toBeNull();
       expect(api.upload).not.toHaveBeenCalled();
       expect(api.preview).not.toHaveBeenCalled();
     } finally {

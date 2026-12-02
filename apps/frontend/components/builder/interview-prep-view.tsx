@@ -27,7 +27,7 @@ function Section({ title, children }: { title: string; children: React.ReactNode
   return (
     <section className="border-2 border-ink bg-white p-4 space-y-3">
       <div className="border-b border-panel-hover pb-2">
-        <h3 className="font-mono text-sm font-bold uppercase tracking-wider">{title}</h3>
+        <h3 className="font-mono text-sm font-bold">{title}</h3>
       </div>
       {children}
     </section>
@@ -58,13 +58,13 @@ function QuestionList({ items }: { items: InterviewPrepQuestion[] }) {
         <div key={`${item.question}-${index}`} className="border border-ink bg-paper p-3">
           <p className="font-sans text-sm font-bold leading-relaxed">{item.question}</p>
           {item.focus_area && (
-            <p className="mt-2 text-xs font-mono uppercase tracking-wide text-ink">
+            <p className="mt-2 text-xs font-mono text-ink">
               {t('interviewPrep.focusArea')}: {item.focus_area}
             </p>
           )}
           {item.suggested_answer_points.length > 0 && (
             <div className="mt-3">
-              <p className="font-mono text-xs font-bold uppercase text-steel">
+              <p className="font-mono text-xs font-bold text-steel">
                 {t('interviewPrep.suggestedAnswerPoints')}
               </p>
               <StringList items={item.suggested_answer_points} />
@@ -84,16 +84,16 @@ function SkillGapList({ items }: { items: InterviewPrepSkillGap[] }) {
     <div className="space-y-3">
       {items.map((item, index) => (
         <div key={`${item.skill}-${index}`} className="border border-ink bg-paper p-3">
-          <p className="font-mono text-sm font-bold uppercase">{item.skill}</p>
+          <p className="font-mono text-sm font-bold">{item.skill}</p>
           <div className="mt-3 space-y-2 text-sm text-ink-soft">
             <p>
-              <span className="font-mono text-xs font-bold uppercase text-steel">
+              <span className="font-mono text-xs font-bold text-steel">
                 {t('interviewPrep.whyItMatters')}:{' '}
               </span>
               {item.why_it_matters}
             </p>
             <p>
-              <span className="font-mono text-xs font-bold uppercase text-steel">
+              <span className="font-mono text-xs font-bold text-steel">
                 {t('interviewPrep.preparationSuggestion')}:{' '}
               </span>
               {item.preparation_suggestion}

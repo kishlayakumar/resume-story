@@ -2,9 +2,12 @@
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
+import { createPortal } from 'react-dom';
 import {
   DndContext,
   DragEndEvent,
+  DragOverlay,
+  DragStartEvent,
   PointerSensor,
   KeyboardSensor,
   closestCorners,
@@ -13,10 +16,11 @@ import {
 } from '@dnd-kit/core';
 import { sortableKeyboardCoordinates } from '@dnd-kit/sortable';
 import { useReducedMotion } from 'motion/react';
-import { ArrowLeft, Plus, Gear, SpinnerGap, CaretLeft, CaretRight } from '@phosphor-icons/react';
+import { Plus, Gear, SpinnerGap, CaretLeft, CaretRight } from '@phosphor-icons/react';
 import { Button, buttonClass } from '@/components/ui/button';
 import { Alert } from '@/components/ui/alert';
 import { EmptyState } from '@/components/ui/empty-state';
+import { useOptionalStatusCache } from '@/lib/context/status-cache';
 import { useTranslations } from '@/lib/i18n';
 import {
   listApplications,
@@ -28,6 +32,7 @@ import {
   type ApplicationColumns,
   type ApplicationStatus,
 } from '@/lib/api/tracker';
+import { ApplicationCardPreview } from './application-card';
 import { KanbanColumn } from './kanban-column';
 import { BulkActionBar } from './bulk-action-bar';
 import { CardDetailModal } from './card-detail-modal';
@@ -39,6 +44,14 @@ import {
   toggleHiddenStatus,
   writeHiddenStatuses,
 } from '@/lib/utils/tracker-column-visibility';
+import { SectionNav } from '@/components/common/section-nav';
+
+/**
+ * While a card is dragged the board scrolls sideways only when the pointer is close to
+ * its left or right edge (8% of its width), so aiming at a column in the middle never
+ * moves the board from under the pointer.
+ */
+export const BOARD_AUTO_SCROLL = { threshold: { x: 0.08, y: 0.15 } } as const;
 
 function emptyColumns(): ApplicationColumns {
   return APPLICATION_STATUS_ORDER.reduce((acc, status) => {
@@ -49,6 +62,7 @@ function emptyColumns(): ApplicationColumns {
 
 export function KanbanBoard() {
   const { t } = useTranslations();
+  const agentMode = Boolean(useOptionalStatusCache()?.status?.agent_mode);
   const reducedMotion = useReducedMotion();
   const sensors = useSensors(
     useSensor(PointerSensor, { activationConstraint: { distance: 4 } }),
@@ -60,6 +74,8 @@ export function KanbanBoard() {
   const [error, setError] = useState<string | null>(null);
   const [selectedIds, setSelectedIds] = useState<Set<string>>(new Set());
   const [openCardId, setOpenCardId] = useState<string | null>(null);
+  // The card being dragged; its copy is drawn above the board until it is dropped.
+  const [draggedId, setDraggedId] = useState<string | null>(null);
   const [manualAddOpen, setManualAddOpen] = useState(false);
   const [manageOpen, setManageOpen] = useState(false);
   const [hiddenStatuses, setHiddenStatuses] = useState<Set<ApplicationStatus>>(() =>
@@ -119,10 +135,15 @@ export function KanbanBoard() {
         counts.set(card.master_resume_id, (counts.get(card.master_resume_id) ?? 0) + 1);
       }
     }
+    // With a single master CV every card shares it, and a mark on every card says nothing.
+    if (counts.size < 2) return new Set<string>();
     return new Set([...counts.entries()].filter(([, n]) => n > 1).map(([id]) => id));
   }, [allCards]);
 
   const isEmpty = allCards.length === 0;
+  const draggedCard = draggedId
+    ? (allCards.find((card) => card.application_id === draggedId) ?? null)
+    : null;
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -157,7 +178,10 @@ export function KanbanBoard() {
     });
   };
 
+  const handleDragStart = (event: DragStartEvent) => setDraggedId(String(event.active.id));
+
   const handleDragEnd = (event: DragEndEvent) => {
+    setDraggedId(null);
     const { active, over } = event;
     if (!over) return;
     const plan = planMove(columns, String(active.id), String(over.id));
@@ -220,55 +244,62 @@ export function KanbanBoard() {
       {/* Header — a compact single-row toolbar (not the default PageHeader):
           this is a full-height working view, so the band stays short and the
           board keeps the height. Wraps onto more rows on narrow screens. */}
-      <header className="flex shrink-0 flex-wrap items-center gap-x-6 gap-y-3 border-b border-ink px-6 py-3">
-        <Link href="/dashboard" className={buttonClass({ variant: 'outline', size: 'sm' })}>
-          <ArrowLeft aria-hidden="true" />
-          {t('nav.backToDashboard')}
-        </Link>
-        {/* min-w keeps the title readable: with a 0 basis the actions would
+      <header className="shrink-0 border-b border-ink px-4 pb-4 pt-6 md:px-12">
+        {/* The same five places as every other page; the board is one of them. */}
+        <SectionNav current="board" />
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+          {/* min-w keeps the title readable: with a 0 basis the actions would
             never wrap and would squeeze the title to nothing. */}
-        <div className="flex min-w-[14rem] flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
-          <h1 className="font-serif text-2xl font-bold uppercase leading-tight tracking-tight text-ink md:text-3xl">
-            {t('tracker.title')}
-          </h1>
-          <p className="font-mono text-xs uppercase tracking-wide text-steel">
-            {'// '}
-            {t('tracker.subtitle')}
-          </p>
-        </div>
-        <div className="ml-auto flex flex-wrap items-center gap-3">
-          <Button type="button" variant="outline" size="sm" onClick={() => setManageOpen(true)}>
-            <Gear aria-hidden="true" />
-            {t('tracker.manage')}
-          </Button>
-          {showScrollControls && (
-            <div className="flex items-center gap-3">
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-sm"
-                aria-label={t('tracker.scroll.prev')}
-                onClick={() => scrollByColumn(-1)}
-                disabled={!canScrollLeft}
-              >
-                <CaretLeft aria-hidden="true" />
+          <div className="flex min-w-[14rem] flex-1 flex-wrap items-baseline gap-x-3 gap-y-1">
+            <h1 className="font-serif text-2xl font-semibold leading-tight tracking-tight text-ink md:text-3xl">
+              {t('tracker.title')}
+            </h1>
+            <p className="font-sans text-sm text-steel">{t('tracker.subtitle')}</p>
+          </div>
+          <div className="ml-auto flex flex-wrap items-center gap-3">
+            <Button type="button" variant="outline" size="sm" onClick={() => setManageOpen(true)}>
+              <Gear aria-hidden="true" />
+              {t('tracker.manage')}
+            </Button>
+            {showScrollControls && (
+              <div className="flex items-center gap-3">
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={t('tracker.scroll.prev')}
+                  onClick={() => scrollByColumn(-1)}
+                  disabled={!canScrollLeft}
+                >
+                  <CaretLeft aria-hidden="true" />
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  size="icon-sm"
+                  aria-label={t('tracker.scroll.next')}
+                  onClick={() => scrollByColumn(1)}
+                  disabled={!canScrollRight}
+                >
+                  <CaretRight aria-hidden="true" />
+                </Button>
+              </div>
+            )}
+            {agentMode ? (
+              // One way to start an application: the page that takes the posting and the
+              // country and hands it to the agent. The form below is for an install that
+              // runs its own model.
+              <Link href="/apply" className={buttonClass({ size: 'sm' })}>
+                <Plus aria-hidden="true" />
+                {t('apply.title')}
+              </Link>
+            ) : (
+              <Button type="button" size="sm" onClick={() => setManualAddOpen(true)}>
+                <Plus aria-hidden="true" />
+                {t('tracker.addApplication')}
               </Button>
-              <Button
-                type="button"
-                variant="outline"
-                size="icon-sm"
-                aria-label={t('tracker.scroll.next')}
-                onClick={() => scrollByColumn(1)}
-                disabled={!canScrollRight}
-              >
-                <CaretRight aria-hidden="true" />
-              </Button>
-            </div>
-          )}
-          <Button type="button" size="sm" onClick={() => setManualAddOpen(true)}>
-            <Plus aria-hidden="true" />
-            {t('tracker.addApplication')}
-          </Button>
+            )}
+          </div>
         </div>
       </header>
 
@@ -307,7 +338,10 @@ export function KanbanBoard() {
           <DndContext
             sensors={sensors}
             collisionDetection={closestCorners}
+            autoScroll={BOARD_AUTO_SCROLL}
+            onDragStart={handleDragStart}
             onDragEnd={handleDragEnd}
+            onDragCancel={() => setDraggedId(null)}
           >
             <div ref={scrollRef} className="flex min-h-0 flex-1 overflow-x-auto">
               {visibleStatuses.map((status, index) => (
@@ -329,6 +363,15 @@ export function KanbanBoard() {
                 </div>
               ))}
             </div>
+            {/* The dragged card is drawn on the page, not inside its column, so a column's
+                edge cannot cut it off. No drop animation: on a drop the card is already in
+                its new column, so flying back to the old place would be wrong. */}
+            {createPortal(
+              <DragOverlay dropAnimation={null}>
+                {draggedCard ? <ApplicationCardPreview application={draggedCard} /> : null}
+              </DragOverlay>,
+              document.body
+            )}
           </DndContext>
         )}
       </div>
@@ -338,7 +381,7 @@ export function KanbanBoard() {
       {!isEmpty && (
         <div className="flex shrink-0 items-center gap-3 overflow-x-auto border-t border-ink bg-paper px-6 py-2 md:px-8">
           {canScrollRight && (
-            <span className="flex shrink-0 items-center gap-1 font-mono text-xs font-bold uppercase tracking-wide text-primary">
+            <span className="flex shrink-0 items-center gap-1 font-mono text-xs font-bold text-primary">
               {t('tracker.scroll.hint')}
               <CaretRight aria-hidden="true" className="size-4" />
             </span>

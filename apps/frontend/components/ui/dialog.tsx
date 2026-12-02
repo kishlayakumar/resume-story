@@ -280,7 +280,7 @@ const DialogContent: React.FC<DialogContentProps> = ({
               }}
               className={cn(
                 'relative flex max-h-[90vh] w-full flex-col overflow-hidden',
-                'rounded-none border border-ink bg-white shadow-sw-lg outline-none',
+                'rounded-xl border border-ink bg-white shadow-sw-lg outline-none',
                 SIZE_CLASS[size],
                 className
               )}
@@ -346,7 +346,7 @@ const DialogTitle: React.FC<DialogPartProps> = ({ className, children }) => {
     <h2
       id={titleId}
       className={cn(
-        'font-serif text-2xl font-bold uppercase leading-tight tracking-tight text-balance text-ink',
+        'font-serif text-2xl font-semibold leading-tight tracking-tight text-balance text-ink',
         className
       )}
     >

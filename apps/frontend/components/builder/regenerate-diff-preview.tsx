@@ -139,7 +139,7 @@ export const RegenerateDiffPreview: React.FC<RegenerateDiffPreviewProps> = ({
                   }
                   className="w-full p-4 flex items-center justify-between bg-canvas hover:bg-panel transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
                 >
-                  <span className="font-mono text-sm tracking-wider font-medium truncate">
+                  <span className="font-mono text-sm font-medium truncate">
                     {getItemLabel(item)}
                   </span>
                   {expandedItems.has(item.item_id) ? (
@@ -161,7 +161,7 @@ export const RegenerateDiffPreview: React.FC<RegenerateDiffPreviewProps> = ({
 
                     {/* Original Content */}
                     <div className="p-4 border-b border-ink">
-                      <div className="font-mono text-xs uppercase tracking-wider text-steel mb-2 flex items-center gap-2">
+                      <div className="font-mono text-xs text-steel mb-2 flex items-center gap-2">
                         <span
                           aria-hidden="true"
                           className="size-3 bg-destructive border border-ink"
@@ -186,7 +186,7 @@ export const RegenerateDiffPreview: React.FC<RegenerateDiffPreviewProps> = ({
 
                     {/* New Content */}
                     <div className="p-4">
-                      <div className="font-mono text-xs uppercase tracking-wider text-steel mb-2 flex items-center gap-2">
+                      <div className="font-mono text-xs text-steel mb-2 flex items-center gap-2">
                         <span aria-hidden="true" className="size-3 bg-success border border-ink" />
                         {t('builder.regenerate.diffPreview.newLabel')}
                       </div>

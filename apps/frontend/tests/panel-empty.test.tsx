@@ -4,11 +4,14 @@ import { PanelHeader } from '@/components/ui/panel-header';
 import { EmptyState } from '@/components/ui/empty-state';
 
 describe('PanelHeader', () => {
-  it('encodes the panel role in the square colour', () => {
-    render(<PanelHeader tone="output" title="Preview" />);
+  it('is a heading on a hairline, with no coloured mark beside it', () => {
+    // It used to open with a blue, green or black dot by "tone", which meant nothing
+    // to a user and read as a status mark.
+    const { container } = render(<PanelHeader tone="output" title="Preview" />);
     const heading = screen.getByRole('heading', { level: 2, name: 'Preview' });
-    expect(heading).toHaveClass('font-mono', 'text-xs', 'uppercase');
-    expect(heading.previousElementSibling).toHaveClass('size-3', 'bg-success');
+    expect(heading).toHaveClass('font-sans', 'text-base', 'font-semibold');
+    expect(heading.previousElementSibling).toBeNull();
+    expect(container.querySelector('.bg-success, .bg-primary, .rounded-full')).toBeNull();
   });
 
   it('renders actions in the right-hand slot', () => {
@@ -47,12 +50,12 @@ describe('EmptyState', () => {
     const root = container.firstChild as HTMLElement;
     expect(root).toHaveClass('items-start', 'text-left');
     expect(root.className).not.toMatch(/text-center|justify-center/);
-    expect(screen.getByText('No entries')).toHaveClass('font-mono', 'uppercase');
+    expect(screen.getByText('No entries')).toHaveClass('font-sans', 'font-semibold');
     expect(screen.getByText('Add your first role.')).toHaveClass('max-w-[60ch]');
   });
 
   it('has a framed variant for empty list slots', () => {
     const { container } = render(<EmptyState variant="framed" title="Empty" />);
-    expect(container.firstChild).toHaveClass('border', 'border-dashed', 'border-steel', 'bg-paper');
+    expect(container.firstChild).toHaveClass('border', 'border-dashed', 'border-field', 'bg-paper');
   });
 });

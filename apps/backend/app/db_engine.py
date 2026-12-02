@@ -14,7 +14,14 @@ from sqlalchemy.engine import Connection, Engine
 from sqlalchemy.ext.asyncio import AsyncEngine, create_async_engine
 from sqlalchemy.schema import CreateColumn
 
-from app.models import Base, Improvement, Resume
+from app.models import (
+    AgentTask,
+    Application,
+    Base,
+    Improvement,
+    ProfileQuestion,
+    Resume,
+)
 
 __all__ = [
     "Base",
@@ -94,6 +101,14 @@ def make_sync_engine(
     return engine
 
 
+#: Columns added to ``applications`` after its first release.
+APPLICATION_REJECTION_COLUMNS: tuple[str, ...] = (
+    "rejection_stage",
+    "rejection_reason",
+    "lessons",
+)
+
+
 def _add_missing_column(
     conn: Connection, column: Column[Any], schema: str | None = None
 ) -> None:
@@ -123,6 +138,11 @@ def _init_postgres(engine: Engine, schema: str | None) -> None:
         _add_missing_column(conn, Improvement.__table__.c.ats_score, schema)
         _add_missing_column(conn, Improvement.__table__.c.forced_keywords, schema)
         _add_missing_column(conn, Resume.__table__.c.template_settings, schema)
+        for column in APPLICATION_REJECTION_COLUMNS:
+            _add_missing_column(conn, Application.__table__.c[column], schema)
+        _add_missing_column(conn, ProfileQuestion.__table__.c.key, schema)
+        _add_missing_column(conn, ProfileQuestion.__table__.c.purpose, schema)
+        _add_missing_column(conn, AgentTask.__table__.c.subject_id, schema)
 
 
 def init_models_sync(engine: Engine, schema: str | None = None) -> None:
@@ -165,6 +185,11 @@ def init_models_sync(engine: Engine, schema: str | None = None) -> None:
         _add_missing_column(conn, Improvement.__table__.c.ats_score)
         _add_missing_column(conn, Improvement.__table__.c.forced_keywords)
         _add_missing_column(conn, Resume.__table__.c.template_settings)
+        for column in APPLICATION_REJECTION_COLUMNS:
+            _add_missing_column(conn, Application.__table__.c[column])
+        _add_missing_column(conn, ProfileQuestion.__table__.c.key)
+        _add_missing_column(conn, ProfileQuestion.__table__.c.purpose)
+        _add_missing_column(conn, AgentTask.__table__.c.subject_id)
 
         preview_columns = (
             conn.exec_driver_sql("PRAGMA table_info(tailoring_previews)")

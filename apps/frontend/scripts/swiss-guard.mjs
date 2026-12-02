@@ -25,13 +25,16 @@ const DECORATIVE_ICONS =
 export const LINE_RULES = [
   {
     id: 'radius',
-    re: /(?<![\w-])rounded(?:-(?!none\b)[\w[\]./-]+)?(?![\w-])/g,
-    hint: 'Use rounded-none — Swiss corners are square.',
+    // The house radii, on all corners or one side: md (controls), lg (boxes),
+    // xl (dialogs), full (dots and switches), none (the resume sheet). Anything
+    // else, a bare `rounded` included, is drift.
+    re: /(?<![\w-])rounded(?!-(?:[trblse]{1,2}-)?(?:none|md|lg|xl|full)(?![\w-]))(?:-[\w[\]./-]+)?(?![\w-])/g,
+    hint: 'Use a house radius: rounded-md (controls), rounded-lg (boxes), rounded-xl (dialogs), rounded-full (dots, switches).',
   },
   {
     id: 'soft-shadow',
     re: /(?<![\w-])shadow(?:-(?:sm|md|lg|xl|2xl|inner))?(?![\w-])|(?<![\w-])shadow-\[/g,
-    hint: 'Use a hard shadow token: shadow-sw-sm (controls), shadow-sw-default (menus), shadow-sw-lg (dialogs, page frame), shadow-sw-nested (cards inside a page or dialog).',
+    hint: 'Use an elevation token: shadow-sw-sm (controls), shadow-sw-default (menus, toasts), shadow-sw-lg (dialogs), shadow-sw-card (the resume sheet). Boxes in the page stay flat (shadow-sw-nested).',
   },
   {
     id: 'gradient',

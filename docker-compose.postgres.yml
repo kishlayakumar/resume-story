@@ -8,9 +8,9 @@
 # (letters, digits, -._~; `openssl rand -hex 32` qualifies). Characters such as @ : / ? # %
 # would break the URL.
 services:
-  resume-matcher:
+  resume-story:
     environment:
-      - DATABASE_URL=postgresql://resume:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/resume_matcher
+      - DATABASE_URL=postgresql://resume:${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}@postgres:5432/resume_story
       - DATABASE_SCHEMA=${DATABASE_SCHEMA:-}
     depends_on:
       postgres:
@@ -18,15 +18,15 @@ services:
 
   postgres:
     image: postgres:17-alpine
-    container_name: resume-matcher-postgres
+    container_name: resume-story-postgres
     environment:
       - POSTGRES_USER=resume
       - POSTGRES_PASSWORD=${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}
-      - POSTGRES_DB=resume_matcher
+      - POSTGRES_DB=resume_story
     volumes:
       - postgres-data:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U resume -d resume_matcher"]
+      test: ["CMD-SHELL", "pg_isready -U resume -d resume_story"]
       interval: 5s
       timeout: 5s
       retries: 10

@@ -35,7 +35,7 @@ describe('ErrorBoundary fallback', () => {
 
     const tryAgain = screen.getByRole('button', { name: 'Try Again' });
     expect(tryAgain).toHaveAttribute('type', 'button');
-    expect(tryAgain).toHaveClass('bg-canvas', 'border-ink');
+    expect(tryAgain).toHaveClass('bg-white', 'border-ink');
     expect(tryAgain).not.toHaveClass('transition-all');
 
     const reload = screen.getByRole('button', { name: 'Reload Page' });

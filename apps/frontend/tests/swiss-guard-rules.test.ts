@@ -6,7 +6,10 @@ const rulesIn = (src: string, file = 'components/demo/demo.tsx'): string[] =>
 
 describe('Swiss guard rules', () => {
   it.each([
-    ['radius', '<div className="rounded-lg" />'],
+    ['radius', '<div className="rounded-2xl" />'],
+    ['radius', '<div className="rounded-sm" />'],
+    ['radius', '<div className="rounded-[10px]" />'],
+    ['radius', '<div className="rounded-t-3xl" />'],
     ['radius', '<div className="p-2 rounded" />'],
     ['soft-shadow', '<div className="shadow-md" />'],
     ['soft-shadow', '<div className="shadow-[0_1px_2px_black]" />'],
@@ -47,10 +50,11 @@ describe('Swiss guard rules', () => {
 
   it.each([
     '<div className="rounded-none shadow-sw-sm hover:shadow-none" />',
+    '<div className="rounded-md rounded-lg rounded-xl rounded-full rounded-t-md first:rounded-l-md" />',
     '<div className="bg-primary text-white border-ink p-3 gap-4 px-6 mt-12" />',
     '/* bg-[#1D4ED8] rounded-lg */ <div />',
     '// shadow-md and #ffffff in a comment\n<div />',
-    '<a href="https://github.com/srbhr/Resume-Matcher">x</a>',
+    '<a href="https://example.com/project">x</a>',
     "import { m, AnimatePresence } from 'motion/react';",
     "<p>{'// '}subtitle</p>",
     '<div className="transition-colors animate-spin top-5 w-2.5" />',
@@ -74,7 +78,7 @@ describe('Swiss guard rules', () => {
   });
 
   it('reports 1-based line numbers', () => {
-    const [hit] = scanSource('components/x.tsx', 'a\nb\n<div className="rounded-lg" />');
+    const [hit] = scanSource('components/x.tsx', 'a\nb\n<div className="rounded-2xl" />');
     expect(hit.line).toBe(3);
   });
 });

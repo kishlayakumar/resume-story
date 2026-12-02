@@ -2,33 +2,36 @@
 
 @source "../../../{app,components,hooks,lib,messages}/**/*.{js,ts,jsx,tsx,mdx}";
 
-/* Swiss palette — the single source of colour (spec §4.1). Hex values (oklch in
-   comments). tests/swiss-contrast.test.ts asserts WCAG 2.2 AA for every pairing
-   the UI uses; run it after any change. */
+/* Ink and paper palette: the single source of colour. A cool grey desk, white
+   sheets, blue-black ink for text and ink blue for actions.
+   tests/swiss-contrast.test.ts asserts WCAG 2.2 AA for every pairing the UI
+   uses; run it after any change. */
 :root {
-  --sw-canvas: #f0f0e8;
-  --sw-white: #ffffff;
-  --sw-ink: #000000;
-  --sw-ink-soft: #3d424c; /* oklch(37.8% 0.018 264) body text (house) */
-  --sw-steel: #696d75; /* oklch(53.4% 0.013 264) secondary text, placeholders, hairlines. Never on panel. */
-  --sw-paper: #f5f5f0; /* sub-panel and header tint */
-  --sw-panel: #e5e5e0; /* secondary fills, dialog footer */
-  --sw-panel-hover: #d8d8d2;
-  --sw-primary: #1d4ed8; /* Hyper Blue */
-  --sw-primary-hover: #193cb8;
-  --sw-success: #127e3b;
-  --sw-success-hover: #016630;
-  --sw-destructive: #d61e21;
-  --sw-destructive-hover: #be0010;
-  --sw-warning: #f97316; /* fill, squares and borders only, always with ink text */
+  --sw-canvas: #edf0f4; /* the desk: page background */
+  --sw-white: #ffffff; /* sheets: cards, inputs, dialogs */
+  --sw-ink: #141c28; /* blue-black ink: headings and selected states */
+  --sw-ink-soft: #364152; /* body text */
+  --sw-steel: #566273; /* secondary text, placeholders */
+  --sw-paper: #f6f8fa; /* sub-panel and header tint */
+  --sw-panel: #e2e7ed; /* secondary fills, dialog footer */
+  --sw-panel-hover: #d3dae3;
+  --sw-line: #d5dbe4; /* hairlines: box borders and dividers, never the only cue */
+  --sw-field: #77859a; /* form field outlines: 3:1 on white and on the desk (SC 1.4.11) */
+  --sw-primary: #2b4acb; /* ink blue: links, primary actions, focus */
+  --sw-primary-hover: #2039a6;
+  --sw-success: #13713f;
+  --sw-success-hover: #0e5c33;
+  --sw-destructive: #c4281c;
+  --sw-destructive-hover: #a31f15;
+  --sw-warning: #f97316; /* fill, dots and borders only, always with ink text */
   --sw-warning-hover: #eb5601;
-  --sw-warning-text: #b44f02;
-  --sw-info-tint: #eff6ff;
-  --sw-success-tint: #f0fdf4;
-  --sw-warning-tint: #fff7ed;
-  --sw-destructive-tint: #fef2f2;
+  --sw-warning-text: #a84a02;
+  --sw-info-tint: #eef2fe;
+  --sw-success-tint: #edf9f1;
+  --sw-warning-tint: #fff6ec;
+  --sw-destructive-tint: #fdf0ef;
   --sw-highlight: #fff085; /* keyword <mark> only */
-  --sw-overlay: rgb(0 0 0 / 0.5); /* dialog backdrop */
+  --sw-overlay: rgb(20 28 40 / 0.45); /* dialog backdrop */
 }
 
 @theme inline {
@@ -39,6 +42,8 @@
   --color-paper: var(--sw-paper);
   --color-panel: var(--sw-panel);
   --color-panel-hover: var(--sw-panel-hover);
+  --color-line: var(--sw-line);
+  --color-field: var(--sw-field);
   --color-primary: var(--sw-primary);
   --color-primary-hover: var(--sw-primary-hover);
   --color-success: var(--sw-success);
@@ -55,22 +60,30 @@
   --color-highlight: var(--sw-highlight);
   --color-overlay: var(--sw-overlay);
 
-  /* Hard offset shadows — never blurred. Roles (spec §4.3, owner amendment 2026-10-10):
-     solid ink for what floats or presses: sm = controls, default = menus,
-     lg = dialogs and page frame, xl = home hero, card = resume sheet.
-     nested = translucent ink for every card, panel or box inside a page or dialog. */
-  --shadow-sw-sm: 2px 2px 0px 0px #000000;
-  --shadow-sw-default: 4px 4px 0px 0px #000000;
-  --shadow-sw-card: 6px 6px 0px 0px #000000;
-  --shadow-sw-lg: 8px 8px 0px 0px #000000;
-  --shadow-sw-xl: 12px 12px 0px 0px #000000;
-  --shadow-sw-nested: 4px 4px 0px 0px rgb(0 0 0 / 0.15);
+  /* Ink is for text. A border or divider drawn "in ink" is a hairline, so
+     `border-ink` and `divide-ink` resolve to the line colour. Form fields, whose
+     outline is the only thing that marks them, use `border-field`. */
+  --border-color-ink: var(--sw-line);
+  --divide-color-ink: var(--sw-line);
 
-  /* Fonts: exactly what rendered before the realignment (spec D3). */
-  --font-sans: Helvetica, Arial, sans-serif;
-  --font-mono: var(--font-space-grotesk), 'Space Grotesk', sans-serif;
+  /* Elevation by role. Boxes that sit in the page are flat and carried by their
+     hairline (nested). Only what floats above the page casts a shadow: controls
+     barely (sm), menus and toasts (default), dialogs (lg), and the resume sheet,
+     which lies on the desk like paper (card). Soft, never offset sideways. */
+  --shadow-sw-sm: 0px 1px 2px 0px rgb(20 28 40 / 0.08);
+  --shadow-sw-default: 0px 8px 20px -6px rgb(20 28 40 / 0.18);
+  --shadow-sw-card: 0px 10px 28px -8px rgb(20 28 40 / 0.2);
+  --shadow-sw-lg: 0px 20px 48px -12px rgb(20 28 40 / 0.28);
+  --shadow-sw-xl: 0px 28px 64px -16px rgb(20 28 40 / 0.3);
+  --shadow-sw-nested: 0px 0px 0px 0px rgb(20 28 40 / 0);
 
-  /* Motion (spec §7): one curve; the 100ms press tier is the default transition. */
+  /* Type: IBM Plex Sans for the interface and Plex Serif for titles, the faces of
+     typed documents. `font-mono` is the label role and renders in the sans. */
+  --font-sans: var(--font-plex-sans), 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+  --font-serif: var(--font-plex-serif), 'IBM Plex Serif', Georgia, serif;
+  --font-mono: var(--font-plex-sans), 'IBM Plex Sans', 'Helvetica Neue', Arial, sans-serif;
+
+  /* Motion: one curve; 100ms is the default transition. */
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
   --default-transition-duration: 100ms;
   --default-transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
@@ -113,10 +126,13 @@
     display: none !important;
   }
 
+  /* Every print page's root goes here: one that is missing prints as blank pages. */
   .resume-print,
   .resume-print *,
   .cover-letter-print,
-  .cover-letter-print * {
+  .cover-letter-print *,
+  .master-cv-print,
+  .master-cv-print * {
     visibility: visible !important;
   }
 
@@ -231,9 +247,9 @@
 }
 
 /* Toasts (components/ui/toaster.tsx). Sonner's runtime stylesheet is unlayered,
-   so it beats Tailwind utilities, and it gives a focused toast a blurred shadow.
-   This keeps the hard toast shadow and adds the Swiss focus ring instead; the
-   extra attribute out-ranks sonner's selector wherever its stylesheet lands. */
+   so it beats Tailwind utilities, and it gives a focused toast its own shadow.
+   This keeps the house toast shadow and adds the focus ring instead; the extra
+   attribute out-ranks sonner's selector wherever its stylesheet lands. */
 [data-sonner-toaster] [data-sonner-toast]:focus-visible {
   outline: 2px solid var(--color-primary);
   outline-offset: 2px;

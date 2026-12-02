@@ -35,18 +35,10 @@ describe('Dropdown', () => {
     );
   });
 
-  it('styles its label like the Label primitive (steel mono, medium weight)', () => {
+  it('styles its label like the Label primitive (ink, medium weight)', () => {
     render(<Harness />);
     const label = screen.getByText('Stage');
-    expect(label).toHaveClass(
-      'block',
-      'font-mono',
-      'text-xs',
-      'font-medium',
-      'uppercase',
-      'tracking-wider',
-      'text-steel'
-    );
+    expect(label).toHaveClass('block', 'font-sans', 'text-sm', 'font-medium', 'text-ink');
     expect(label).not.toHaveClass('font-bold');
     expect(label).not.toHaveClass('text-ink-soft');
   });

@@ -95,7 +95,7 @@ export function QuestionCard({
   };
 
   return (
-    <section className="border-2 border-ink bg-white shadow-sw-nested">
+    <section className="border-2 border-ink bg-white rounded-lg shadow-sw-nested">
       <div
         className="flex gap-1 border-b-2 border-ink p-2"
         role="progressbar"
@@ -118,10 +118,7 @@ export function QuestionCard({
       </div>
 
       <div className="grid gap-6 p-6 md:p-8">
-        <p
-          id={sectionId}
-          className="font-mono text-xs font-bold uppercase tracking-wider text-steel"
-        >
+        <p id={sectionId} className="font-mono text-xs font-bold text-steel">
           {sectionLabel}
         </p>
         <h2

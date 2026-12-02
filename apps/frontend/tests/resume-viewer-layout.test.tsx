@@ -47,15 +47,17 @@ beforeEach(() => {
 });
 
 describe('resume viewer layout', () => {
-  it('frames the loaded viewer with one PageHeader h1 and a back link', async () => {
+  it('frames the loaded viewer with one PageHeader h1 under the five places', async () => {
     mockResume({ title: 'SWE track', is_master: true, is_default_master: true });
     const { container } = render(<ResumeViewerPage />);
 
     const title = await screen.findByRole('heading', { level: 1, name: 'SWE track' });
     expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(title).toHaveClass('font-serif', 'uppercase', 'text-4xl');
+    expect(title).toHaveClass('font-serif', 'text-3xl');
     expect(container.firstChild as HTMLElement).toHaveClass('relative', 'isolate', 'bg-canvas');
-    expect(screen.getByRole('link', { name: 'nav.backToDashboard' })).toHaveAttribute(
+    // The five places lead every page; there is no separate back link.
+    expect(screen.queryByRole('link', { name: 'nav.backToDashboard' })).toBeNull();
+    expect(screen.getByRole('link', { name: 'sections.applications' })).toHaveAttribute(
       'href',
       '/dashboard'
     );
@@ -76,7 +78,7 @@ describe('resume viewer layout', () => {
     expect(primaries).toEqual([enhance]);
     const download = screen.getByRole('button', { name: 'resumeViewer.downloadResume' });
     expect(download).not.toHaveClass('bg-success');
-    expect(download).toHaveClass('bg-canvas', 'border-ink');
+    expect(download).toHaveClass('bg-white', 'border-ink');
   });
 
   it('renames through an icon button and the Input primitive', async () => {
@@ -90,7 +92,7 @@ describe('resume viewer layout', () => {
 
     const input = screen.getByRole('textbox', { name: 'resumeViewer.renameTitle' });
     expect(input).toHaveValue('SWE track');
-    expect(input).toHaveClass('border-ink', 'bg-white');
+    expect(input).toHaveClass('border-field', 'bg-white');
     expect(input).toHaveAttribute('maxLength', '80');
   });
 
@@ -122,7 +124,7 @@ describe('resume viewer layout', () => {
     expect(frame).toHaveClass('relative', 'isolate', 'bg-canvas');
     expect(frame.querySelector('svg.animate-spin')).not.toBeNull();
     const label = within(frame).getByText('resumeViewer.loading');
-    expect(label).toHaveClass('font-mono', 'text-primary');
+    expect(label).toHaveClass('font-sans', 'text-primary');
     expect(label.closest('.justify-center')).toBe(frame);
   });
 });

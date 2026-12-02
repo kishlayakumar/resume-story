@@ -82,7 +82,7 @@ export function AtsScorePanel({
         <div className="min-w-0 space-y-1">
           {/* Job-match score; the ATS CHECK tab is the separate parse check. */}
           <p className="text-sm text-ink-soft">{t('builder.jdMatch.atsScore.description')}</p>
-          <p className="font-mono text-xs uppercase text-steel">
+          <p className="font-mono text-xs text-steel">
             {loading
               ? t('builder.jdMatch.atsScore.loading')
               : record

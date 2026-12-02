@@ -20,6 +20,15 @@ import { useLanguage } from '@/lib/context/language-context';
 interface PaginatedPreviewProps {
   resumeData: ResumeData;
   settings: TemplateSettings;
+  /**
+   * The page count of the real PDF, when the builder has measured it. This preview
+   * paginates in the browser and can draw a page more than the PDF has, so the count
+   * it shows is the PDF's whenever that is known. Null while the PDF is being
+   * measured; left out when nobody measures it (a master CV has no page limit).
+   */
+  pdfPages?: number | null;
+  /** Pages beyond this many are over the limit; the count says so. */
+  maxPages?: number | null;
 }
 
 const MIN_ZOOM = 0.4;
@@ -32,7 +41,12 @@ const ZOOM_STEP = 0.1;
  * PaginatedPreview shows a WYSIWYG preview of the resume with actual page dimensions,
  * margin guides, and automatic pagination.
  */
-export function PaginatedPreview({ resumeData, settings }: PaginatedPreviewProps) {
+export function PaginatedPreview({
+  resumeData,
+  settings,
+  pdfPages,
+  maxPages = null,
+}: PaginatedPreviewProps) {
   const { t } = useTranslations();
   // Orders the CJK font fallback so the preview matches the generated PDF.
   const { contentLanguage } = useLanguage();
@@ -82,6 +96,11 @@ export function PaginatedPreview({ resumeData, settings }: PaginatedPreviewProps
     margins: settings.margins,
     measurementRef,
   });
+
+  // The builder holds a resume for a job to its page limit, so it needs the count.
+  const measuring = pdfPages === null;
+  const shownPages = pdfPages ?? pages.length;
+  const overLimit = maxPages != null && pdfPages != null && pdfPages > maxPages;
 
   // Calculate auto-zoom to fit container width
   const calculateAutoZoom = useCallback(() => {
@@ -161,19 +180,23 @@ export function PaginatedPreview({ resumeData, settings }: PaginatedPreviewProps
             className="hover:bg-panel-hover"
           >
             {showMargins ? <Eye aria-hidden="true" /> : <EyeSlash aria-hidden="true" />}
-            <span className="font-mono text-xs uppercase">{t('preview.margins')}</span>
+            <span className="font-mono text-xs">{t('preview.margins')}</span>
           </Button>
         </div>
 
-        {/* Page count */}
-        <div className="flex items-center gap-2 text-ink-soft">
+        {/* Page count: orange and named when it is over the limit */}
+        <div
+          className={`flex items-center gap-2 ${overLimit ? 'text-warning-text' : 'text-ink-soft'}`}
+        >
           <FileText aria-hidden="true" className="size-4" />
-          <span className="font-mono text-xs uppercase tabular-nums">
-            {isCalculating
+          <span className="text-sm tabular-nums">
+            {measuring || (isCalculating && pdfPages === undefined)
               ? t('preview.calculating')
-              : pages.length === 1
-                ? t('preview.pageCountSingular', { count: pages.length })
-                : t('preview.pageCountPlural', { count: pages.length })}
+              : overLimit
+                ? t('preview.pageCountOver', { count: shownPages, max: maxPages })
+                : shownPages === 1
+                  ? t('preview.pageCountSingular', { count: shownPages })
+                  : t('preview.pageCountPlural', { count: shownPages })}
           </span>
         </div>
       </div>
@@ -212,9 +235,7 @@ export function PaginatedPreview({ resumeData, settings }: PaginatedPreviewProps
               {index > 0 && (
                 <div className="flex items-center gap-2 py-2">
                   <div aria-hidden="true" className="h-px w-8 bg-steel" />
-                  <span className="font-mono text-xs text-ink-soft uppercase tracking-wider">
-                    {t('preview.pageBreak')}
-                  </span>
+                  <span className="font-mono text-xs text-ink-soft">{t('preview.pageBreak')}</span>
                   <div aria-hidden="true" className="h-px w-8 bg-steel" />
                 </div>
               )}

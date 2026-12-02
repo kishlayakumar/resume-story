@@ -6,7 +6,7 @@ import {
   useSetEffectsEnabled,
 } from '@/lib/context/effects-context';
 
-const KEY = 'resume_matcher_effects';
+const KEY = 'resume_story_effects';
 
 function Probe() {
   const enabled = useEffectsEnabled();

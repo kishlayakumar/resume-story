@@ -43,7 +43,7 @@ uv.lock
 # save_record() stages the write here; an interrupted process can leave it behind
 **/data/.chatgpt_credentials.enc.*.tmp
 **/data/chatgpt_credentials.lock
-# PDFs the resume-matcher command exports
+# PDFs the resume-story command exports
 **/data/exports/
 # Job descriptions saved for a coding agent (see jobs/README.md)
 /jobs/*
@@ -72,10 +72,10 @@ apps/backend/data/config.json
 .claude/*
 !.claude/CLAUDE.md
 !.claude/settings.json
-# Except the resume-matcher skill, which AGENTS.md points every agent to.
+# Except the resume-story skill, which AGENTS.md points every agent to.
 !.claude/skills/
 .claude/skills/*
-!.claude/skills/resume-matcher/
+!.claude/skills/resume-story/
 skills-lock.json
 
 # AI assistant tool folders (personal workflow, not tracked)
@@ -89,7 +89,7 @@ skills-lock.json
 .codex/
 .firecrawl/
 AGENTS.md
-# The root AGENTS.md is shared: it tells agents how to use Resume Matcher.
+# The root AGENTS.md is shared: it tells agents how to use Resume Story.
 !/AGENTS.md
 GEMINI.md
 CODEX.md

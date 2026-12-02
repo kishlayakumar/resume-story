@@ -191,17 +191,33 @@ export const HEADER_FONT_MAP: Record<HeaderFontFamily, string> = buildHeaderFont
 export const BODY_FONT_MAP: Record<BodyFontFamily, string> = buildBodyFontMap();
 
 /**
- * Accent color mapping for Modern template
+ * The resume's accent: the app's one blue.
+ *
+ * A resume used to offer blue, green, orange and red. The app has a single
+ * action colour, and a resume is part of the same design, so every stored
+ * choice now draws in that blue. The key stays in saved settings (and in the
+ * print route's query) so older resumes still load.
  */
-export const ACCENT_COLOR_MAP: Record<
-  AccentColor,
-  { primary: string; light: string; name: string }
-> = {
-  blue: { primary: '#1D4ED8', light: '#DBEAFE', name: 'Blue' },
-  green: { primary: '#15803D', light: '#DCFCE7', name: 'Green' },
-  orange: { primary: '#EA580C', light: '#FED7AA', name: 'Orange' },
-  red: { primary: '#DC2626', light: '#FEE2E2', name: 'Red' },
+export const RESUME_ACCENT = { primary: '#2B4ACB', light: '#EEF2FE' } as const;
+
+export const ACCENT_COLOR_MAP: Record<AccentColor, { primary: string; light: string }> = {
+  blue: RESUME_ACCENT,
+  green: RESUME_ACCENT,
+  orange: RESUME_ACCENT,
+  red: RESUME_ACCENT,
 };
+
+/**
+ * The layouts the builder offers, best fit first. The other layouts still
+ * render, so a resume saved on one keeps its look until the user moves it.
+ * Mirrors OFFERED_LAYOUTS in the backend's services/resume_layout.py.
+ */
+export const OFFERED_TEMPLATES: TemplateType[] = [
+  'swiss-single',
+  'modern',
+  'swiss-two-column',
+  'latex',
+];
 
 // Compact mode multiplier (applied to spacing values only, NOT line-height)
 export const COMPACT_MULTIPLIER = 0.6;
@@ -259,6 +275,50 @@ export function settingsToCssVars(
     '--resume-accent-primary': accentColors.primary,
     '--resume-accent-light': accentColors.light,
   } as React.CSSProperties;
+}
+
+/** Top and bottom margins are never tightened below this many millimetres. */
+export const TIGHTEST_MARGIN_MM = 8;
+
+/**
+ * The next tighter formatting, or null when nothing is left to tighten.
+ *
+ * A resume for a job has a page limit whatever layout it is in. When a layout
+ * takes it over, the builder tightens one step at a time and measures again,
+ * stopping as soon as it fits: first the spacing nobody reads (compact mode,
+ * the gaps between sections and items), then the lines, then the margins, and
+ * the type size last and only one step, because small type is the cost a
+ * reader pays.
+ */
+export function tightenSettings(settings: TemplateSettings): TemplateSettings | null {
+  const { spacing, margins, fontSize } = settings;
+  if (!settings.compactMode) return { ...settings, compactMode: true };
+  if (spacing.section > 1) {
+    return { ...settings, spacing: { ...spacing, section: (spacing.section - 1) as SpacingLevel } };
+  }
+  if (spacing.item > 1) {
+    return { ...settings, spacing: { ...spacing, item: (spacing.item - 1) as SpacingLevel } };
+  }
+  if (spacing.lineHeight > 2) {
+    return {
+      ...settings,
+      spacing: { ...spacing, lineHeight: (spacing.lineHeight - 1) as SpacingLevel },
+    };
+  }
+  if (margins.top > TIGHTEST_MARGIN_MM || margins.bottom > TIGHTEST_MARGIN_MM) {
+    return {
+      ...settings,
+      margins: {
+        ...margins,
+        top: Math.max(TIGHTEST_MARGIN_MM, margins.top - 1),
+        bottom: Math.max(TIGHTEST_MARGIN_MM, margins.bottom - 1),
+      },
+    };
+  }
+  if (fontSize.base > 2) {
+    return { ...settings, fontSize: { ...fontSize, base: (fontSize.base - 1) as SpacingLevel } };
+  }
+  return null;
 }
 
 /**

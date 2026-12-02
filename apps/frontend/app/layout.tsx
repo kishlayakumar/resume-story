@@ -1,18 +1,30 @@
+import { APP_DESCRIPTION, APP_NAME } from '@/lib/config/brand';
 import type { Metadata, Viewport } from 'next';
 import {
+  IBM_Plex_Sans,
+  IBM_Plex_Serif,
   Lato,
   Noto_Sans_JP,
   Noto_Sans_KR,
   Noto_Sans_SC,
   Raleway,
-  Space_Grotesk,
 } from 'next/font/google';
 import { THEME_COLOR } from '@/lib/theme-color';
 import './(default)/css/globals.css';
 
-const spaceGrotesk = Space_Grotesk({
-  variable: '--font-space-grotesk',
-  subsets: ['latin'],
+// The interface faces: Plex Sans for everything read and clicked, Plex Serif for
+// page and document titles. Static families, so each weight is listed.
+const plexSans = IBM_Plex_Sans({
+  variable: '--font-plex-sans',
+  weight: ['400', '500', '600', '700'],
+  subsets: ['latin', 'latin-ext'],
+  display: 'swap',
+});
+
+const plexSerif = IBM_Plex_Serif({
+  variable: '--font-plex-serif',
+  weight: ['500', '600'],
+  subsets: ['latin', 'latin-ext'],
   display: 'swap',
 });
 
@@ -73,10 +85,10 @@ const notoSansJP = Noto_Sans_JP({
 });
 
 export const metadata: Metadata = {
-  title: 'Resume Matcher',
-  description: 'Build your resume with Resume Matcher',
-  applicationName: 'Resume Matcher',
-  keywords: ['resume', 'matcher', 'job', 'application'],
+  title: APP_NAME,
+  description: APP_DESCRIPTION,
+  applicationName: APP_NAME,
+  keywords: ['job search', 'resume', 'cv', 'cover letter', 'application tracker'],
 };
 
 export const viewport: Viewport = { themeColor: THEME_COLOR };
@@ -85,7 +97,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en-US" className="h-full" suppressHydrationWarning>
       <body
-        className={`${spaceGrotesk.variable} ${lato.variable} ${raleway.variable} ${notoSansSC.variable} ${notoSansKR.variable} ${notoSansJP.variable} antialiased bg-canvas text-ink-soft min-h-full`}
+        className={`${plexSans.variable} ${plexSerif.variable} ${lato.variable} ${raleway.variable} ${notoSansSC.variable} ${notoSansKR.variable} ${notoSansJP.variable} antialiased bg-canvas text-ink-soft min-h-full`}
       >
         {children}
       </body>

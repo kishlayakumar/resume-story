@@ -21,13 +21,14 @@ async def save_tailored_resume(
     resume_data: ResumeData,
     title: str | None = None,
     track_application: bool = True,
+    cut: bool = False,
 ) -> dict[str, Any]:
-    """Save a tailored resume you wrote. Rejected if it breaks preservation rules."""
+    """Save a tailored resume you wrote. Rejected if it breaks preservation rules. cut=true allows what tailor_and_verify describes: parts of the source left out, nothing else changed."""
     source = await require_resume(source_resume_id)
     job = await require_job(job_id)
     candidate = resume_data.model_dump()
     ensure_within_size_limit(candidate)
-    report = tailoring_report(require_structured(source), candidate)
+    report = tailoring_report(require_structured(source), candidate, cut=cut)
     if not report["valid"]:
         raise ToolError(
             "Tailored resume rejected: "

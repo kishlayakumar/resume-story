@@ -40,6 +40,12 @@ export function sanitizeFilename(
     return type === 'resume' ? `resume_${fallbackId}.pdf` : `cover_letter_${fallbackId}.pdf`;
   }
 
+  // Add .pdf extension
+  return `${cleanFileStem(title)}.pdf`;
+}
+
+/** A title made safe as the part of a file name before its extension. */
+function cleanFileStem(title: string): string {
   // Normalize Unicode to NFC form to ensure consistent representation
   // This ensures "Currículum" (NFD: i + combining accent) and "Currículum" (NFC: í as single char) produce the same filename
   let sanitized = title.normalize('NFC').trim();
@@ -56,9 +62,19 @@ export function sanitizeFilename(
   if (chars.length > 100) {
     sanitized = chars.slice(0, 100).join('').trim();
   }
+  return sanitized;
+}
 
-  // Add .pdf extension
-  return `${sanitized}.pdf`;
+/**
+ * A file name for the master CV: its title made safe, with the given extension.
+ * A title with nothing usable in it falls back to "master-cv".
+ */
+export function masterCvFilename(
+  title: string | null | undefined,
+  extension: 'pdf' | 'md'
+): string {
+  const stem = cleanFileStem(title ?? '').replace(/^[-. ]+|[-. ]+$/g, '');
+  return `${stem || 'master-cv'}.${extension}`;
 }
 
 /**

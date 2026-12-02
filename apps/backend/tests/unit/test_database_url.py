@@ -192,7 +192,7 @@ async def test_copy_rows_copies_every_table_once(tmp_path: Path) -> None:
             content="x", processed_data={"summary": "s"}, processing_status="ready"
         )
         job = await source.create_job("Engineer", resume["resume_id"])
-        await source.create_application(job_id=job["job_id"], resume_id="r1")
+        card = await source.create_application(job_id=job["job_id"], resume_id="r1")
         await source.create_improvement(
             resume["resume_id"], "tailored-1", job["job_id"], [{"suggestion": "s"}]
         )
@@ -212,6 +212,16 @@ async def test_copy_rows_copies_every_table_once(tmp_path: Path) -> None:
         )
         source.set_api_key_ciphertext("openai", "ciphertext")
         await source.create_queue_item("q1", resume["resume_id"], "Engineer")
+        await source.save_answers(
+            None,
+            [{"question": "Notice period?", "answer": "", "status": "needs_input"}],
+        )
+        await source.add_application_event(
+            card["application_id"], kind="note", body="Call on Friday."
+        )
+        await source.add_profile_document(kind="notes", title="Notes", content="Text")
+        await source.save_profile_questions([{"question": "Which tools?"}], limit=10)
+        await source.create_agent_task("review_master_cv")
 
         counts = copy_rows(source, target)
         assert counts == {table.name: 1 for table in Base.metadata.sorted_tables}

@@ -1,3 +1,4 @@
+import { DETAIL_EXTRAS } from './helpers/application-detail';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { ApplicationCard } from '@/components/tracker/application-card';
@@ -62,6 +63,7 @@ const card = (overrides: Partial<Application> = {}): Application => ({
 });
 
 const detail = (overrides: Partial<Application> = {}): ApplicationDetail => ({
+  ...DETAIL_EXTRAS,
   ...card(overrides),
   job_content: 'Build things.',
   resume: { resume_id: 'r1' },
@@ -160,14 +162,16 @@ describe('CardDetailModal follow-up', () => {
     expect(screen.queryByText(/sk-secret/)).not.toBeInTheDocument();
   });
 
-  it('points to the coding agent instead of drafting in agent mode', async () => {
+  it('offers no draft in agent mode, and sends the user nowhere else for one', async () => {
     statusCache.agentMode = true;
     await openModal(detail());
 
+    // Drafting is the app's own model. What does not need one stays.
     expect(
       screen.queryByRole('button', { name: 'tracker.followUp.draft' })
     ).not.toBeInTheDocument();
-    expect(screen.getByText('tracker.followUp.agentHint')).toBeInTheDocument();
+    expect(screen.queryByText(/agent/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'tracker.followUp.moveToNoResponse' })).toBeEnabled();
   });
 
   it('moves an Applied card to No Response', async () => {

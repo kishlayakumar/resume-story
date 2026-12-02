@@ -8,7 +8,7 @@ interface CardProps extends React.HTMLAttributes<HTMLDivElement> {
 
 const Card = React.forwardRef<HTMLDivElement, CardProps>(
   ({ className, variant = 'default', noPadding = false, ...props }, ref) => {
-    const baseStyles = 'rounded-none flex flex-col relative overflow-hidden';
+    const baseStyles = 'flex flex-col relative overflow-hidden';
 
     const variants = {
       default: 'bg-canvas',
@@ -19,11 +19,9 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
         'transition-[transform,box-shadow,border-color]',
         'hover:z-20 hover:border-ink hover:translate-x-px hover:translate-y-px'
       ),
-      raised: cn(
-        'bg-white border border-ink shadow-sw-nested transition-[transform,box-shadow]',
-        'hover:translate-x-px hover:translate-y-px hover:shadow-none'
-      ),
-      outline: 'bg-canvas border-2 border-ink',
+      raised:
+        'rounded-lg bg-white border border-ink shadow-sw-nested transition-colors hover:border-field',
+      outline: 'rounded-lg bg-canvas border border-ink',
       ghost: 'bg-transparent border-none shadow-none',
     };
 
@@ -62,7 +60,7 @@ const CardDescription = React.forwardRef<
   HTMLParagraphElement,
   React.HTMLAttributes<HTMLParagraphElement>
 >(({ className, ...props }, ref) => (
-  <p ref={ref} className={cn('text-sm text-steel font-mono', className)} {...props} />
+  <p ref={ref} className={cn('text-sm text-steel font-sans', className)} {...props} />
 ));
 CardDescription.displayName = 'CardDescription';
 

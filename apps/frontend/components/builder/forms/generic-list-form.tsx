@@ -49,9 +49,7 @@ export const GenericListForm: React.FC<GenericListFormProps> = ({
   return (
     <div className="space-y-2">
       <Label htmlFor={fieldId}>{finalLabel}</Label>
-      <p className="font-mono text-xs uppercase tracking-wider text-ink mb-2">
-        {t('builder.additionalForm.instructions')}
-      </p>
+      <p className="font-mono text-xs text-ink mb-2">{t('builder.additionalForm.instructions')}</p>
       <Textarea
         id={fieldId}
         value={formatItems(items)}

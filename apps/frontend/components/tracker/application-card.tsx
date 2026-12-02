@@ -35,7 +35,15 @@ export function ApplicationCard({
   const reducedMotion = useReducedMotion();
   // Read once: re-rendering must not change the output, and days are coarse.
   const [now] = useState(() => new Date());
-  const { attributes, listeners, setNodeRef, transform, transition, isDragging } = useSortable({
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({
     id: application.application_id,
     transition: reducedMotion ? null : { duration: 200, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' },
   });
@@ -43,14 +51,23 @@ export function ApplicationCard({
   const style: React.CSSProperties = {
     transform: CSS.Transform.toString(transform),
     transition,
-    opacity: isDragging ? 0.5 : 1,
+    opacity: isDragging ? 0.4 : 1,
   };
 
   const company = application.company?.trim();
   const role = application.role?.trim();
 
   return (
-    <div ref={setNodeRef} style={style} className="transition-opacity">
+    // The whole card is the grip: a press anywhere on it starts a drag once the pointer
+    // has moved a little, and a press without movement still clicks what is under it.
+    // The six-dot handle stays as the keyboard grip (it is the activator node) and as
+    // the touch grip, so a finger on the card still scrolls the column.
+    <div
+      ref={setNodeRef}
+      style={style}
+      className="cursor-grab transition-opacity active:cursor-grabbing"
+      {...listeners}
+    >
       <Card variant="raised" noPadding className={`p-3 ${selected ? 'ring-2 ring-ink' : ''}`}>
         <div className="flex items-start gap-2">
           <input
@@ -65,7 +82,7 @@ export function ApplicationCard({
           <button
             type="button"
             onClick={() => onOpen(application.application_id)}
-            className={`min-w-0 flex-1 text-left ${FOCUS_RING}`}
+            className={`min-w-0 flex-1 cursor-pointer text-left ${FOCUS_RING}`}
           >
             <p className="truncate text-sm font-semibold text-ink">
               {company || t('tracker.card.companyUnknown')}
@@ -74,7 +91,7 @@ export function ApplicationCard({
               {role || t('tracker.card.roleUnknown')}
             </p>
             {application.applied_at && (
-              <p className="mt-1 font-mono text-xs uppercase tracking-wide text-steel tabular-nums">
+              <p className="mt-1 font-mono text-xs text-steel tabular-nums">
                 {formatDate(application.applied_at, locale)}
               </p>
             )}
@@ -84,7 +101,7 @@ export function ApplicationCard({
               </StatusIndicator>
             )}
             {sharedResume && (
-              <span className="mt-1 inline-flex items-center gap-1 border border-ink bg-paper px-1 font-mono text-xs uppercase text-ink-soft">
+              <span className="mt-1 inline-flex items-center gap-1 border border-ink bg-paper px-1 font-mono text-xs text-ink-soft">
                 <Stack aria-hidden="true" className="size-4" />
                 {t('tracker.card.sharedResume')}
               </span>
@@ -92,16 +109,45 @@ export function ApplicationCard({
           </button>
 
           <button
+            ref={setActivatorNodeRef}
             type="button"
-            className={`mt-1 shrink-0 cursor-grab text-steel transition-colors hover:text-ink active:cursor-grabbing ${FOCUS_RING}`}
+            className={`mt-1 shrink-0 cursor-grab touch-none text-steel transition-colors hover:text-ink active:cursor-grabbing ${FOCUS_RING}`}
             aria-label={t('tracker.card.dragAria')}
             {...attributes}
-            {...listeners}
           >
             <DotsSixVertical aria-hidden="true" className="size-4" />
           </button>
         </div>
       </Card>
     </div>
+  );
+}
+
+/**
+ * What follows the pointer while a card is dragged: the card's face, lifted, with nothing
+ * to click. It is drawn outside the columns, so it is never cut off at a column's edge
+ * and never makes a column scroll.
+ */
+export function ApplicationCardPreview({ application }: { application: Application }) {
+  const { t, locale } = useTranslations();
+  return (
+    <Card variant="raised" noPadding className="cursor-grabbing p-3 shadow-sw-default">
+      <div className="flex items-start gap-2">
+        <div className="min-w-0 flex-1">
+          <p className="truncate text-sm font-semibold text-ink">
+            {application.company?.trim() || t('tracker.card.companyUnknown')}
+          </p>
+          <p className="truncate font-mono text-xs text-ink-soft">
+            {application.role?.trim() || t('tracker.card.roleUnknown')}
+          </p>
+          {application.applied_at && (
+            <p className="mt-1 font-mono text-xs text-steel tabular-nums">
+              {formatDate(application.applied_at, locale)}
+            </p>
+          )}
+        </div>
+        <DotsSixVertical aria-hidden="true" className="mt-1 size-4 shrink-0 text-ink" />
+      </div>
+    </Card>
   );
 }

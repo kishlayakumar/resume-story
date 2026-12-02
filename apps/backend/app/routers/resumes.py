@@ -97,7 +97,14 @@ from app.services.improver import (
 )
 from app.services.interview_prep import generate_interview_prep
 from app.services.keyword_forcing import force_keywords, keyword_placements
-from app.services.page_fit import page_limit, render_drafts, resume_print_url
+from app.services.page_fit import (
+    count_pdf_pages,
+    page_fills,
+    page_limit,
+    print_margins,
+    render_drafts,
+    resume_print_url,
+)
 from app.services.parser import (
     MAX_EXTRACTED_TEXT_BYTES,
     MAX_PDF_PREFLIGHT_PAGES,
@@ -119,6 +126,7 @@ from app.services.refiner import (
     job_keyword_terms,
     refine_resume,
 )
+from app.services.resume_layout import LayoutAdvice, ResumePages, layout_advice
 from app.services.resume_preservation import (
     finalize_ai_resume,
     grounding_review_warnings,
@@ -238,7 +246,11 @@ def _normalize_payload(value: Any) -> Any:
 def _serialize_interview_prep(interview_prep: InterviewPrepData | None) -> str | None:
     if interview_prep is None:
         return None
-    return json.dumps(interview_prep.model_dump(mode="json"), ensure_ascii=False)
+    # Stored as it was written: a field the writer left out is not saved as empty,
+    # so preparation from the app's own model does not claim research it never did.
+    return json.dumps(
+        interview_prep.model_dump(mode="json", exclude_unset=True), ensure_ascii=False
+    )
 
 
 def _parse_interview_prep(
@@ -2525,6 +2537,32 @@ async def download_resume_pdf(
     return Response(content=pdf_bytes, media_type="application/pdf", headers=headers)
 
 
+@router.post("/{resume_id}/pages", response_model=ResumePages)
+async def measure_resume_pages(resume_id: str, fit: PageFitSettings) -> ResumePages:
+    """Count the pages of the saved resume with this formatting, on the real PDF.
+
+    The builder's preview paginates in the browser and can count a page more
+    than the PDF has, so the page limit of a resume is judged here, by the
+    renderer that makes the file the user sends.
+    """
+    resume = await db.get_resume(resume_id)
+    if not resume:
+        raise HTTPException(status_code=404, detail="Resume not found")
+    if not _has_renderable_resume_data(resume):
+        raise HTTPException(status_code=409, detail=UNPARSED_RESUME_PDF_DETAIL)
+    margins = print_margins(fit)
+    try:
+        pdf_bytes = await render_resume_pdf(
+            resume_print_url(resume_id, fit), fit.pageSize, margins=margins
+        )
+    except PDFRenderError as e:
+        raise HTTPException(status_code=503, detail=str(e))
+    return ResumePages(
+        page_count=count_pdf_pages(pdf_bytes),
+        page_fills=page_fills(pdf_bytes, margins),
+    )
+
+
 @router.delete("/{resume_id}")
 async def delete_resume(resume_id: str) -> dict:
     """Delete a resume by ID."""
@@ -3115,6 +3153,22 @@ async def recalculate_ats_score_for_resume(resume_id: str) -> ATSScoreRecord:
             status_code=500, detail="Failed to calculate ATS score. Please try again."
         ) from e
     return ATSScoreRecord.model_validate(record)
+
+
+@router.get("/{resume_id}/layout", response_model=LayoutAdvice)
+async def get_layout_advice(resume_id: str) -> LayoutAdvice:
+    """Which layout fits this resume best, and how long it may be.
+
+    A resume written for a job gets its country's layout and the two-page
+    limit. A master CV is not sent to anyone: it gets the default layout and no
+    limit.
+    """
+    resume = await db.get_resume(resume_id)
+    if not resume:
+        raise HTTPException(status_code=404, detail="Resume not found")
+    improvement = await db.get_improvement_by_tailored_resume(resume_id)
+    job = await db.get_job(improvement["job_id"]) if improvement else None
+    return layout_advice(job)
 
 
 @router.get("/{resume_id}/job-description")

@@ -16,7 +16,8 @@ describe('Alert', () => {
       </Alert>
     );
     const alert = screen.getByRole(role);
-    expect(alert).toHaveClass('border-2', border, bg, 'rounded-none');
+    expect(alert).toHaveClass('border', border, bg, 'rounded-lg');
+    expect(alert).not.toHaveClass('border-2');
     expect(alert.className).not.toMatch(/shadow/);
   });
 
@@ -24,18 +25,18 @@ describe('Alert', () => {
     render(<Alert tone="warning" title="Setup required" />);
     expect(screen.getByText('Setup required')).toHaveClass(
       'text-warning-text',
-      'font-mono',
-      'uppercase'
+      'font-sans',
+      'font-semibold'
     );
   });
 });
 
 describe('StatusIndicator', () => {
-  it('always renders the text label next to a 12px square', () => {
+  it('always renders the text label next to a status dot', () => {
     render(<StatusIndicator tone="ready">Ready</StatusIndicator>);
     const label = screen.getByText('Ready');
-    expect(label).toHaveClass('font-mono', 'uppercase', 'text-success');
-    expect(label.previousElementSibling).toHaveClass('size-3', 'bg-success');
+    expect(label).toHaveClass('font-sans', 'font-medium', 'text-success');
+    expect(label.previousElementSibling).toHaveClass('size-2', 'rounded-full', 'bg-success');
     expect(label.previousElementSibling).toHaveAttribute('aria-hidden', 'true');
   });
 

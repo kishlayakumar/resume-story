@@ -36,25 +36,6 @@
     "popupBlocked": "Fenêtre contextuelle bloquée. Veuillez autoriser les fenêtres contextuelles ou ouvrir cette URL manuellement : {url}",
     "resumeDeleted": "Ce CV a été supprimé. Importez ou sélectionnez un autre CV."
   },
-  "home": {
-    "brandLine1": "Resume",
-    "brandLine2": "Matcher",
-    "docs": "Documentation",
-    "launchApp": "Lancer l'application"
-  },
-  "community": {
-    "follow": "Suivre @srbhr",
-    "star": "Mettre une étoile",
-    "starOnGithub": "Mettre une étoile sur GitHub",
-    "sponsor": "Sponsoriser",
-    "discord": "Discord",
-    "joinDiscord": "Rejoindre Discord",
-    "contributors": "Contributeurs",
-    "settingsPrompt": "Vous aimez Resume Matcher ?",
-    "sponsorProject": "Sponsorisez le projet",
-    "joinTheDiscord": "Rejoignez le Discord",
-    "aboutTitle": "À propos"
-  },
   "nav": {
     "dashboard": "Tableau de bord",
     "builder": "Créateur de CV",
@@ -63,7 +44,8 @@
     "backToDashboard": "Retour au tableau de bord",
     "goToSettings": "Accéder aux paramètres",
     "applicationTracker": "Suivi des candidatures",
-    "queue": "File d'adaptation"
+    "queue": "File d'adaptation",
+    "answers": "Réponses aux recruteurs"
   },
   "dashboard": {
     "title": "Tableau de bord",
@@ -104,9 +86,9 @@
       "failed": "Traitement échoué",
       "pending": "En attente"
     },
-    "llmNotConfiguredTitle": "[ LLM NON CONFIGURÉ ]",
+    "llmNotConfiguredTitle": "LLM non configuré",
     "llmNotConfiguredMessage": "> Des clés API sont manquantes. La personnalisation du CV est désactivée jusqu'à la configuration dans les paramètres.",
-    "setupRequiredTitle": "[ CONFIGURATION REQUISE ]",
+    "setupRequiredTitle": "Configuration requise",
     "setupRequiredMessage": "> Configurez la clé API dans les paramètres pour activer la personnalisation du CV.",
     "uploadDialog": {
       "success": "CV téléversé avec succès.",
@@ -241,11 +223,11 @@
     },
     "previewTabs": {
       "resume": "CV",
-      "coverLetter": "LETTRE DE MOTIVATION",
-      "outreach": "MESSAGE DE CONTACT",
-      "jdMatch": "CORRESPONDANCE FP",
-      "interviewPrep": "PRÉPARATION ENTRETIEN",
-      "atsCheck": "VÉRIF. ATS",
+      "coverLetter": "Lettre de motivation",
+      "outreach": "Message de contact",
+      "jdMatch": "Correspondance FP",
+      "interviewPrep": "Préparation entretien",
+      "atsCheck": "Vérif. ATS",
       "writing": "Rédaction"
     },
     "pageSize": {
@@ -262,7 +244,9 @@
       "coverLetterFooter": "Conseil : personnalisez d'abord pour de meilleurs résultats.",
       "outreachFooter": "Conseil : restez bref et personnalisé.",
       "interviewPrepDescription": "Générez une préparation à l'entretien spécifique au poste, basée sur votre CV personnalisé et la fiche de poste.",
-      "interviewPrepFooter": "Conseil : utilisez cette fonction après la personnalisation pour préparer des réponses sincères et fondées sur votre CV."
+      "interviewPrepFooter": "Conseil : utilisez cette fonction après la personnalisation pour préparer des réponses sincères et fondées sur votre CV.",
+      "agentTitle": "{title} : pas encore rédigé",
+      "agentDescription": "Ceci est rédigé avec la candidature. Ouvrez la page de la candidature pour le faire rédiger."
     },
     "regenerateDialog": {
       "title": "Régénérer {title} ?",
@@ -353,7 +337,7 @@
         "description": "Note le CV enregistré par rapport à cette fiche de poste. L'onglet VÉRIF. ATS teste la lecture du PDF lui-même.",
         "loading": "Chargement du score ATS…",
         "notCalculated": "Le score ATS de ce CV n'a pas encore été calculé.",
-        "noKeywords": "Cette offre n'a pas de mots-clés enregistrés : il n'y a rien à évaluer. Adaptez à nouveau le CV avec un fournisseur d'IA configuré, ou demandez à votre agent de code d'exécuter set_job_keywords pour cette offre.",
+        "noKeywords": "Cette offre n'a pas de mots-clés enregistrés : il n'y a rien à évaluer. Ils sont lus dans l'offre quand la candidature est préparée : ouvrez la candidature et lancez-la là, ou adaptez à nouveau le CV avec votre propre modèle d'IA.",
         "loadFailed": "Impossible de charger le score ATS enregistré. Essayez Recalculer ou rechargez la page.",
         "lastCalculated": "Dernier calcul : {date}",
         "recalculate": "Recalculer",
@@ -434,7 +418,7 @@
           "website": "Site web"
         },
         "placeholders": {
-          "projectName": "Resume Matcher",
+          "projectName": "Resume Story",
           "role": "Créateur",
           "years": "Mars 2023",
           "github": "github.com/utilisateur/projet",
@@ -444,20 +428,20 @@
       }
     },
     "formatting": {
-      "panelTitle": "Modèle et mise en forme",
-      "template": "Modèle",
+      "panelTitle": "Mise en page et format",
+      "template": "Mises en page",
       "templates": {
         "swissSingle": {
           "name": "Une colonne",
-          "description": "Mise en page traditionnelle pleine largeur avec densité de contenu maximale"
+          "description": "Une colonne. Les logiciels qui trient les CV la lisent dans l'ordre, de haut en bas."
         },
         "swissTwoColumn": {
           "name": "Deux colonnes",
-          "description": "Colonne principale centrée sur l'expérience avec barre latérale pour les compétences"
+          "description": "Deux colonnes : compétences et formation dans une barre latérale. Les logiciels de tri peuvent lire deux colonnes dans le désordre."
         },
         "modern": {
           "name": "Moderne",
-          "description": "Accents colorés avec couleurs de thème personnalisables"
+          "description": "Une colonne, avec les titres de section en bleu."
         },
         "modernTwoColumn": {
           "name": "Moderne deux colonnes",
@@ -465,7 +449,7 @@
         },
         "latex": {
           "name": "LaTeX",
-          "description": "Mise en page académique classique serif avec en-têtes de section soulignés"
+          "description": "Une colonne dans le style typographique courant en ingénierie et en recherche."
         },
         "clean": {
           "name": "Épuré",
@@ -487,13 +471,6 @@
           "name": "Deedy",
           "description": "Mise en page deux colonnes avec nom en trait fin, colonne gauche étroite et titres gris clair"
         }
-      },
-      "accentColor": "Couleur d'accentuation",
-      "accentColors": {
-        "blue": "Bleu",
-        "green": "Vert",
-        "orange": "Orange",
-        "red": "Rouge"
       },
       "pageSize": "Format de page",
       "margins": "Marges (mm)",
@@ -520,17 +497,26 @@
       "options": "Options",
       "compactMode": "Mode compact",
       "contactIcons": "Icônes de contact",
-      "effectiveOutput": "Sortie effective",
-      "effectiveMargins": "Marges (mm) : H{top} B{bottom} G{left} D{right}",
-      "effectiveSectionGap": "Espacement des sections",
-      "effectiveItemGap": "Espacement des éléments",
-      "effectiveLineHeight": "Interligne",
-      "effectiveBaseFont": "Police de base",
-      "effectiveHeaderScale": "Échelle des en-têtes",
-      "effectiveHeaderFont": "Police des en-têtes",
-      "effectiveBodyFont": "Police du corps",
-      "compactHint": "Le mode compact resserre l'espacement et l'interligne. Les marges et la taille de police de base restent littérales.",
-      "resetDefaults": "Rétablir les valeurs par défaut"
+      "resetDefaults": "Rétablir les valeurs par défaut",
+      "fineTune": "Affiner le format",
+      "layout": {
+        "bestFit": "La plus adaptée",
+        "bestFitFor": "La plus adaptée pour : {country}",
+        "countryFacts": "Papier {paper}, {pages} pages au plus.",
+        "pageLimit": "{pages} pages au plus.",
+        "photo": {
+          "leave_out": "Pas de photo.",
+          "optional": "La photo y est facultative.",
+          "expected": "Une photo y est attendue, et ces mises en page n'ont pas de place pour elle."
+        },
+        "inUse": "Utilisée",
+        "use": "Utiliser cette mise en page",
+        "retired": "{name} n'est plus proposée. Votre CV la garde tant que vous n'en choisissez pas une autre.",
+        "overLimit": "Avec cette mise en page, le CV fait {pages} pages. Un CV pour un poste en fait {max} au plus.",
+        "fit": "Ajuster à {max} pages",
+        "fitted": "Espacement resserré pour tenir en {max} pages.",
+        "cannotFit": "Il ne tient pas en {max} pages, même avec l'espacement le plus serré. Retirez quelque chose : masquez une section ou supprimez une puce."
+      }
     },
     "personalInfoForm": {
       "placeholders": {
@@ -594,8 +580,8 @@
         }
       },
       "templateLabel": "Modèle : {template}",
-      "runButton": "VÉRIFIER",
-      "rerunButton": "REVÉRIFIER",
+      "runButton": "Vérifier",
+      "rerunButton": "Revérifier",
       "running": "VÉRIFICATION...",
       "emptyState": "Lancez une vérification pour voir comment un ATS lit ce CV avec le modèle actuel.",
       "saveFirst": "Enregistrez d'abord le CV pour lancer une vérification.",
@@ -713,7 +699,8 @@
       "applyNote": "Les changements appliqués vont dans l'éditeur et s'enregistrent comme toute modification.",
       "discard": "Ignorer",
       "applyChanges": "Appliquer les changements",
-      "checkError": "Impossible de noter la rédaction."
+      "checkError": "Impossible de noter la rédaction.",
+      "agentDescription": "Ceci évalue la rédaction du CV tel qu'il est maintenant. Votre agent fait deux passes de rédaction sur chaque CV qu'il écrit : il n'y a donc rien à lancer d'ici."
     }
   },
   "enrichment": {
@@ -812,7 +799,7 @@
     },
     "analyzeJob": "Analyser le poste",
     "generateTailored": "Générer le CV personnalisé",
-    "setupRequiredTitle": "[ CONFIGURATION REQUISE ]",
+    "setupRequiredTitle": "Configuration requise",
     "noApiKeyMessage": "> Aucune clé API configurée. La personnalisation du CV nécessite un fournisseur LLM.",
     "configureApiKey": "Configurer la clé API",
     "configureApiKeyFirst": "Configurez d'abord la clé API",
@@ -820,7 +807,7 @@
     "matchScore": "Score de correspondance",
     "suggestions": "Suggestions",
     "keywords": "Mots-clés à inclure",
-    "footerTagline": "MOTEUR D'OPTIMISATION PROPULSÉ PAR L'IA",
+    "footerTagline": "Moteur d'optimisation propulsé par l'IA",
     "diffModal": {
       "title": "Vérifier les résultats de la personnalisation IA",
       "subtitle": "Veuillez examiner attentivement les modifications pour vous assurer qu'aucune information erronée n'a été ajoutée",
@@ -963,11 +950,35 @@
       "error": "Impossible d'appliquer les mots-clés. Veuillez réessayer.",
       "scoreChange": "Score ATS {before} → {after}",
       "limitReached": "Vous pouvez ajouter jusqu'à {max} mots-clés à un CV."
+    },
+    "countryLabel": "Pays où vous postulez",
+    "countryPlaceholder": "Allemagne",
+    "countryHint": "Détermine la longueur, le format de papier et les données personnelles du CV, ainsi que les réponses sur le salaire et le droit au travail.",
+    "countryGuide": {
+      "title": "Ce qu'attendent les recruteurs en {country}",
+      "document": "Document",
+      "length": "Longueur",
+      "lengthValue": "Jusqu'à {pages} pages, {paper}",
+      "photo": "Photo",
+      "photoValues": {
+        "leave_out": "À ne pas mettre",
+        "optional": "Facultative",
+        "expected": "Attendue"
+      },
+      "personal": "Données personnelles",
+      "language": "Langue",
+      "salary": "Salaire",
+      "workAuthorization": "Droit au travail",
+      "paper": {
+        "A4": "A4",
+        "LETTER": "Letter (États-Unis)"
+      },
+      "unknown": "Aucune convention enregistrée pour ce pays. Votre agent applique des valeurs sûres : A4, deux pages, sans photo."
     }
   },
   "settings": {
     "title": "Paramètres",
-    "subtitle": "Configurez vos préférences",
+    "subtitle": "Votre langue, qui fait le travail d'IA, et vos données.",
     "aiProvider": "Fournisseur d'IA",
     "aiProviderDescription": "Sélectionnez votre fournisseur d'IA préféré pour l'analyse de CV",
     "apiKey": "Clé API",
@@ -988,12 +999,12 @@
     "lightMode": "Clair",
     "darkMode": "Sombre",
     "systemMode": "Système",
-    "dangerZone": "Zone dangereuse",
+    "dangerZone": "Supprimer des données",
     "clearApiKeys": "Effacer les clés API",
-    "clearApiKeysDescription": "Supprime toutes les clés API enregistrées de la configuration. Cette action est irréversible.",
+    "clearApiKeysDescription": "Supprime toutes les clés API enregistrées. Cette action est irréversible.",
     "resetDatabase": "Réinitialiser la base de données",
-    "resetDatabaseDescription": "Supprime TOUTES les données, y compris les CV, les postes et le contenu généré. Cette action est irréversible.",
-    "llmConfigurationTitle": "Configuration LLM",
+    "resetDatabaseDescription": "Supprime tout : votre CV principal, vos candidatures, vos CV et vos réponses. Cette action est irréversible.",
+    "llmConfigurationTitle": "Qui fait le travail d'IA",
     "providerLabel": "Fournisseur",
     "statusCards": {
       "llm": "LLM",
@@ -1019,7 +1030,7 @@
       "updateError": "Impossible de mettre à jour la clé API"
     },
     "setupRequired": {
-      "title": "[ CONFIGURATION REQUISE ]",
+      "title": "Configuration requise",
       "description": "> Aucune clé API configurée. Ajoutez votre clé API de fournisseur LLM ci-dessous pour activer la personnalisation du CV."
     },
     "systemStatus": {
@@ -1042,14 +1053,13 @@
       "claudeCliName": "Abonnement Claude (via Claude Code)",
       "claudeCliShortName": "Forfait Claude",
       "claudeCliWarningTitle": "À vos risques",
-      "claudeCliWarning": "Anthropic n'autorise pas les applications tierces à faire passer des requêtes par les forfaits Claude Free, Pro ou Max, et cette option pourrait en relever. Anthropic peut faire respecter cette règle sans préavis ; pour un accès garanti, utilisez une clé API Anthropic. Resume Matcher ne voit ni ne stocke jamais vos identifiants Claude : il exécute votre propre CLI Claude Code, à laquelle vous vous connectez vous-même avec `claude auth login`. Les requêtes comptent dans les limites d'utilisation de votre forfait Claude, et Anthropic peut les imputer à des crédits d'utilisation à la place.",
+      "claudeCliWarning": "Anthropic n'autorise pas les applications tierces à faire passer des requêtes par les forfaits Claude Free, Pro ou Max, et cette option pourrait en relever. Anthropic peut faire respecter cette règle sans préavis ; pour un accès garanti, utilisez une clé API Anthropic. Resume Story ne voit ni ne stocke jamais vos identifiants Claude : il exécute votre propre CLI Claude Code, à laquelle vous vous connectez vous-même avec `claude auth login`. Les requêtes comptent dans les limites d'utilisation de votre forfait Claude, et Anthropic peut les imputer à des crédits d'utilisation à la place.",
       "communityBuilt": "Fonctionnalité créée par la communauté.",
       "chatgptName": "Forfait ChatGPT (Se connecter avec ChatGPT)",
       "agentShortName": "Agent de code",
       "agentName": "Votre agent de code (Claude Code, Codex, Cursor ou Copilot)",
       "agentNoteTitle": "Aucune clé d'API nécessaire",
-      "agentNote": "Votre agent de code fait le travail d'IA : il lit votre CV et les offres d'emploi, rédige les versions adaptées et les enregistre ici avec la commande resume-matcher. L'application ne fait aucun appel d'IA elle-même, donc ses boutons d'IA vous donnent un prompt à coller dans votre agent.",
-      "agentGuideLink": "Guide de configuration de l'agent",
+      "agentNote": "Votre agent de code fait le travail d'IA. L'application lui transmet ce que vous importez et enregistrez, comme votre CV principal ou une offre d'emploi, et il écrit le résultat ici. L'application ne fait aucun appel d'IA elle-même.",
       "chatgptShortName": "Forfait ChatGPT",
       "chatgptWarningTitle": "Aperçu",
       "chatgptWarning": "Utilise Sign in with ChatGPT, la connexion officielle d'OpenAI pour les applications open source, qui est en aperçu et peut changer. Elle fonctionne avec ChatGPT Plus et Pro. Les requêtes partent de votre machine directement vers l'API d'OpenAI, et les jetons de connexion restent chiffrés sur cette machine. L'utilisation est décomptée des limites de votre forfait ChatGPT : avec Plus, la limite de cinq heures est partagée avec vos autres applications qui utilisent votre forfait ; Pro n'a pas de limite de cinq heures. Pour un accès garanti, utilisez une clé API OpenAI.",
@@ -1061,7 +1071,7 @@
       "apiKeyPlaceholder": "sk-...",
       "apiKeyNotRequiredPlaceholder": "Non requise pour les modèles locaux",
       "apiKeyOptionalPlaceholder": "Laissez vide si votre serveur n'a pas d'authentification",
-      "leaveBlankToKeepExistingKey": "LAISSER VIDE POUR CONSERVER LA CLÉ EXISTANTE",
+      "leaveBlankToKeepExistingKey": "Laisser vide pour conserver la clé existante",
       "baseUrlLabel": "URL de base (optionnelle)",
       "baseUrlPlaceholder": "ex. https://api.openai.com/v1",
       "baseUrlDescription": "Remplacez l'URL de base de l'API pour utiliser un proxy/agrégateur. Laissez vide pour utiliser la valeur par défaut du fournisseur.",
@@ -1079,13 +1089,13 @@
       "reasoningEffortDescription": "Affecte uniquement les modèles capables de raisonnement (famille gpt-5, Claude 3.7+, DeepSeek R1, OpenAI o1/o3). Les fournisseurs non compatibles ignorent automatiquement cette valeur.",
       "testConnection": "Tester la connexion",
       "errorPrefix": "ERREUR : {error}",
-      "connectionSuccessful": "CONNEXION RÉUSSIE",
-      "connectionFailed": "ÉCHEC DE LA CONNEXION",
+      "connectionSuccessful": "Connexion réussie",
+      "connectionFailed": "Échec de la connexion",
       "connectionDetails": "Fournisseur : {provider} | Modèle : {model}",
-      "testPromptLabel": "INVITE DE TEST",
-      "modelOutputLabel": "SORTIE DU MODÈLE",
-      "reasoningContentLabel": "RAISONNEMENT DU MODÈLE",
-      "errorDetailLabel": "DÉTAIL DE L'ERREUR",
+      "testPromptLabel": "Invite de test",
+      "modelOutputLabel": "Sortie du modèle",
+      "reasoningContentLabel": "Raisonnement du modèle",
+      "errorDetailLabel": "Détail de l'erreur",
       "healthErrors": {
         "api_key_missing": "Clé API non configurée. Veuillez ajouter une clé dans les paramètres.",
         "health_check_failed": "Échec de la vérification de l'état.",
@@ -1101,7 +1111,8 @@
       },
       "healthWarnings": {
         "empty_content": "Le LLM a retourné un contenu vide lors de la vérification de l'état."
-      }
+      },
+      "useOwnModel": "Utiliser plutôt un modèle avec une clé API"
     },
     "chatgpt": {
       "continue": "Continuer avec ChatGPT",
@@ -1111,12 +1122,12 @@
       "disconnect": "Déconnecter",
       "manageUsage": "Gérer l'utilisation",
       "disconnected": "Déconnecté de ChatGPT.",
-      "revocationUnconfirmed": "Déconnecté sur cette machine, mais OpenAI n'a pas confirmé la fin de la session. Vous pouvez aussi déconnecter Resume Matcher dans les paramètres de ChatGPT.",
+      "revocationUnconfirmed": "Déconnecté sur cette machine, mais OpenAI n'a pas confirmé la fin de la session. Vous pouvez aussi déconnecter Resume Story dans les paramètres de ChatGPT.",
       "returnConnected": "Connecté à votre forfait ChatGPT. Choisissez un modèle, puis enregistrez.",
       "returnCancelled": "La connexion avec ChatGPT a été annulée.",
       "returnError": "La connexion avec ChatGPT n'a pas abouti. Réessayez.",
       "planDeclined": "L'utilisation du forfait ChatGPT n'a pas été autorisée. Continuez à nouveau avec ChatGPT et autorisez-la, ou utilisez une clé API OpenAI.",
-      "sameMachineOnly": "Connectez-vous depuis un navigateur sur la machine qui exécute Resume Matcher.",
+      "sameMachineOnly": "Connectez-vous depuis un navigateur sur la machine qui exécute Resume Story.",
       "signInFailed": "Impossible de lancer la connexion avec ChatGPT. Réessayez.",
       "disconnectFailed": "Impossible de déconnecter ChatGPT. Réessayez.",
       "statusFailed": "Impossible de vérifier la connexion à ChatGPT.",
@@ -1127,7 +1138,7 @@
     "subscriptionRisk": {
       "claudeCli": {
         "title": "Utiliser votre forfait Claude ici ?",
-        "risk": "Anthropic n'autorise pas les applications tierces à faire passer des requêtes par les forfaits Claude Free, Pro ou Max. Resume Matcher exécute votre propre CLI Claude Code et ne voit jamais vos identifiants, mais Anthropic peut quand même considérer cela comme un usage tiers et agir sur votre compte sans préavis.",
+        "risk": "Anthropic n'autorise pas les applications tierces à faire passer des requêtes par les forfaits Claude Free, Pro ou Max. Resume Story exécute votre propre CLI Claude Code et ne voit jamais vos identifiants, mais Anthropic peut quand même considérer cela comme un usage tiers et agir sur votre compte sans préavis.",
         "usage": "Les requêtes comptent dans les limites d'utilisation de votre forfait Claude. Cette option est créée par la communauté et peut cesser de fonctionner si Anthropic modifie Claude Code ou sa politique."
       },
       "chatgpt": {
@@ -1136,8 +1147,7 @@
         "usage": "Les requêtes comptent dans les limites d'utilisation de votre forfait ChatGPT, partagées avec les autres applications qui utilisent votre forfait. Cette option est créée par la communauté."
       },
       "mcpTitle": "Recommandé : laissez votre agent de code faire le travail",
-      "mcpBody": "Vous utilisez déjà Claude Code, Codex, Cursor ou Copilot ? Choisissez plutôt Agent de code. Votre agent fait le travail d'IA dans sa propre application, et Resume Matcher enregistre, vérifie et met en page le résultat. Aucune clé d'API nécessaire.",
-      "mcpLink": "Guide de configuration de l'agent",
+      "mcpBody": "Vous utilisez déjà Claude Code, Codex, Cursor ou Copilot ? Choisissez plutôt Agent de code. Votre agent fait le travail d'IA dans sa propre application, et Resume Story enregistre, vérifie et met en page le résultat. Aucune clé d'API nécessaire.",
       "alternative": "Vous préférez un accès garanti ? Revenez en arrière et utilisez une clé API ou un modèle local comme Ollama.",
       "back": "Non, revenir",
       "accept": "Oui, j'accepte le risque"
@@ -1170,9 +1180,9 @@
     "footer": {
       "status": {
         "checking": "Vérification...",
-        "ready": "STATUT : PRÊT",
-        "setupRequired": "STATUT : CONFIGURATION REQUISE",
-        "offline": "STATUT : HORS LIGNE"
+        "ready": "Statut : prêt",
+        "setupRequired": "Statut : configuration requise",
+        "offline": "Statut : hors ligne"
       }
     },
     "errors": {
@@ -1234,7 +1244,8 @@
     "pageCountPlural": "{count} pages",
     "pageOfTotal": "Page {page} sur {total}",
     "zoomIn": "Zoom avant",
-    "zoomOut": "Zoom arrière"
+    "zoomOut": "Zoom arrière",
+    "pageCountOver": "{count} pages, limite {max}"
   },
   "resume": {
     "personalInfo": {
@@ -1413,7 +1424,7 @@
       "upload": {
         "kicker": "Fichier existant",
         "title": "Téléverser un CV",
-        "description": "Commencez avec un fichier PDF ou DOCX et laissez Resume Matcher l'analyser dans votre profil principal.",
+        "description": "Commencez avec un fichier PDF ou DOCX et laissez Resume Story l'analyser dans votre profil principal.",
         "action": "Téléverser un CV"
       },
       "wizard": {
@@ -1443,8 +1454,8 @@
       "next": "Faire défiler à droite",
       "hint": "Faites défiler pour voir d'autres étapes"
     },
-    "title": "Suivi des candidatures",
-    "subtitle": "Suivez l'avancement de chaque CV personnalisé dans votre pipeline.",
+    "title": "Tableau",
+    "subtitle": "Où en est chaque candidature. Faites glisser une carte pour la déplacer, ou ouvrez-la et choisissez son étape.",
     "addApplication": "Ajouter une candidature",
     "columns": {
       "saved": "Enregistré",
@@ -1475,13 +1486,13 @@
       "saveNotes": "Enregistrer les notes",
       "resumeUnavailable": "Le CV soumis n'est plus disponible.",
       "loadFailed": "Impossible de charger cette candidature.",
-      "editResume": "Modifier le CV"
+      "editResume": "Modifier le CV",
+      "openApplication": "Ouvrir la candidature"
     },
     "followUp": {
       "due": "À relancer",
       "title": "Relance",
       "description": "Jours depuis la candidature : {days}",
-      "agentHint": "En mode agent, demandez à votre agent de code de rédiger l’e-mail de relance.",
       "draft": "Rédiger un e-mail de relance",
       "drafting": "Rédaction…",
       "failed": "Impossible de rédiger l’e-mail de relance.",
@@ -1592,49 +1603,539 @@
       "clearFailed": "Impossible de vider la file. Veuillez réessayer."
     }
   },
-  "agentPrompt": {
-    "instructions": "Collez ce prompt dans votre agent de code (Claude Code, Codex, Cursor ou Copilot) ouvert dans le dossier Resume Matcher. L'agent fait le travail d'IA et enregistre le résultat ici.",
-    "refresh": "Cette page se met à jour toute seule à mesure que votre agent enregistre son travail.",
-    "copy": "Copier le prompt",
-    "copied": "Copié",
-    "modeTitle": "Le mode agent est activé",
-    "tailorPageMessage": "En mode agent, votre agent de code adapte les CV. Collez l'offre d'emploi ci-dessous, puis copiez le prompt pour votre agent.",
-    "queuePageMessage": "En mode agent, votre agent de code gère les lots. Enregistrez chaque offre d'emploi dans un fichier .md ou .txt du dossier jobs/, puis demandez à votre agent d'adapter votre CV à chaque offre de ce dossier.",
-    "getPrompt": "Obtenir le prompt pour votre agent",
-    "createMaster": {
-      "title": "Créez votre CV principal",
-      "prompt": "Utilise Resume Matcher pour créer mon CV principal à partir de ce fichier : <chemin de votre CV en PDF ou DOCX>. Si je n'ai pas de fichier de CV, pose-moi des questions et crée-le avec moi."
+  "overview": {
+    "title": "Vos candidatures",
+    "subtitle": "Un CV principal en entrée. Pour chaque poste et chaque pays, en sortie : un CV, une lettre de motivation et des réponses aux recruteurs, suivis jusqu'à ce que vous ayez une réponse.",
+    "loadFailed": "Impossible de charger vos candidatures.",
+    "master": {
+      "heading": "1. Votre CV principal",
+      "description": "Tout ce qui vous concerne, au même endroit : chaque poste, chaque chiffre, chaque histoire. Il n'est jamais envoyé à personne. Un CV en est tiré pour chaque offre.",
+      "fallbackTitle": "CV principal",
+      "open": "Voir",
+      "emptyTitle": "Importez votre CV principal",
+      "emptyDescription": "Le récit le plus complet de votre carrière, en PDF, DOCX, Markdown ou texte. Il peut être long : il est pour vous, pas pour un recruteur.",
+      "notRead": "Importé, pas encore lu"
     },
-    "tailor": {
-      "title": "Adaptez votre CV",
-      "prompt": "Utilise Resume Matcher pour adapter mon CV principal à cette offre :\n\n<collez ici l'offre d'emploi>",
-      "promptWithJob": "Utilise Resume Matcher pour adapter le CV {resumeId} à cette offre :\n\n{job}",
-      "note": "Plusieurs offres ? Enregistrez chacune dans un fichier .md ou .txt du dossier jobs/ et demandez à votre agent d'adapter votre CV à chaque offre de ce dossier. Chaque CV apparaît dans le tableau de bord."
+    "apply": {
+      "heading": "2. Nouvelle candidature",
+      "description": "Collez une offre d'emploi ou son lien, dans n'importe quelle langue, et choisissez le pays où vous postulez.",
+      "action": "Nouvelle candidature",
+      "needsMaster": "Ajoutez d'abord votre CV principal.",
+      "needsBase": "Votre CV principal est importé. Avant la première candidature, votre agent le lit une fois : utilisez le bouton de l'étape 1."
     },
-    "enhance": {
-      "title": "Améliorez votre CV",
-      "prompt": "Utilise Resume Matcher pour améliorer les puces du CV {resumeId}. Interroge-moi sur les résultats, chiffres et outils que j'ai omis, puis mets à jour le CV avec mes réponses. N'ajoute rien que je ne t'aie pas dit."
+    "applications": {
+      "heading": "3. Vos candidatures",
+      "emptyTitle": "Aucune candidature pour l'instant",
+      "emptyDescription": "Chaque poste ajouté apparaît ici avec son étape, son CV et ses réponses.",
+      "untitled": "CV adapté",
+      "score": "Mots-clés {score} %",
+      "resume": "CV",
+      "answersCount": "Réponses : {ready} sur {total} prêtes",
+      "answersNone": "Réponses : aucune pour l'instant",
+      "waiting": "{count} en attente de vous",
+      "open": "Ouvrir",
+      "noResume": "Pas encore de CV"
     },
-    "regenerate": {
-      "title": "Réécrire avec votre agent",
-      "prompt": "Utilise Resume Matcher pour réécrire <quelle expérience, quels projets ou quelles compétences> dans le CV {resumeId} : <ce qu'il faut améliorer>. Garde tous les faits exacts et montre-moi les changements avant de les enregistrer."
+    "faq": {
+      "heading": "Réponses aux recruteurs",
+      "description": "Ce qu'un recruteur demande lors d'un appel : parlez-moi de vous, pourquoi partez-vous, que cherchez-vous ensuite. Répondez une fois et chaque candidature le réutilise.",
+      "open": "Ouvrir les réponses"
+    }
+  },
+  "answers": {
+    "title": "Réponses aux recruteurs",
+    "subtitle": "Ce qu'un recruteur demande lors d'un appel, quel que soit le poste. Répondez une fois et chaque candidature le réutilise.",
+    "applicationTitle": "Réponses de la candidature",
+    "applicationSubtitle": "Écrites pour cette offre et ce pays",
+    "loadFailed": "Impossible de charger les réponses.",
+    "saveFailed": "Impossible d'enregistrer la réponse. Réessayez.",
+    "deleteFailed": "Impossible de supprimer la question. Réessayez.",
+    "addFailed": "Impossible d'ajouter la question. Réessayez.",
+    "status": {
+      "ready": "Prête",
+      "draft": "Brouillon à vérifier",
+      "needs_input": "En attente de vous"
     },
-    "coverLetter": {
-      "title": "Rédiger une lettre de motivation",
-      "prompt": "Utilise Resume Matcher pour rédiger une lettre de motivation pour le CV {resumeId}, pour l'offre à laquelle il est adapté, et enregistre-la dans ce CV."
+    "counts": {
+      "ready": "{count} prêtes",
+      "draft": "{count} à vérifier",
+      "needs_input": "{count} en attente de vous"
     },
-    "outreach": {
-      "title": "Rédiger un message de prise de contact",
-      "prompt": "Utilise Resume Matcher pour rédiger un court message au recruteur de l'offre à laquelle le CV {resumeId} est adapté, et enregistre-le dans ce CV."
+    "answerLabel": "Réponse à : {question}",
+    "placeholder": "Écrivez votre réponse...",
+    "save": "Enregistrer",
+    "confirm": "Marquer comme prête",
+    "copy": "Copier",
+    "copied": "Réponse copiée",
+    "saved": "Réponse enregistrée",
+    "deleted": "Question supprimée",
+    "delete": "Supprimer",
+    "draftHint": "Votre agent l'a écrite comme brouillon. Vérifiez-la, puis marquez-la comme prête.",
+    "addLabel": "Ajouter une question",
+    "addPlaceholder": "Une question qu'un recruteur vous a posée",
+    "add": "Ajouter la question",
+    "emptyTitle": "Aucune réponse pour l'instant",
+    "emptyDescription": "Ajoutez une question ci-dessous.",
+    "openResume": "Ouvrir le CV",
+    "deleteTitle": "Supprimer cette question ?",
+    "deleteDescription": "La question et sa réponse sont supprimées.",
+    "questions": {
+      "salary_expectation": "Quelles sont vos prétentions salariales pour ce poste ?",
+      "work_authorization": "Avez-vous le droit de travailler dans le pays de ce poste, ou avez-vous besoin d'un visa parrainé ?",
+      "reason_for_leaving": "Pourquoi souhaitez-vous quitter votre poste actuel ?",
+      "management_experience": "Décrivez brièvement votre expérience de management.",
+      "about_yourself": "Parlez-moi de vous.",
+      "next_role": "Que recherchez-vous dans votre prochain poste ?",
+      "biggest_achievement": "De quelle réalisation êtes-vous le plus fier ?",
+      "setback": "Racontez-moi une fois où quelque chose s'est mal passé, et ce que vous avez fait.",
+      "questions_for_us": "Quelles questions avez-vous pour nous ?",
+      "why_role": "Pourquoi voulez-vous ce poste, dans cette entreprise ?",
+      "strengths": "Quels sont vos principaux points forts ?",
+      "why_fit": "Pourquoi correspondez-vous bien à ce poste ?",
+      "why_country": "Pourquoi voulez-vous vous installer dans le pays de ce poste ?"
     },
-    "interviewPrep": {
-      "title": "Préparer l'entretien",
-      "prompt": "Utilise Resume Matcher pour lire le CV {resumeId} et l'offre à laquelle il est adapté, puis aide-moi à préparer l'entretien : questions probables, exemples à raconter et questions à leur poser.",
-      "note": "Votre agent répond dans sa propre conversation. En mode agent, la préparation à l'entretien n'est pas enregistrée dans le CV."
+    "elsewhere": "Le salaire et le droit de travailler dépendent du poste : on y répond dans chaque candidature. Votre préavis, votre rémunération actuelle, la mobilité, le mode de travail et les langues font partie de votre CV principal.",
+    "elsewhereLink": "Ouvrir votre CV principal",
+    "fromMaster": "Issu de votre CV principal",
+    "fromMasterHint": "Repris de votre CV principal. Modifiez-le là-bas pour le changer partout, ou écrivez ici pour répondre autrement pour ce poste.",
+    "aboutYou": {
+      "title": "À propos de vous, d'après votre CV principal",
+      "description": "Un recruteur pose aussi ces questions. Les réponses sont les mêmes pour tous les postes : elles sont dans votre CV principal et ne sont pas redemandées ici.",
+      "missing": "Pas encore de réponse",
+      "edit": "Répondre dans votre CV principal"
     },
-    "improveWriting": {
-      "title": "Améliorer la rédaction",
-      "prompt": "Utilise Resume Matcher pour améliorer la rédaction du CV {resumeId} : fais deux tours de rédaction (relis chaque ligne selon la grille, réécris les plus faibles en gardant chaque fait, vérifie), puis enregistre."
+    "fill": "Remplir les réponses",
+    "fillRunning": "Rédaction en cours"
+  },
+  "sections": {
+    "label": "Sections",
+    "applications": "Candidatures",
+    "board": "Tableau",
+    "career": "CV principal",
+    "answers": "Réponses",
+    "settings": "Paramètres"
+  },
+  "activity": {
+    "title": "Activité",
+    "label": "Collez leur réponse ou écrivez une note",
+    "hint": "Collez l'e-mail tel qu'il est arrivé, dans n'importe quelle langue. Un refus, une invitation à un entretien, une proposition d'embauche ou une question du recruteur fait passer cette candidature à la bonne étape.",
+    "placeholder": "Collez le message ici…",
+    "add": "Ajouter",
+    "addNote": "Enregistrer comme simple note",
+    "failed": "Impossible d'enregistrer. Réessayez.",
+    "moved": "Déplacée vers {status}",
+    "undone": "Remise dans {status}",
+    "undo": "Annuler",
+    "suggested": "Sa place est peut-être dans {status}",
+    "moveThere": "Déplacer vers {status}",
+    "saved": "Enregistré dans la liste d'activité.",
+    "empty": "Rien pour l'instant. Les réponses, les notes et les déplacements s'affichent ici.",
+    "movedFromTo": "Déplacée de {from} vers {to}",
+    "reply": "Réponse",
+    "note": "Note",
+    "delete": "Supprimer cette entrée",
+    "signals": {
+      "rejection": "Réponse : refus",
+      "offer": "Réponse : proposition d'embauche",
+      "interview": "Réponse : invitation à un entretien",
+      "response": "Réponse : question du recruteur",
+      "received": "Réponse : candidature reçue"
+    }
+  },
+  "fit": {
+    "title": "Votre adéquation avec ce poste",
+    "gapQuestion": "Votre expérience avec {keyword}",
+    "kinds": {
+      "required": "Requis",
+      "preferred": "Souhaité"
+    },
+    "onFile": "Au dossier",
+    "haveThis": "Je l'ai",
+    "describeLabel": "Qu'avez-vous fait avec {keyword} ?",
+    "describePlaceholder": "Où, pendant combien de temps, et avec quel résultat. Vos propres mots sont les meilleurs.",
+    "saveFailed": "Impossible d'enregistrer. Réessayez.",
+    "save": "Ajouter à mon CV principal",
+    "bands": {
+      "strong": "Forte correspondance",
+      "good": "Mérite une candidature",
+      "stretch": "Ambitieux"
+    },
+    "covered": "Votre CV principal montre {covered} des {total} éléments demandés par cette offre.",
+    "requiredCovered": "Il couvre {percent} % des éléments requis.",
+    "advice": {
+      "strong": "Votre CV parle déjà le langage de cette offre. Vérifiez les quelques lacunes, puis préparez la candidature.",
+      "good": "Vous couvrez l'essentiel. Regardez les lacunes : ajoutez ce que vous avez réellement, et postulez en sachant que le reste manque.",
+      "stretch": "L'offre demande beaucoup de choses que votre CV ne montre pas. Ajoutez ce que vous avez omis, ou décidez si cette offre mérite votre temps."
+    },
+    "strongTitle": "Points forts ({count})",
+    "strongEmpty": "Rien dans votre CV ne correspond encore aux exigences de cette offre.",
+    "gapsTitle": "Lacunes ({count})",
+    "gapsEmpty": "Aucune lacune. Votre CV montre tout ce que demande l'offre.",
+    "gapsHint": "Si vous en avez une, dites-le. Elle est ajoutée à votre CV principal. Une lacune que vous laissez telle quelle n'est jamais revendiquée.",
+    "addedNote": "Ajouté à votre CV principal : {count}. Votre agent les utilise pour préparer cette candidature.",
+    "emptyTitle": "Cette offre n'a pas encore été lue",
+    "emptyAgent": "Votre agent lit ce que demande l'offre et évalue chaque exigence en regard de votre CV principal. La correspondance, ce que vous montrez et les lacunes s'affichent ici dès qu'il l'a fait.",
+    "emptyModel": "L'application extrait ce que demande l'offre et le compare à votre CV principal. Vous voyez la correspondance, les points forts et les lacunes avant que quoi que ce soit ne soit rédigé.",
+    "showAll": "Tout afficher ({count})",
+    "partlyCovered": "Il en montre {count} de plus en partie.",
+    "partlyTitle": "En partie ({count})",
+    "judgedNote": "Votre agent a lu chaque exigence en regard de votre CV principal. La ligne entre guillemets sous chacune vient de votre CV.",
+    "wordMatchNote": "Ceci est une correspondance de mots : elle ne trouve que les mots exacts de l'offre dans votre CV, et reste donc basse quand votre CV dit la même chose autrement.",
+    "judgingTitle": "Votre agent compare cette offre à votre CV principal",
+    "gapsOnlyPartly": "Rien ne manque complètement. Regardez ce que votre CV ne montre qu'en partie."
+  },
+  "rejection": {
+    "title": "Ce que ce refus vous apprend",
+    "stageLabel": "Où cela s'est-il arrêté ?",
+    "stages": {
+      "resume": "Sur le CV",
+      "screen": "Après le premier contact",
+      "interview": "Après un entretien",
+      "offer": "À la proposition d'embauche"
+    },
+    "stageHints": {
+      "resume": "Personne n'a répondu. La décision a été prise sur la seule base de vos documents.",
+      "screen": "Un recruteur vous a écrit ou appelé, et cela s'est arrêté là.",
+      "interview": "Vous avez parlé à l'équipe, et elle a choisi quelqu'un d'autre.",
+      "offer": "Vous avez atteint la proposition d'embauche, et elle n'a pas abouti."
+    },
+    "guideTitle": "Sur quoi travailler",
+    "guide": {
+      "resume": {
+        "1": "Votre CV ne passe pas. Comparez-le aux lacunes de l'offre sur cette page et comblez celles que vous pouvez combler honnêtement.",
+        "2": "Placez l'intitulé du poste et les principales exigences de l'offre dans votre résumé et vos premières puces, avec les mots mêmes de l'offre.",
+        "3": "Vérifiez les usages du pays : longueur, langue et mise en page. Un CV sur deux colonnes ou trop long peut être écarté avant qu'une personne ne le lise."
+      },
+      "screen": {
+        "1": "Votre CV fonctionne ; c'est au premier échange que cela s'arrête. Vérifiez vos réponses sur le salaire, le préavis et le droit au travail.",
+        "2": "Préparez une présentation d'une minute sur qui vous êtes et pourquoi ce poste, et répétez-la à voix haute.",
+        "3": "Si la rémunération était le problème, donnez une fourchette comme on l'attend dans ce pays, et annoncez-la plus tôt."
+      },
+      "interview": {
+        "1": "Vous étiez tout près. Notez toutes les questions qu'on vous a posées tant que vous vous en souvenez.",
+        "2": "Choisissez les deux réponses les moins réussies et construisez un récit pour chacune : la situation, ce que vous avez fait, ce qui a changé.",
+        "3": "Demandez un retour au recruteur dans un message court et poli. Beaucoup répondent, et une seule ligne sincère vaut beaucoup."
+      },
+      "offer": {
+        "1": "Vous étiez leur choix. Notez ce qui a fait échouer l'accord : rémunération, date de début, lieu ou périmètre du poste.",
+        "2": "Fixez vos limites avant la prochaine négociation d'embauche : la rémunération minimale, la date de début la plus tardive et ce à quoi vous ne renoncerez pas.",
+        "3": "Entretenez le contact. Une équipe qui vous a voulu une fois a souvent un autre poste à pourvoir."
+      }
+    },
+    "reasonLabel": "Ce qu'ils ont dit",
+    "reasonPlaceholder": "La raison donnée, s'il y en a une.",
+    "lessonsLabel": "Ce que je vais changer",
+    "lessonsHint": "Une ou deux lignes. Elles s'affichent sur votre page d'accueil et sont transmises à votre agent avant la prochaine candidature.",
+    "lessonsPlaceholder": "Par exemple : commencer par le projet de migration ; préparer l'épreuve de conception de systèmes.",
+    "saveFailed": "Impossible d'enregistrer. Réessayez.",
+    "save": "Enregistrer",
+    "saved": "Enregistré.",
+    "review": "Analyser ce refus",
+    "reviewRunning": "Analyse en cours"
+  },
+  "applicationPage": {
+    "notFoundTitle": "Candidature",
+    "stage": "Étape",
+    "appliedOn": "Envoyée le {date}",
+    "openPosting": "Ouvrir l'offre",
+    "refreshFailed": "Impossible d'actualiser cette page. Ce que vous voyez n'est peut-être plus à jour.",
+    "errors": {
+      "analyse": "Impossible de lire l'offre. Réessayez.",
+      "translate": "Impossible de traduire l'offre. Réessayez."
+    },
+    "analyse": "Lire l'offre",
+    "tailorHere": "Créer mon CV",
+    "markApplied": "Je l'ai envoyée",
+    "next": {
+      "label": "Prochaine étape",
+      "prepare": {
+        "title": "Faites préparer cette candidature par votre agent",
+        "description": "Il lit l'offre et montre comment votre CV principal y correspond. Il rédige ensuite un CV pour ce poste et ce pays, une lettre de motivation, les réponses aux recruteurs et une préparation à l'entretien avec ce qu'il peut lire sur l'employeur. Rien n'est envoyé : vous lisez, vous modifiez et vous décidez."
+      },
+      "read": {
+        "title": "Faites lire l'offre",
+        "description": "Elle est traduite en anglais si nécessaire, ses exigences sont extraites, et votre CV principal leur est comparé. Vous décidez ensuite de postuler ou non."
+      },
+      "make": {
+        "title": "Décidez, puis préparez votre candidature",
+        "description": "Regardez d'abord les lacunes ci-dessous et ajoutez l'expérience que vous avez réellement. Demandez ensuite les trois documents : un CV pour ce poste et ce pays, une lettre de motivation et des réponses aux questions du recruteur."
+      },
+      "send": {
+        "title": "Prête à l'envoi",
+        "description": "Vos documents sont rédigés. Envoyez la candidature, puis indiquez-le ici."
+      },
+      "wait": {
+        "title": "En attente d'une réponse",
+        "description": "Quand ils vous répondent, collez le message dans Activité. La candidature passe d'elle-même à la bonne étape."
+      },
+      "reply": {
+        "title": "Ils ont répondu",
+        "description": "Répondez à leurs questions à partir de vos réponses enregistrées, et préparez-vous à un premier appel."
+      },
+      "interview": {
+        "title": "Préparez l'entretien",
+        "description": "Relisez l'offre, puis passez en revue les questions probables et les récits à raconter."
+      },
+      "offer": {
+        "title": "Vous avez une proposition d'embauche",
+        "description": "Vérifiez vos réponses sur le salaire, le préavis et la date de début avant de répondre."
+      }
+    },
+    "prep": {
+      "title": "Préparation à l'entretien",
+      "empty": "Aucune préparation enregistrée pour l'instant.",
+      "questions": "Questions probables",
+      "research": "À propos de l'employeur",
+      "researchNone": "Rien n'a été lu sur l'employeur pour cette préparation.",
+      "fit": "Pourquoi vous correspondez",
+      "practiseHint": "Dites d'abord votre réponse à voix haute. Ouvrez ensuite la question et comparez.",
+      "showAnswer": "Une réponse",
+      "showPoints": "Ce qu'il faut préparer",
+      "remember": "À retenir",
+      "noAnswer": "Votre CV principal n'a encore rien pour celle-ci. Réfléchissez-y avant l'entretien.",
+      "gaps": "Lacunes à préparer",
+      "stories": "Histoires à raconter",
+      "toAsk": "Questions à leur poser",
+      "open": "Lire la préparation",
+      "write": "Préparer l'entretien"
+    },
+    "posting": {
+      "title": "L'offre",
+      "version": "Version",
+      "english": "Anglais",
+      "original": "Original",
+      "originalIn": "Original ({language})",
+      "foreign": "Langue de cette offre : {language}",
+      "foreignHint": "Obtenez une version anglaise à lire avant de décider. L'original reste tel quel.",
+      "translate": "Traduire en anglais",
+      "foreignAgent": "Votre agent rédige une version anglaise quand il lit l'offre. L'original reste tel quel."
+    },
+    "documents": {
+      "title": "Vos documents",
+      "resume": "CV",
+      "coverLetter": "Lettre de motivation",
+      "answers": "Réponses aux recruteurs",
+      "open": "Ouvrir",
+      "notWritten": "Pas encore rédigé",
+      "emptyTitle": "Rien de rédigé pour l'instant",
+      "emptyDescription": "Le CV, la lettre de motivation, les réponses aux recruteurs et la préparation à l'entretien apparaissent ici une fois rédigés pour ce poste.",
+      "prep": "Préparation à l'entretien",
+      "prepSummary": "Questions probables : {questions}. Notes sur l'employeur : {notes}.",
+      "read": "Lire",
+      "write": "La rédiger"
+    }
+  },
+  "apply": {
+    "title": "Nouvelle candidature",
+    "subtitle": "Ajoutez le poste. Il est enregistré dans votre tableau, et vous voyez votre adéquation avant que quoi que ce soit ne soit rédigé.",
+    "subtitleAgent": "Ajoutez le poste. Il est enregistré dans votre tableau et confié à votre agent, qui montre votre adéquation et rédige vos documents.",
+    "linkLabel": "Lien vers l'offre",
+    "linkHint": "Facultatif. L'application lit la page et remplit le texte ci-dessous. Certains sites d'emploi bloquent cette lecture ; dans ce cas, collez le texte.",
+    "linkRead_action": "Lire le lien",
+    "linkReading": "Lecture…",
+    "linkRead": "{count} caractères lus sur la page. Vérifiez le texte ci-dessous.",
+    "linkFailed": "Impossible de lire cette page. Collez plutôt le texte de l'offre.",
+    "postingLabel": "L'offre d'emploi",
+    "postingHint": "Dans n'importe quelle langue. Collez-la en entier, exigences comprises.",
+    "postingPlaceholder": "Collez l'offre d'emploi ici…",
+    "tooLong": "Ce texte dépasse la longueur acceptée ici pour une offre. Retirez les parties qui ne concernent pas le poste.",
+    "roleLabel": "Intitulé du poste",
+    "companyLabel": "Entreprise",
+    "optionalHint": "Laissez ces champs vides et ils seront lus dans l'offre quand c'est possible.",
+    "locationLabel": "Ville",
+    "locationHint": "Ou « Télétravail ».",
+    "saveFailed": "Impossible d'enregistrer le poste. Réessayez.",
+    "save": "Enregistrer le poste",
+    "saveHint": "Rien n'est encore rédigé ni envoyé. Vous décidez après avoir vu votre adéquation.",
+    "saveHintAgent": "L'enregistrement lance votre agent. Aucune session d'agent n'a besoin d'être ouverte. Rien n'est envoyé : vous lisez ce qu'il a rédigé et vous décidez.",
+    "saveAndPrepare": "Enregistrer et préparer",
+    "saveHintQueued": "Le poste est enregistré et attend votre agent. Vous pouvez le lancer depuis la page de la candidature. Rien n'est envoyé."
+  },
+  "career": {
+    "title": "Votre CV principal",
+    "subtitle": "Le registre unique de tout ce qui vous concerne : chaque poste, chiffre, histoire et règle. Il n'est jamais envoyé à personne. Un CV en est tiré pour chaque offre.",
+    "loadFailed": "Impossible de charger votre CV principal.",
+    "saveFailed": "Impossible d'enregistrer. Réessayez.",
+    "questionStatus": {
+      "open": "En attente de vous",
+      "answered": "Ajouté à votre CV principal",
+      "merged": "Ajouté à votre CV principal",
+      "skipped": "Ignorée",
+      "document": "Issu de votre document"
+    },
+    "answerPlaceholder": "Répondez avec vos propres mots. Les chiffres, les noms et les résultats sont les plus utiles.",
+    "saveAnswer": "Enregistrer la réponse",
+    "skip": "Ignorer",
+    "deleteQuestion": "Supprimer cette question",
+    "ownNote": "Un élément à ajouter à mon CV",
+    "kinds": {
+      "resume": "CV",
+      "cover_letter": "Lettre de motivation",
+      "job_description": "Offre d'emploi",
+      "notes": "Notes"
+    },
+    "sources": {
+      "heading": "3. Autres documents",
+      "description": "Anciens CV, lettres de motivation et offres de postes que vous avez occupés ou visez. Votre agent les lit pour trouver ce que votre CV principal ne dit pas.",
+      "kindLabel": "Qu'ajoutez-vous ?",
+      "upload": "Téléverser des fichiers",
+      "uploading": "Lecture des fichiers…",
+      "uploadHint": "PDF, DOCX, TXT ou Markdown. Jusqu'à 10 à la fois, 4 MB chacun.",
+      "added": "Fichiers ajoutés : {count}.",
+      "failedTitle": "Certains fichiers n'ont pas pu être ajoutés",
+      "pasteLabel": "Ou collez du texte",
+      "pastePlaceholder": "Une description de projet, un entretien annuel d'évaluation, une histoire que vous racontez en entretien…",
+      "pasteAdd": "Ajouter le texte",
+      "remove": "Retirer {title}"
+    },
+    "questions": {
+      "heading": "2. Questions en attente",
+      "open": "En attente de vous : {count}",
+      "description": "Votre agent pose peu de questions, jamais plus de cinq à la fois, et seulement sur ce qu'un CV exige et que votre CV principal ne dit pas : un chiffre manquant, la taille d'une équipe, une date. Les questions ouvertes de votre document sont ici aussi. Répondez ici ou dans son chat, ou ignorez-les.",
+      "noAgent": "Les questions ouvertes listées dans votre document sont ici. Ajoutez ci-dessous tout ce qu'il ne dit pas encore.",
+      "ask": "Demander ce qu'il manque à mon CV",
+      "emptyTitle": "Aucune question pour l'instant",
+      "emptyDescription": "Importez d'abord votre CV principal. Les questions viennent de ce qu'il ne dit pas.",
+      "general": "Général",
+      "addsHint": "Chaque réponse enregistrée est écrite dans votre CV principal.",
+      "skipAll": "Ignorer les {count} questions en attente"
+    },
+    "own": {
+      "heading": "Ajoutez un élément vous-même",
+      "description": "Quelque chose que votre CV principal ne dit pas encore. Une exigence manquante ajoutée depuis la page d'une candidature arrive ici aussi.",
+      "topicLabel": "Sujet",
+      "topicPlaceholder": "Par exemple : réponse aux incidents",
+      "factLabel": "Ce que vous avez fait",
+      "factPlaceholder": "Où, pendant combien de temps, et avec quel résultat.",
+      "add": "Ajouter à mon CV principal"
+    },
+    "master": {
+      "heading": "4. Gardez vos CV à jour",
+      "description": "Les CV sont tirés d'une copie structurée de votre CV principal. Après une nouvelle version ou de nouvelles réponses, demandez à votre agent de mettre cette copie à jour.",
+      "waiting": "Nouvelles réponses que vos CV n'utilisent pas encore : {count}",
+      "build": "Mettre à jour depuis mon CV principal"
+    },
+    "document": {
+      "heading": "1. Le document",
+      "upload": "Importer le CV principal",
+      "replace": "Importer une nouvelle version",
+      "uploading": "Lecture du fichier…",
+      "failed": "Impossible de lire ce fichier. Essayez un fichier PDF, DOCX, Markdown ou texte.",
+      "hint": "PDF, DOCX, Markdown ou texte, jusqu'à 4 MB.",
+      "emptyTitle": "Pas encore de CV principal",
+      "emptyDescription": "Importez le récit le plus complet de votre carrière. Un seul long fichier convient : rien ici n'est jamais envoyé.",
+      "noDocumentTitle": "Pas encore de document",
+      "noDocument": "Ce CV principal a été créé dans l'application et n'a pas de document. Importez-en un, ou complétez-le en répondant aux questions ci-dessous.",
+      "meta": "{count} caractères, mis à jour le {date}",
+      "about": "C'est votre dossier complet, pas ce que vous envoyez. Téléchargez-en une copie en PDF, ou en fichier texte que vous pouvez modifier et importer à nouveau. Le CV que vous envoyez vient de chaque candidature, où vous choisissez sa mise en page.",
+      "downloadPdf": "Télécharger le PDF",
+      "downloadText": "Télécharger le fichier texte",
+      "downloadFailed": "Le PDF n'a pas pu être créé. Réessayez, ou téléchargez le fichier texte.",
+      "viewLabel": "Votre CV principal",
+      "uploaded": "CV principal enregistré.",
+      "replaced": "Nouvelle version enregistrée. La précédente est conservée dans Autres documents.",
+      "questionsFound": "Questions ouvertes trouvées dans le document : {count}. Elles sont listées ci-dessous.",
+      "needsBaseTitle": "Pas encore lu pour vos CV",
+      "needsBase": "Les CV sont tirés d'une copie structurée de ce document. Demandez à votre agent de le lire une fois ; ensuite, de nouvelles candidatures pourront commencer.",
+      "needsBaseModel": "L'application n'a pas pu lire ce document pour en faire un CV. Vérifiez votre modèle dans les Paramètres, puis importez-le à nouveau.",
+      "showAll": "Afficher tout le document",
+      "showLess": "Afficher moins",
+      "replacedAgent": "Vos CV utilisent encore la version précédente. Demandez à votre agent de les mettre à jour à partir de celle-ci."
+    },
+    "aboutTopic": "À propos de vous",
+    "about": {
+      "current_compensation": "Quelle est votre rémunération actuelle ?",
+      "notice_period": "Quel est votre préavis, ou quand pouvez-vous commencer ?",
+      "relocation": "Êtes-vous prêt à déménager pour un poste ?",
+      "work_mode": "Préférez-vous le télétravail, l'hybride ou le présentiel ?",
+      "languages": "Quelles langues parlez-vous, et à quel niveau ?"
+    },
+    "questionPurpose": "Pour votre CV : {line}"
+  },
+  "insights": {
+    "heading": "Ce que vos candidatures vous apprennent",
+    "sent": "Envoyées",
+    "replyRate": "Réponse d'une personne",
+    "interviews": "Entretiens",
+    "offers": "Propositions",
+    "focusTitle": "La plupart des refus ({count}) s'arrêtent ici : {stage}",
+    "gapsTitle": "Demandé encore et encore, absent de votre CV",
+    "gapsHint": "Le nombre indique combien de vos offres le demandent. Si vous en avez une, ajoutez-la à votre CV principal.",
+    "waitingTitle": "Pas encore de réponse",
+    "waitingDays": "depuis {days} jours. Une courte relance est légitime.",
+    "lessonsTitle": "Ce que vous avez décidé de changer"
+  },
+  "agentRun": {
+    "running": {
+      "title": "Votre agent lit votre CV principal",
+      "body": "Il lit le document pour en tirer la copie dont vos CV sont extraits, puis demande ce que le document ne dit pas. Cela prend en général une à deux minutes. Vous pouvez continuer : cette page se met à jour toute seule.",
+      "short": "Lecture en cours"
+    },
+    "done": {
+      "title": "Votre agent a lu votre CV principal",
+      "hide": "Masquer"
+    },
+    "failed": {
+      "title": "Votre agent n'a pas pu lire votre CV principal",
+      "retry": "Réessayer"
+    },
+    "notRead": "Les CV sont tirés d'une copie structurée de ce document, et rien ne l'a encore lu.",
+    "start": "Le faire lire par votre agent",
+    "startFailed": "Impossible de lancer ceci. Réessayez dans un instant.",
+    "auto": {
+      "label": "Lancer Claude Code quand aucun agent n'est ouvert",
+      "description": "Si vous importez un CV principal ou enregistrez une offre alors qu'aucune session d'agent n'écoute, l'application lance Claude Code sur cet ordinateur pour faire le travail. Une candidature complète consomme bien plus qu'une lecture de votre CV principal ; combien dépend du modèle et de la longueur des documents. Cela compte dans votre propre utilisation de Claude Code.",
+      "saveFailed": "Ce réglage n'a pas pu être enregistré."
+    },
+    "startApp": "Lancer Claude Code maintenant",
+    "queued": {
+      "title": "En attente de votre agent",
+      "body": "Votre CV principal est dans la file d'attente. Il est lu dès qu'une session d'agent est ouverte dans ce projet avec la skill de cette application chargée. Rien n'est perdu si c'est plus tard.",
+      "pickingUp": "Votre agent s'en charge",
+      "short": "Dans la file"
+    },
+    "ask": {
+      "running": "Votre agent vérifie ce qu'il manque encore à votre CV",
+      "body": "Il lit votre CV principal et vos réponses, et ne demande qu'un fait manquant à une ligne de votre CV. Un CV principal finit par être complet : quand rien ne manque, il le dit et ne demande rien. Cela prend en général une minute.",
+      "done": "Votre agent a vérifié votre CV principal",
+      "failed": "Votre agent n'a pas pu vérifier votre CV principal",
+      "short": "Vérification en cours"
+    },
+    "application": {
+      "running": "Votre agent prépare cette candidature",
+      "body": "Il lit d'abord l'offre, pour que l'adéquation s'affiche vite. Il rédige ensuite le CV, la lettre de motivation, les réponses aux recruteurs et la préparation à l'entretien. Une candidature complète prend du temps, souvent près d'une demi-heure. Vous pouvez quitter cette page : elle se remplit toute seule.",
+      "queued": "Cette offre est dans la file d'attente. Toute la candidature est préparée dès qu'une session d'agent est ouverte dans ce projet avec la skill de cette application chargée. Rien n'est perdu si c'est plus tard.",
+      "done": "Votre agent a préparé cette candidature",
+      "failed": "Votre agent n'a pas pu terminer cette candidature",
+      "start": "La confier à mon agent",
+      "progress": "Fait jusqu'ici",
+      "written": "(fait)",
+      "pending": "(pas encore)",
+      "steps": {
+        "posting": "Offre lue",
+        "fit": "Adéquation évaluée",
+        "resume": "CV",
+        "coverLetter": "Lettre de motivation",
+        "answers": "Réponses aux recruteurs",
+        "prep": "Préparation à l'entretien"
+      },
+      "queuedStart": "Cette offre est enregistrée et en attente. Appuyez sur le bouton et l'application lance Claude Code sur cet ordinateur pour préparer toute la candidature. Aucune session d'agent n'a besoin d'être ouverte."
+    },
+    "answers": {
+      "running": "Votre agent rédige vos réponses",
+      "body": "Il rédige chaque réponse vide à partir de votre CV principal et, pour une candidature, de l'offre aussi. Les réponses déjà là restent telles quelles. Cela prend généralement quelques minutes. Vous pouvez continuer à travailler : cette page se met à jour toute seule.",
+      "queued": "Les réponses sont dans la file d'attente. Elles sont rédigées dès qu'une session d'agent est ouverte dans ce projet avec la skill de cette application chargée. Rien n'est perdu si c'est plus tard.",
+      "queuedStart": "Les réponses attendent. Appuyez sur le bouton et l'application lance Claude Code sur cet ordinateur pour les rédiger. Aucune session d'agent n'a besoin d'être ouverte.",
+      "done": "Votre agent a rédigé vos réponses",
+      "failed": "Votre agent n'a pas pu rédiger vos réponses"
+    },
+    "rejection": {
+      "running": "Votre agent analyse ce refus",
+      "body": "Il lit l'offre, ce que vous avez envoyé et leur réponse, puis enregistre ce qui a le plus probablement décidé et ce qu'il faut changer. Ce que vous avez écrit ici est conservé. Cela prend généralement quelques minutes.",
+      "queued": "L'analyse est dans la file d'attente. Elle est faite dès qu'une session d'agent est ouverte dans ce projet avec la skill de cette application chargée. Rien n'est perdu si c'est plus tard.",
+      "queuedStart": "L'analyse attend. Appuyez sur le bouton et l'application lance Claude Code sur cet ordinateur pour la faire. Aucune session d'agent n'a besoin d'être ouverte.",
+      "done": "Votre agent a analysé ce refus",
+      "failed": "Votre agent n'a pas pu analyser ce refus"
     }
   }
 }

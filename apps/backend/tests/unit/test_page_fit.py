@@ -130,3 +130,85 @@ async def test_measure_wraps_render_failures(monkeypatch: pytest.MonkeyPatch) ->
     )
     with pytest.raises(PageMeasureError):
         await measure_page_count({"summary": "x"}, PageFitSettings())
+
+
+# -- How full the last page is ---------------------------------------------------
+
+
+def _pdf_with_lines(pages: list[list[int]], height: int = 800) -> bytes:
+    """A PDF with one short line of text at each given height above the page's foot."""
+    objs = ["<< /Type /Catalog /Pages 2 0 R >>"]
+    kids = " ".join(f"{4 + 2 * i} 0 R" for i in range(len(pages)))
+    objs.append(f"<< /Type /Pages /Kids [{kids}] /Count {len(pages)} >>")
+    objs.append("<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>")
+    for index, lines in enumerate(pages):
+        stream = "\n".join(
+            f"BT /F1 10 Tf 72 {y} Td (A line of text) Tj ET" for y in lines
+        )
+        objs.append(
+            f"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 600 {height}] "
+            f"/Resources << /Font << /F1 3 0 R >> >> /Contents {5 + 2 * index} 0 R >>"
+        )
+        objs.append(f"<< /Length {len(stream)} >>\nstream\n{stream}\nendstream")
+    out = io.BytesIO(b"%PDF-1.4\n")
+    offsets = []
+    for n, body in enumerate(objs, start=1):
+        offsets.append(out.tell())
+        out.write(f"{n} 0 obj {body} endobj\n".encode())
+    xref = out.tell()
+    out.write(f"xref\n0 {len(objs) + 1}\n0000000000 65535 f \n".encode())
+    for off in offsets:
+        out.write(f"{off:010d} 00000 n \n".encode())
+    out.write(
+        f"trailer << /Size {len(objs) + 1} /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF".encode()
+    )
+    return out.getvalue()
+
+
+def test_the_last_page_says_how_full_it_is() -> None:
+    """Three rounds of cutting were wasted on a page count that never said how far over."""
+    from app.services.page_fit import last_page_fill
+
+    # Text down to the middle of the only page.
+    assert last_page_fill(_pdf_with_lines([[700, 400]])) == pytest.approx(0.5, abs=0.02)
+    # Three pages, and the third holds two lines at its top: a little too long.
+    barely_over = _pdf_with_lines([[700, 20], [700, 20], [770, 750]])
+    assert count_pdf_pages(barely_over) == 3
+    assert last_page_fill(barely_over) == pytest.approx(0.06, abs=0.02)
+    # The same count, a whole page too long.
+    far_over = _pdf_with_lines([[700, 20], [700, 20], [700, 20]])
+    assert last_page_fill(far_over) == pytest.approx(0.98, abs=0.02)
+    assert last_page_fill(far_over) > last_page_fill(barely_over)
+
+
+def test_every_page_says_how_full_it_is() -> None:
+    """A line put back on page one can push an item onto page two: both are reported."""
+    from app.services.page_fit import page_fills
+
+    assert page_fills(_pdf_with_lines([[700, 400], [700, 20], [770]])) == [
+        pytest.approx(0.5, abs=0.02),
+        pytest.approx(0.98, abs=0.02),
+        pytest.approx(0.04, abs=0.02),
+    ]
+    # A blank page between two written ones keeps its place in the list.
+    assert page_fills(_pdf_with_lines([[400], [], [400]]))[1] is None
+    assert page_fills(b"not a pdf") == []
+
+
+def test_the_measure_stays_inside_the_print_margins() -> None:
+    from app.services.page_fit import last_page_fill
+
+    # A running header in the top margin and a footer in the bottom one (10 mm
+    # each, about 28 points) are not the resume's text.
+    page = _pdf_with_lines([[790, 600, 8]])
+    margins = {"top": 10, "bottom": 10}
+    assert last_page_fill(page, margins) == pytest.approx(0.23, abs=0.02)
+    # Without margins the footer would make every page look full.
+    assert last_page_fill(page) > 0.95
+
+
+def test_a_page_that_cannot_be_measured_has_no_fill() -> None:
+    from app.services.page_fit import last_page_fill
+
+    assert last_page_fill(_pdf(2)) is None
+    assert last_page_fill(b"not a pdf") is None

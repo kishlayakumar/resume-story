@@ -1,5 +1,6 @@
-import Hero from '@/components/home/hero';
+import { redirect } from 'next/navigation';
 
+/** The app opens on its home; there is no splash page in front of it. */
 export default function Home() {
-  return <Hero />;
+  redirect('/dashboard');
 }

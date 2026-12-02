@@ -31,19 +31,17 @@ export function MasterResumeChoiceDialog({
     <Dialog open={open} onOpenChange={onOpenChange}>
       <DialogContent size="lg">
         <DialogHeader>
-          <p className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
-            {t('resumeWizard.entry.kicker')}
-          </p>
+          <p className="font-mono text-xs font-bold text-steel">{t('resumeWizard.entry.kicker')}</p>
           <DialogTitle>{t('resumeWizard.entry.title')}</DialogTitle>
           <DialogDescription>{t('resumeWizard.entry.description')}</DialogDescription>
         </DialogHeader>
 
         <DialogBody className="grid gap-4 md:grid-cols-2">
-          <section className="flex min-h-64 flex-col border border-ink bg-white p-6 shadow-sw-nested">
+          <section className="flex min-h-64 flex-col border border-ink bg-white p-6 rounded-lg shadow-sw-nested">
             <div className="mb-6 flex h-12 w-12 items-center justify-center border-2 border-ink bg-canvas">
               <UploadSimple className="h-6 w-6 text-ink" aria-hidden="true" />
             </div>
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
+            <p className="font-mono text-xs font-bold text-steel">
               {t('resumeWizard.entry.upload.kicker')}
             </p>
             <h3 className="mt-2 font-serif text-xl font-bold leading-tight text-balance">
@@ -62,11 +60,11 @@ export function MasterResumeChoiceDialog({
             </Button>
           </section>
 
-          <section className="flex min-h-64 flex-col border border-ink bg-white p-6 shadow-sw-nested">
+          <section className="flex min-h-64 flex-col border border-ink bg-white p-6 rounded-lg shadow-sw-nested">
             <div className="mb-6 flex h-12 w-12 items-center justify-center border-2 border-ink bg-primary text-white">
               <Robot className="h-6 w-6" aria-hidden="true" />
             </div>
-            <p className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
+            <p className="font-mono text-xs font-bold text-steel">
               {t('resumeWizard.entry.wizard.kicker')}
             </p>
             <h3 className="mt-2 font-serif text-xl font-bold leading-tight text-balance">

@@ -32,7 +32,7 @@ describe('Button', () => {
       'border-ink',
       'h-8',
       'shadow-sw-sm',
-      'rounded-none'
+      'rounded-md'
     );
   });
 

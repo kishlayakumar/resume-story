@@ -82,7 +82,7 @@ export const TemplateSelector: React.FC<TemplateSelectorProps> = ({ value, onCha
 
           {/* Template Name */}
           <span
-            className={`font-mono text-xs uppercase tracking-wider font-bold ${
+            className={`font-mono text-xs font-bold ${
               value === template.id ? 'text-ink' : 'text-ink-soft'
             }`}
           >

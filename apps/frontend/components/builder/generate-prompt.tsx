@@ -15,6 +15,8 @@ export interface GeneratePromptProps {
   onGenerate: () => void;
   /** Whether this is a tailored resume (has job context) */
   isTailoredResume: boolean;
+  /** True when the user's agent does the AI work: nothing is generated from here. */
+  agentMode?: boolean;
   /** Additional class names */
   className?: string;
 }
@@ -24,6 +26,7 @@ export function GeneratePrompt({
   isGenerating,
   onGenerate,
   isTailoredResume,
+  agentMode = false,
   className,
 }: GeneratePromptProps) {
   const { t } = useTranslations();
@@ -43,10 +46,22 @@ export function GeneratePrompt({
         title={t('builder.generatePrompt.notAvailableTitle', { title })}
         description={t('builder.generatePrompt.notAvailableDescription', { title })}
         action={
-          <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
+          <p className="font-mono text-xs text-ink-soft">
             {t('builder.generatePrompt.goToDashboard')}
           </p>
         }
+      />
+    );
+  }
+
+  // With the user's agent this is written together with the application, from the
+  // application's page: there is nothing to generate here, and nothing to copy.
+  if (agentMode) {
+    return (
+      <EmptyState
+        className={className}
+        title={t('builder.generatePrompt.agentTitle', { title })}
+        description={t('builder.generatePrompt.agentDescription')}
       />
     );
   }

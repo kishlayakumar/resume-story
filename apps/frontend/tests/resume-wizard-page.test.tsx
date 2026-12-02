@@ -52,7 +52,7 @@ describe('ResumeWizardPage', () => {
     const headings = screen.getAllByRole('heading', { level: 1 });
     expect(headings).toHaveLength(1);
     expect(headings[0]).toHaveTextContent('resumeWizard.title');
-    expect(headings[0]).toHaveClass('font-serif', 'uppercase', 'text-4xl');
+    expect(headings[0]).toHaveClass('font-serif', 'text-3xl');
     // The question stays the card's own h2.
     expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(/Hi — I'll help you/);
     expect(

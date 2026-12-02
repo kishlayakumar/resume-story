@@ -20,7 +20,7 @@ const TEXT: Record<StatusTone, string> = {
 };
 
 /**
- * 12px square + mono label. The label is mandatory, so status never relies on colour alone. Server-safe.
+ * A status dot and its label. The label is mandatory, so status never relies on colour alone. Server-safe.
  * It is a live region, so a label that changes (checking, then connected) is announced. Pass
  * `live={false}` inside a region that already announces its content (an Alert, a role="status"
  * wrapper), or the same change is read out twice.
@@ -41,10 +41,8 @@ export function StatusIndicator({
       role={live ? 'status' : undefined}
       className={cn('inline-flex items-center gap-2', className)}
     >
-      <span aria-hidden="true" className={cn('size-3 shrink-0', SQUARE[tone])} />
-      <span className={cn('font-mono text-xs font-bold uppercase tracking-wider', TEXT[tone])}>
-        {children}
-      </span>
+      <span aria-hidden="true" className={cn('size-2 shrink-0 rounded-full', SQUARE[tone])} />
+      <span className={cn('font-sans text-sm font-medium', TEXT[tone])}>{children}</span>
     </span>
   );
 }

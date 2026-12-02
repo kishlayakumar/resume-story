@@ -45,11 +45,9 @@ export function LivePreview({ resumeData, inferredSkills }: LivePreviewProps) {
   return (
     <aside
       aria-label={t('resumeWizard.preview.label')}
-      className="border-2 border-ink bg-white p-6 shadow-sw-nested"
+      className="border-2 border-ink bg-white p-6 rounded-lg shadow-sw-nested"
     >
-      <p className="font-mono text-xs font-bold uppercase tracking-wider text-steel">
-        {t('resumeWizard.preview.label')}
-      </p>
+      <p className="font-mono text-xs font-bold text-steel">{t('resumeWizard.preview.label')}</p>
 
       {!hasAnyContent ? (
         <EmptyState title={t('resumeWizard.preview.empty')} />
@@ -66,7 +64,7 @@ export function LivePreview({ resumeData, inferredSkills }: LivePreviewProps) {
 
           {experience.length > 0 && (
             <section>
-              <p className="border-b border-ink pb-1 font-mono text-xs font-bold uppercase tracking-wider">
+              <p className="border-b border-ink pb-1 font-mono text-xs font-bold">
                 {t('resumeWizard.preview.experience')}
               </p>
               {experience.map((item) => (
@@ -91,7 +89,7 @@ export function LivePreview({ resumeData, inferredSkills }: LivePreviewProps) {
 
           {projects.length > 0 && (
             <section>
-              <p className="border-b border-ink pb-1 font-mono text-xs font-bold uppercase tracking-wider">
+              <p className="border-b border-ink pb-1 font-mono text-xs font-bold">
                 {t('resumeWizard.preview.projects')}
               </p>
               {projects.map((item) => (
@@ -104,7 +102,7 @@ export function LivePreview({ resumeData, inferredSkills }: LivePreviewProps) {
 
           {education.length > 0 && (
             <section>
-              <p className="border-b border-ink pb-1 font-mono text-xs font-bold uppercase tracking-wider">
+              <p className="border-b border-ink pb-1 font-mono text-xs font-bold">
                 {t('resumeWizard.preview.education')}
               </p>
               {education.map((item) => (
@@ -117,7 +115,7 @@ export function LivePreview({ resumeData, inferredSkills }: LivePreviewProps) {
 
           {skills.length > 0 && (
             <section>
-              <p className="border-b border-ink pb-1 font-mono text-xs font-bold uppercase tracking-wider">
+              <p className="border-b border-ink pb-1 font-mono text-xs font-bold">
                 {t('resumeWizard.preview.skills')}
               </p>
               <div className="mt-2 flex flex-wrap gap-2">

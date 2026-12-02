@@ -41,6 +41,7 @@ async def create_master_resume(
     except MasterResumeLimitError as e:
         raise ToolError(
             f"Master resume limit reached ({MAX_MASTER_RESUMES}). "
-            "Delete one in the web app first."
+            "Change the existing master with update_resume (list_resumes has its "
+            "id), or delete one in the web app first."
         ) from e
     return summary(resume)

@@ -1,4 +1,5 @@
-import { fireEvent, render, screen } from '@testing-library/react';
+import { DETAIL_EXTRAS } from './helpers/application-detail';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { describe, expect, it, vi } from 'vitest';
 import { CardDetailModal } from '@/components/tracker/card-detail-modal';
 import { ManualAddApplicationDialog } from '@/components/tracker/manual-add-application-dialog';
@@ -35,6 +36,7 @@ const resume: ResumeListItem = {
 vi.mock('@/lib/api/resume', () => ({ fetchResumeList: vi.fn(async () => [resume]) }));
 
 const detail: ApplicationDetail = {
+  ...DETAIL_EXTRAS,
   application_id: 'a1',
   job_id: 'j1',
   resume_id: 'r2',
@@ -128,11 +130,48 @@ describe('CardDetailModal', () => {
     vi.mocked(getApplicationDetail).mockResolvedValue(detail);
     render(<CardDetailModal applicationId="a1" open onOpenChange={vi.fn()} onUpdated={vi.fn()} />);
 
-    expect(await screen.findByText('tracker.columns.interview')).toBeInTheDocument();
+    // The stage is a menu set to the card's column, so it can be changed right here.
+    expect(await screen.findByLabelText('applicationPage.stage')).toHaveValue('interview');
     const expected = new Intl.DateTimeFormat('de', { month: 'short', year: 'numeric' }).format(
       new Date(detail.applied_at as string)
     );
     expect(screen.getByText(expected)).toBeInTheDocument();
     expect(screen.getByRole('alert')).toHaveTextContent('tracker.modal.resumeUnavailable');
+  });
+
+  it('moves the card from its stage menu, without any dragging', async () => {
+    vi.mocked(getApplicationDetail).mockResolvedValue(detail);
+    vi.mocked(updateApplication).mockResolvedValue({ ...detail, status: 'rejected' });
+    const onUpdated = vi.fn();
+    render(
+      <CardDetailModal applicationId="a1" open onOpenChange={vi.fn()} onUpdated={onUpdated} />
+    );
+
+    const stage = await screen.findByLabelText('applicationPage.stage');
+    expect(
+      Array.from(stage.querySelectorAll('option')).map((option) => option.getAttribute('value'))
+    ).toEqual(['saved', 'applied', 'no_response', 'response', 'interview', 'accepted', 'rejected']);
+    fireEvent.change(stage, { target: { value: 'rejected' } });
+    await waitFor(() =>
+      expect(updateApplication).toHaveBeenCalledWith('a1', { status: 'rejected' })
+    );
+    // The dialog shows the new stage and the board behind it is told to reload.
+    await waitFor(() => expect(stage).toHaveValue('rejected'));
+    expect(onUpdated).toHaveBeenCalledTimes(1);
+  });
+
+  it('says so and stays where it was when a move fails', async () => {
+    vi.mocked(getApplicationDetail).mockResolvedValue(detail);
+    vi.mocked(updateApplication).mockRejectedValue(new Error('down'));
+    const onUpdated = vi.fn();
+    render(
+      <CardDetailModal applicationId="a1" open onOpenChange={vi.fn()} onUpdated={onUpdated} />
+    );
+
+    const stage = await screen.findByLabelText('applicationPage.stage');
+    fireEvent.change(stage, { target: { value: 'accepted' } });
+    expect(await screen.findByText('tracker.errors.moveFailed')).toBeInTheDocument();
+    expect(stage).toHaveValue('interview');
+    expect(onUpdated).not.toHaveBeenCalled();
   });
 });

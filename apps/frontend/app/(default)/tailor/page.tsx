@@ -10,7 +10,7 @@ import { Alert } from '@/components/ui/alert';
 import { PageFrame } from '@/components/ui/page-frame';
 import { PageHeader } from '@/components/ui/page-header';
 import { LlmSetupAlert } from '@/components/common/llm-setup-alert';
-import { AgentPromptDialog } from '@/components/agent/agent-prompt-dialog';
+import { getApplicationDetail } from '@/lib/api/tracker';
 import { FadePresence } from '@/components/common/presence';
 import { useResumePreview } from '@/components/common/resume_previewer_context';
 import type { ATSScore, ImprovedResult } from '@/components/common/resume_previewer_context';
@@ -57,6 +57,7 @@ import { WritingScoreCard } from '@/components/tailor/writing-score-card';
 import { ConfirmDialog } from '@/components/ui/confirm-dialog';
 import { useOperationOwner } from '@/hooks/use-operation-owner';
 import { cn } from '@/lib/utils';
+import { SectionNav } from '@/components/common/section-nav';
 
 // The page is step 1; Generate opens the diff modal, where the user reviews and saves.
 const STEP_KEYS = ['tailor.steps.paste', 'tailor.steps.generate', 'tailor.steps.review'] as const;
@@ -70,6 +71,24 @@ export default function TailorPage() {
   const countedResumes = useRef(new Set<string>());
   const confirmationBusy = useRef(false);
   const [jobDescription, setJobDescription] = useState('');
+  // Opened from an application's page (?application=<id>): its posting is already
+  // stored as a job, so tailoring reuses that job and its card moves to Applied.
+  const savedJobRef = useRef<{ jobId: string; content: string } | null>(null);
+  useEffect(() => {
+    const applicationId = new URLSearchParams(window.location.search).get('application');
+    if (!applicationId) return;
+    let current = true;
+    getApplicationDetail(applicationId)
+      .then((detail) => {
+        if (!current || !detail.job?.content) return;
+        savedJobRef.current = { jobId: detail.job.job_id, content: detail.job.content.trim() };
+        setJobDescription(detail.job.content);
+      })
+      .catch((err) => console.error('Failed to load the saved application:', err));
+    return () => {
+      current = false;
+    };
+  }, []);
   const [isLoading, setIsLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [masterResumeId, setMasterResumeId] = useState<string | null>(null);
@@ -155,9 +174,12 @@ export default function TailorPage() {
 
   // Check if LLM is configured
   const isLlmConfigured = !statusLoading && systemStatus?.llm_configured;
-  // Agent mode: the user's coding agent tailors; the button shows a prompt for it.
+  // With the user's agent an application starts on its own page: the posting is
+  // saved there and the agent prepares everything. This page is the app's own model.
   const agentMode = !statusLoading && Boolean(systemStatus?.agent_mode);
-  const [showAgentPrompt, setShowAgentPrompt] = useState(false);
+  useEffect(() => {
+    if (agentMode) router.replace('/apply');
+  }, [agentMode, router]);
 
   useEffect(() => {
     let cancelled = false;
@@ -327,9 +349,12 @@ export default function TailorPage() {
       // 1. Upload Job Description
       // The API expects an array of strings
       previewSourceIdRef.current = resumeId;
-      const jobId = await uploadJobDescriptions([description], resumeId);
+      const savedJob = savedJobRef.current;
+      // An edited posting is a different job; only the untouched text reuses the saved one.
+      const reuse = savedJob !== null && savedJob.content === description.trim();
+      const jobId = reuse ? savedJob.jobId : await uploadJobDescriptions([description], resumeId);
       if (!isCurrent(token)) return;
-      incrementJobs(); // Update cached counter
+      if (!reuse) incrementJobs(); // Update cached counter
 
       // 2. Preview Resume
       // Fit pages the way the source resume is formatted.
@@ -576,6 +601,9 @@ export default function TailorPage() {
   const unplacedKeywords = (keywords: string[]) =>
     keywords.filter((k) => !forcedKeywords.includes(k) && !keywordInText(k, previewText));
 
+  // On its way to the application page: nothing of this form is shown meanwhile.
+  if (agentMode) return null;
+
   return (
     <PageFrame
       width="narrow"
@@ -584,7 +612,7 @@ export default function TailorPage() {
       className="my-auto"
     >
       <PageHeader className="p-6 md:p-6">
-        <PageHeader.Back href="/dashboard">{t('common.back')}</PageHeader.Back>
+        <SectionNav />
         <PageHeader.Title>{t('tailor.heroTitle')}</PageHeader.Title>
         <PageHeader.Subtitle>{t('tailor.subtitle')}</PageHeader.Subtitle>
         <PageHeader.Actions>
@@ -616,10 +644,7 @@ export default function TailorPage() {
                 {index + 1}
               </span>
               <span
-                className={cn(
-                  'font-mono text-xs uppercase tracking-wider',
-                  current ? 'font-bold text-ink' : 'text-steel'
-                )}
+                className={cn('font-mono text-xs', current ? 'font-bold text-ink' : 'text-steel')}
               >
                 {t(key)}
               </span>
@@ -630,14 +655,8 @@ export default function TailorPage() {
 
       <div className="p-6">
         <div className="space-y-3">
-          {agentMode && (
-            <Alert tone="info" title={t('agentPrompt.modeTitle')}>
-              {t('agentPrompt.tailorPageMessage')}
-            </Alert>
-          )}
-
           {/* LLM Not Configured Warning */}
-          {!statusLoading && !isLlmConfigured && !agentMode && (
+          {!statusLoading && !isLlmConfigured && (
             <LlmSetupAlert
               titleKey="tailor.setupRequiredTitle"
               messageKey="tailor.noApiKeyMessage"
@@ -774,12 +793,12 @@ export default function TailorPage() {
 
           <Button
             size="lg"
-            onClick={agentMode ? () => setShowAgentPrompt(true) : handleGenerate}
+            onClick={handleGenerate}
             disabled={
               isLoading ||
               statusLoading ||
               !jobDescription.trim() ||
-              !(isLlmConfigured || agentMode) ||
+              !isLlmConfigured ||
               !masterResumeId
             }
             className="w-full"
@@ -795,8 +814,6 @@ export default function TailorPage() {
                 <SpinnerGap className="w-5 h-5 animate-spin" />
                 {t('common.checking')}
               </>
-            ) : agentMode ? (
-              t('agentPrompt.getPrompt')
             ) : !isLlmConfigured ? (
               t('tailor.configureApiKeyFirst')
             ) : (
@@ -822,13 +839,6 @@ export default function TailorPage() {
           {writingResult && <WritingScoreCard writing={writingResult} resume={writingResume} />}
         </div>
       </div>
-
-      <AgentPromptDialog
-        task={showAgentPrompt ? 'tailor' : null}
-        resumeId={masterResumeId ?? ''}
-        jobDescription={jobDescription}
-        onClose={() => setShowAgentPrompt(false)}
-      />
 
       {/* Diff preview modal */}
       {showDiffModal && pendingResult && (

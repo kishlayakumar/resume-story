@@ -36,25 +36,6 @@
     "popupBlocked": "팝업이 차단되었습니다. 팝업을 허용하거나 다음 URL을 직접 열어주세요: {url}",
     "resumeDeleted": "이 이력서는 삭제되었습니다. 다른 이력서를 업로드하거나 선택하세요."
   },
-  "home": {
-    "brandLine1": "Resume",
-    "brandLine2": "Matcher",
-    "docs": "문서",
-    "launchApp": "앱 실행"
-  },
-  "community": {
-    "follow": "@srbhr 팔로우",
-    "star": "스타",
-    "starOnGithub": "GitHub에서 스타 누르기",
-    "sponsor": "후원",
-    "discord": "Discord",
-    "joinDiscord": "Discord 참여",
-    "contributors": "기여자",
-    "settingsPrompt": "Resume Matcher가 마음에 드시나요?",
-    "sponsorProject": "프로젝트 후원하기",
-    "joinTheDiscord": "Discord 참여하기",
-    "aboutTitle": "앱 정보"
-  },
   "nav": {
     "dashboard": "대시보드",
     "builder": "이력서 빌더",
@@ -63,7 +44,8 @@
     "backToDashboard": "대시보드로 돌아가기",
     "goToSettings": "설정으로 이동",
     "applicationTracker": "지원 현황 트래커",
-    "queue": "맞춤화 대기열"
+    "queue": "맞춤화 대기열",
+    "answers": "채용 담당자 답변"
   },
   "dashboard": {
     "title": "대시보드",
@@ -104,9 +86,9 @@
       "failed": "처리 실패",
       "pending": "대기 중"
     },
-    "llmNotConfiguredTitle": "[ LLM 미설정 ]",
+    "llmNotConfiguredTitle": "LLM 미설정",
     "llmNotConfiguredMessage": "> API 키가 없습니다. 설정에서 구성하기 전까지 이력서 맞춤화가 비활성화됩니다.",
-    "setupRequiredTitle": "[ 설정 필요 ]",
+    "setupRequiredTitle": "설정 필요",
     "setupRequiredMessage": "> 이력서 맞춤화를 사용하려면 설정에서 API 키를 구성하세요.",
     "uploadDialog": {
       "success": "이력서가 성공적으로 업로드되었습니다.",
@@ -232,7 +214,9 @@
       "coverLetterFooter": "팁: 최상의 결과를 위해 먼저 맞춤화하세요.",
       "outreachFooter": "팁: 짧고 개인화된 내용으로 작성하세요.",
       "interviewPrepDescription": "맞춤화된 이력서와 채용 공고를 기반으로 직무별 면접 준비 자료를 생성합니다.",
-      "interviewPrepFooter": "팁: 맞춤화 후 이 기능을 사용해 이력서에 기반한 진실된 답변을 준비하세요."
+      "interviewPrepFooter": "팁: 맞춤화 후 이 기능을 사용해 이력서에 기반한 진실된 답변을 준비하세요.",
+      "agentTitle": "{title}: 아직 작성되지 않음",
+      "agentDescription": "이 문서는 지원과 함께 작성됩니다. 지원 페이지를 열어 작성하세요."
     },
     "regenerateDialog": {
       "title": "{title}을(를) 다시 생성하시겠습니까?",
@@ -323,7 +307,7 @@
         "description": "저장된 이력서를 이 채용공고와 비교해 점수를 매깁니다. PDF 자체가 어떻게 읽히는지는 ATS 검사 탭에서 확인하세요.",
         "loading": "ATS 점수 불러오는 중…",
         "notCalculated": "이 이력서의 ATS 점수가 아직 계산되지 않았습니다.",
-        "noKeywords": "이 채용 공고에는 저장된 키워드가 없어 점수를 계산할 수 없습니다. AI 제공자를 설정한 뒤 이력서를 다시 맞춤 작업하거나, 코딩 에이전트에게 이 공고에 대해 set_job_keywords를 실행해 달라고 요청하세요.",
+        "noKeywords": "이 채용 공고에는 저장된 키워드가 없어 점수를 계산할 수 없습니다. 키워드는 지원을 준비할 때 공고에서 읽습니다. 지원을 열어 거기서 시작하거나, 직접 설정한 AI 모델로 이력서를 다시 맞춤 작업하세요.",
         "loadFailed": "저장된 ATS 점수를 불러올 수 없습니다. 다시 계산하거나 페이지를 새로 고치세요.",
         "lastCalculated": "마지막 계산: {date}",
         "recalculate": "다시 계산",
@@ -404,7 +388,7 @@
           "website": "웹사이트"
         },
         "placeholders": {
-          "projectName": "Resume Matcher",
+          "projectName": "Resume Story",
           "role": "제작자",
           "years": "2023년 3월",
           "github": "github.com/username/project",
@@ -414,20 +398,20 @@
       }
     },
     "formatting": {
-      "panelTitle": "템플릿 및 서식",
-      "template": "템플릿",
+      "panelTitle": "레이아웃 및 서식",
+      "template": "레이아웃",
       "templates": {
         "swissSingle": {
           "name": "단일 열",
-          "description": "콘텐츠 밀도가 높은 전통적인 전체 너비 레이아웃"
+          "description": "1단 구성. 이력서를 선별하는 소프트웨어가 위에서 아래로 순서대로 읽습니다."
         },
         "swissTwoColumn": {
           "name": "2단",
-          "description": "경력 중심 메인 열과 기술용 사이드바"
+          "description": "2단 구성: 기술과 학력이 사이드바에 들어갑니다. 선별 소프트웨어가 두 단을 순서와 다르게 읽을 수 있습니다."
         },
         "modern": {
           "name": "모던",
-          "description": "사용자 지정 가능한 테마 색상의 화려한 포인트"
+          "description": "1단 구성이며 섹션 제목이 파란색입니다."
         },
         "modernTwoColumn": {
           "name": "모던 2단",
@@ -435,7 +419,7 @@
         },
         "latex": {
           "name": "LaTeX",
-          "description": "괘선 섹션 제목이 있는 클래식 세리프 학술 레이아웃"
+          "description": "공학과 연구 분야에서 흔한 조판 스타일의 1단 구성."
         },
         "clean": {
           "name": "클린",
@@ -457,13 +441,6 @@
           "name": "Deedy",
           "description": "가는 글씨의 이름, 좁은 왼쪽 열, 연한 회색 제목이 있는 2단 레이아웃"
         }
-      },
-      "accentColor": "강조 색상",
-      "accentColors": {
-        "blue": "파랑",
-        "green": "초록",
-        "orange": "주황",
-        "red": "빨강"
       },
       "pageSize": "용지 크기",
       "margins": "여백 (mm)",
@@ -490,17 +467,26 @@
       "options": "옵션",
       "compactMode": "컴팩트 모드",
       "contactIcons": "연락처 아이콘",
-      "effectiveOutput": "적용된 출력",
-      "effectiveMargins": "여백 (mm): 위{top} 아래{bottom} 왼{left} 오{right}",
-      "effectiveSectionGap": "섹션 간격",
-      "effectiveItemGap": "항목 간격",
-      "effectiveLineHeight": "줄 간격",
-      "effectiveBaseFont": "기본 글꼴",
-      "effectiveHeaderScale": "제목 배율",
-      "effectiveHeaderFont": "제목 글꼴",
-      "effectiveBodyFont": "본문 글꼴",
-      "compactHint": "컴팩트 모드는 간격과 줄 높이를 좁힙니다. 여백과 기본 글꼴 크기는 그대로 유지됩니다.",
-      "resetDefaults": "기본값으로 재설정"
+      "resetDefaults": "기본값으로 재설정",
+      "fineTune": "서식 세부 조정",
+      "layout": {
+        "bestFit": "가장 적합",
+        "bestFitFor": "{country}에 가장 적합",
+        "countryFacts": "용지 {paper}, 최대 {pages}페이지.",
+        "pageLimit": "최대 {pages}페이지.",
+        "photo": {
+          "leave_out": "사진은 넣지 않습니다.",
+          "optional": "사진은 선택 사항입니다.",
+          "expected": "사진을 기대하지만, 이 레이아웃에는 사진 자리가 없습니다."
+        },
+        "inUse": "사용 중",
+        "use": "이 레이아웃 사용",
+        "retired": "{name}은(는) 더 이상 제공되지 않습니다. 다른 레이아웃을 고를 때까지 이력서는 그대로 유지됩니다.",
+        "overLimit": "이 레이아웃에서는 이력서가 {pages}페이지입니다. 공고용 이력서는 최대 {max}페이지입니다.",
+        "fit": "{max}페이지에 맞추기",
+        "fitted": "{max}페이지에 맞도록 간격을 줄였습니다.",
+        "cannotFit": "간격을 가장 좁혀도 {max}페이지에 들어가지 않습니다. 섹션을 숨기거나 항목을 줄이세요."
+      }
     },
     "personalInfoForm": {
       "placeholders": {
@@ -713,7 +699,8 @@
       "applyNote": "적용한 변경은 편집기에 들어가고 일반 편집처럼 저장됩니다.",
       "discard": "버리기",
       "applyChanges": "변경 적용",
-      "checkError": "문장을 채점하지 못했습니다."
+      "checkError": "문장을 채점하지 못했습니다.",
+      "agentDescription": "현재 이력서의 문장을 채점합니다. 에이전트는 작성하는 이력서마다 문장 검토를 두 번 하므로 여기서 시작할 작업은 없습니다."
     }
   },
   "enrichment": {
@@ -812,7 +799,7 @@
     },
     "analyzeJob": "채용 공고 분석",
     "generateTailored": "맞춤화된 이력서 생성",
-    "setupRequiredTitle": "[ 설정 필요 ]",
+    "setupRequiredTitle": "설정 필요",
     "noApiKeyMessage": "> API 키가 구성되지 않았습니다. 이력서 맞춤화에는 LLM 제공업체가 필요합니다.",
     "configureApiKey": "API 키 구성",
     "configureApiKeyFirst": "먼저 API 키를 구성하세요",
@@ -963,11 +950,35 @@
       "error": "키워드를 반영하지 못했습니다. 다시 시도해 주세요.",
       "scoreChange": "ATS 점수 {before} → {after}",
       "limitReached": "이력서 하나에 키워드를 최대 {max}개까지 추가할 수 있습니다."
+    },
+    "countryLabel": "지원하는 국가",
+    "countryPlaceholder": "독일",
+    "countryHint": "이력서의 분량, 용지 크기, 개인 정보와 급여 및 취업 자격 답변 방식에 반영됩니다.",
+    "countryGuide": {
+      "title": "{country} 채용 담당자가 기대하는 것",
+      "document": "문서",
+      "length": "분량",
+      "lengthValue": "최대 {pages}쪽, {paper}",
+      "photo": "사진",
+      "photoValues": {
+        "leave_out": "넣지 않음",
+        "optional": "선택",
+        "expected": "필요"
+      },
+      "personal": "개인 정보",
+      "language": "언어",
+      "salary": "급여",
+      "workAuthorization": "취업 자격",
+      "paper": {
+        "A4": "A4",
+        "LETTER": "US 레터"
+      },
+      "unknown": "이 국가의 관행은 등록되어 있지 않습니다. 에이전트는 무난한 기본값(A4, 2쪽, 사진 없음)을 사용합니다."
     }
   },
   "settings": {
     "title": "설정",
-    "subtitle": "환경설정을 구성하세요",
+    "subtitle": "언어, AI 작업을 맡는 주체, 그리고 내 데이터.",
     "aiProvider": "AI 제공업체",
     "aiProviderDescription": "이력서 분석에 사용할 AI 제공업체를 선택하세요",
     "apiKey": "API 키",
@@ -975,7 +986,7 @@
     "saveApiKey": "API 키 저장",
     "contentLanguage": "콘텐츠 언어",
     "contentLanguageDescription": "생성되는 콘텐츠(이력서, 자기소개서)의 언어",
-    "uiLanguage": "UI 언어",
+    "uiLanguage": "화면 언어",
     "uiLanguageDescription": "사용자 인터페이스의 언어",
     "languageTitle": "언어",
     "display": {
@@ -988,12 +999,12 @@
     "lightMode": "라이트",
     "darkMode": "다크",
     "systemMode": "시스템",
-    "dangerZone": "위험 구역",
+    "dangerZone": "데이터 삭제",
     "clearApiKeys": "API 키 삭제",
-    "clearApiKeysDescription": "저장된 모든 API 키를 설정에서 제거합니다. 이 작업은 되돌릴 수 없습니다.",
+    "clearApiKeysDescription": "저장된 API 키를 모두 삭제합니다. 되돌릴 수 없습니다.",
     "resetDatabase": "데이터베이스 초기화",
-    "resetDatabaseDescription": "이력서, 채용 공고, 생성된 콘텐츠를 포함한 모든 데이터를 삭제합니다. 이 작업은 되돌릴 수 없습니다.",
-    "llmConfigurationTitle": "LLM 구성",
+    "resetDatabaseDescription": "마스터 이력서, 지원 내역, 이력서, 답변을 모두 삭제합니다. 되돌릴 수 없습니다.",
+    "llmConfigurationTitle": "AI 작업을 맡는 주체",
     "providerLabel": "제공업체",
     "statusCards": {
       "llm": "LLM",
@@ -1019,7 +1030,7 @@
       "updateError": "API 키를 업데이트할 수 없습니다"
     },
     "setupRequired": {
-      "title": "[ 설정 필요 ]",
+      "title": "설정 필요",
       "description": "> API 키가 구성되지 않았습니다. 이력서 맞춤화를 사용하려면 아래에 LLM 제공업체의 API 키를 추가하세요."
     },
     "systemStatus": {
@@ -1042,14 +1053,13 @@
       "claudeCliName": "Claude 구독(Claude Code 경유)",
       "claudeCliShortName": "Claude 요금제",
       "claudeCliWarningTitle": "위험은 본인 책임",
-      "claudeCliWarning": "Anthropic은 서드파티 앱이 Claude Free, Pro 또는 Max 요금제를 통해 요청을 보내는 것을 허용하지 않으며, 이 옵션도 이에 해당할 수 있습니다. Anthropic은 사전 통지 없이 이를 적용할 수 있습니다(안정적인 이용을 원하면 Anthropic API 키를 사용하세요). Resume Matcher는 Claude 자격 증명을 보거나 저장하지 않으며, 사용자가 `claude auth login`으로 직접 로그인한 본인의 Claude Code CLI를 실행할 뿐입니다. 요청은 Claude 요금제의 사용 한도에 포함되며, Anthropic이 대신 사용 크레딧에서 차감할 수도 있습니다.",
+      "claudeCliWarning": "Anthropic은 서드파티 앱이 Claude Free, Pro 또는 Max 요금제를 통해 요청을 보내는 것을 허용하지 않으며, 이 옵션도 이에 해당할 수 있습니다. Anthropic은 사전 통지 없이 이를 적용할 수 있습니다(안정적인 이용을 원하면 Anthropic API 키를 사용하세요). Resume Story는 Claude 자격 증명을 보거나 저장하지 않으며, 사용자가 `claude auth login`으로 직접 로그인한 본인의 Claude Code CLI를 실행할 뿐입니다. 요청은 Claude 요금제의 사용 한도에 포함되며, Anthropic이 대신 사용 크레딧에서 차감할 수도 있습니다.",
       "communityBuilt": "커뮤니티에서 만든 기능입니다.",
       "chatgptName": "ChatGPT 요금제(Sign in with ChatGPT)",
       "agentShortName": "코딩 에이전트",
       "agentName": "사용 중인 코딩 에이전트(Claude Code, Codex, Cursor 또는 Copilot)",
       "agentNoteTitle": "API 키가 필요 없습니다",
-      "agentNote": "AI 작업은 코딩 에이전트가 합니다. 이력서와 채용 공고를 읽고, 맞춤 버전을 작성해 resume-matcher 명령으로 여기에 저장합니다. 앱 자체는 AI를 호출하지 않으므로 AI 버튼을 누르면 에이전트에 붙여 넣을 프롬프트가 표시됩니다.",
-      "agentGuideLink": "에이전트 설정 가이드",
+      "agentNote": "AI 작업은 코딩 에이전트가 합니다. 마스터 이력서나 채용 공고처럼 업로드하고 저장한 내용을 앱이 에이전트에 넘기고, 결과는 여기에 다시 기록됩니다. 앱이 직접 AI를 호출하지는 않습니다.",
       "chatgptShortName": "ChatGPT 요금제",
       "chatgptWarningTitle": "프리뷰",
       "chatgptWarning": "OpenAI의 오픈 소스 앱용 공식 Sign in with ChatGPT를 사용합니다. 프리뷰 단계라 변경될 수 있습니다. ChatGPT Plus와 Pro에서 사용할 수 있습니다. 요청은 내 컴퓨터에서 OpenAI API로 직접 전송되며, 로그인 토큰은 이 컴퓨터에 암호화되어 저장됩니다. 사용량은 ChatGPT 요금제 한도에 포함됩니다. Plus에서는 5시간 한도를 같은 요금제를 쓰는 다른 앱과 공유하며, Pro에는 5시간 한도가 없습니다. 안정적으로 이용하려면 OpenAI API 키를 사용하세요.",
@@ -1101,7 +1111,8 @@
       },
       "healthWarnings": {
         "empty_content": "상태 확인 시 LLM이 빈 응답을 반환했습니다."
-      }
+      },
+      "useOwnModel": "대신 API 키로 모델 사용"
     },
     "chatgpt": {
       "continue": "ChatGPT로 계속하기",
@@ -1111,12 +1122,12 @@
       "disconnect": "연결 해제",
       "manageUsage": "사용량 관리",
       "disconnected": "ChatGPT 연결을 해제했습니다.",
-      "revocationUnconfirmed": "이 컴퓨터에서는 로그아웃했지만 OpenAI가 세션 종료를 확인하지 않았습니다. ChatGPT 설정에서 Resume Matcher 연결을 해제할 수도 있습니다.",
+      "revocationUnconfirmed": "이 컴퓨터에서는 로그아웃했지만 OpenAI가 세션 종료를 확인하지 않았습니다. ChatGPT 설정에서 Resume Story 연결을 해제할 수도 있습니다.",
       "returnConnected": "ChatGPT 요금제에 연결했습니다. 모델을 선택한 뒤 저장하세요.",
       "returnCancelled": "ChatGPT 로그인이 취소되었습니다.",
       "returnError": "ChatGPT 로그인을 완료하지 못했습니다. 다시 시도하세요.",
       "planDeclined": "ChatGPT 요금제 사용이 허용되지 않았습니다. 'ChatGPT로 계속하기'를 다시 눌러 허용하거나 OpenAI API 키를 사용하세요.",
-      "sameMachineOnly": "Resume Matcher가 실행 중인 컴퓨터의 브라우저에서 로그인하세요.",
+      "sameMachineOnly": "Resume Story가 실행 중인 컴퓨터의 브라우저에서 로그인하세요.",
       "signInFailed": "ChatGPT 로그인을 시작하지 못했습니다. 다시 시도하세요.",
       "disconnectFailed": "ChatGPT 연결을 해제하지 못했습니다. 다시 시도하세요.",
       "statusFailed": "ChatGPT 연결 상태를 확인하지 못했습니다.",
@@ -1127,7 +1138,7 @@
     "subscriptionRisk": {
       "claudeCli": {
         "title": "여기에서 Claude 요금제를 사용할까요?",
-        "risk": "Anthropic은 서드파티 앱이 Claude Free, Pro 또는 Max 요금제를 통해 요청을 보내는 것을 허용하지 않습니다. Resume Matcher는 본인의 Claude Code CLI를 실행하며 자격 증명을 보지 않지만, Anthropic이 이를 서드파티 사용으로 보고 사전 통지 없이 계정에 조치를 취할 수 있습니다.",
+        "risk": "Anthropic은 서드파티 앱이 Claude Free, Pro 또는 Max 요금제를 통해 요청을 보내는 것을 허용하지 않습니다. Resume Story는 본인의 Claude Code CLI를 실행하며 자격 증명을 보지 않지만, Anthropic이 이를 서드파티 사용으로 보고 사전 통지 없이 계정에 조치를 취할 수 있습니다.",
         "usage": "요청은 Claude 요금제의 사용 한도에 포함됩니다. 이 옵션은 커뮤니티에서 만든 기능이며, Anthropic이 Claude Code나 정책을 변경하면 작동하지 않을 수 있습니다."
       },
       "chatgpt": {
@@ -1136,8 +1147,7 @@
         "usage": "요청은 ChatGPT 요금제의 사용 한도에 포함되며, 이 한도는 요금제를 사용하는 다른 앱과 공유됩니다. 이 옵션은 커뮤니티에서 만든 기능입니다."
       },
       "mcpTitle": "추천: 코딩 에이전트에게 맡기세요",
-      "mcpBody": "이미 Claude Code, Codex, Cursor 또는 Copilot을 쓰고 계신가요? 대신 코딩 에이전트를 선택하세요. AI 작업은 에이전트가 자체 앱에서 하고, Resume Matcher는 결과를 저장하고 검사하고 렌더링합니다. API 키가 필요 없습니다.",
-      "mcpLink": "에이전트 설정 가이드",
+      "mcpBody": "이미 Claude Code, Codex, Cursor 또는 Copilot을 쓰고 계신가요? 대신 코딩 에이전트를 선택하세요. AI 작업은 에이전트가 자체 앱에서 하고, Resume Story는 결과를 저장하고 검사하고 렌더링합니다. API 키가 필요 없습니다.",
       "alternative": "안정적인 이용을 원하시나요? 돌아가서 API 키나 Ollama 같은 로컬 모델을 사용하세요.",
       "back": "아니요, 돌아가기",
       "accept": "예, 위험을 감수합니다"
@@ -1234,7 +1244,8 @@
     "pageCountPlural": "{count}페이지",
     "pageOfTotal": "{page} / {total} 페이지",
     "zoomIn": "확대",
-    "zoomOut": "축소"
+    "zoomOut": "축소",
+    "pageCountOver": "{count}페이지 (한도 {max})"
   },
   "resume": {
     "personalInfo": {
@@ -1413,7 +1424,7 @@
       "upload": {
         "kicker": "기존 파일",
         "title": "이력서 업로드",
-        "description": "PDF, DOCX 파일로 시작하면 Resume Matcher가 이를 분석해 마스터 프로필로 만들어 줍니다.",
+        "description": "PDF, DOCX 파일로 시작하면 Resume Story가 이를 분석해 마스터 프로필로 만들어 줍니다.",
         "action": "이력서 업로드"
       },
       "wizard": {
@@ -1443,8 +1454,8 @@
       "next": "오른쪽으로 스크롤",
       "hint": "더 많은 단계를 보려면 스크롤하세요"
     },
-    "title": "지원 현황 트래커",
-    "subtitle": "각 맞춤화된 이력서가 지원 파이프라인에서 어느 단계에 있는지 추적하세요.",
+    "title": "보드",
+    "subtitle": "각 지원의 현재 상태입니다. 카드를 끌어서 옮기거나, 열어서 단계를 선택하세요.",
     "addApplication": "지원 추가",
     "columns": {
       "saved": "저장됨",
@@ -1475,13 +1486,13 @@
       "saveNotes": "메모 저장",
       "resumeUnavailable": "지원에 사용한 이력서를 더 이상 사용할 수 없습니다.",
       "loadFailed": "이 지원 정보를 불러올 수 없습니다.",
-      "editResume": "이력서 편집"
+      "editResume": "이력서 편집",
+      "openApplication": "지원 건 열기"
     },
     "followUp": {
       "due": "후속 연락",
       "title": "후속 연락",
       "description": "지원 후 경과일: {days}",
-      "agentHint": "에이전트 모드에서는 코딩 에이전트에게 후속 이메일 작성을 요청하세요.",
       "draft": "후속 이메일 작성",
       "drafting": "작성 중…",
       "failed": "후속 이메일을 작성할 수 없습니다.",
@@ -1592,49 +1603,539 @@
       "clearFailed": "대기열을 지우지 못했습니다. 다시 시도하세요."
     }
   },
-  "agentPrompt": {
-    "instructions": "Resume Matcher 폴더에서 실행 중인 코딩 에이전트(Claude Code, Codex, Cursor 또는 Copilot)에 이 프롬프트를 붙여 넣으세요. 에이전트가 AI 작업을 하고 결과를 여기에 저장합니다.",
-    "refresh": "에이전트가 작업을 저장하면 이 페이지가 자동으로 업데이트됩니다.",
-    "copy": "프롬프트 복사",
-    "copied": "복사됨",
-    "modeTitle": "에이전트 모드가 켜져 있습니다",
-    "tailorPageMessage": "에이전트 모드에서는 코딩 에이전트가 이력서를 맞춤화합니다. 아래에 채용 공고를 붙여 넣은 다음 에이전트용 프롬프트를 복사하세요.",
-    "queuePageMessage": "에이전트 모드에서는 일괄 처리도 코딩 에이전트가 합니다. 각 채용 공고를 jobs/ 폴더에 .md 또는 .txt 파일로 저장한 다음, 그 폴더의 모든 공고에 맞춰 이력서를 맞춤화해 달라고 에이전트에게 요청하세요.",
-    "getPrompt": "에이전트용 프롬프트 받기",
-    "createMaster": {
-      "title": "마스터 이력서 만들기",
-      "prompt": "Resume Matcher로 이 파일에서 내 마스터 이력서를 만들어 줘: <이력서 PDF 또는 DOCX 경로>. 이력서 파일이 없으면 질문하면서 함께 만들어 줘."
+  "overview": {
+    "title": "내 지원 현황",
+    "subtitle": "마스터 이력서 하나를 넣으면, 공고와 국가마다 이력서, 자기소개서, 채용 담당자 답변이 나오고, 답장을 받을 때까지 추적합니다.",
+    "loadFailed": "지원 현황을 불러오지 못했습니다.",
+    "master": {
+      "heading": "1. 마스터 이력서",
+      "description": "나에 관한 모든 것을 한곳에 모읍니다. 모든 직무, 숫자, 이야기가 들어갑니다. 누구에게도 보내지 않으며, 공고마다 여기서 이력서를 만들어 냅니다.",
+      "fallbackTitle": "마스터 이력서",
+      "open": "보기",
+      "emptyTitle": "마스터 이력서 업로드",
+      "emptyDescription": "경력을 가장 자세히 정리한 문서를 PDF, DOCX, Markdown 또는 텍스트 파일로 올리세요. 길어도 괜찮습니다. 채용 담당자가 아니라 나를 위한 문서입니다.",
+      "notRead": "업로드됨, 아직 읽지 않음"
     },
-    "tailor": {
-      "title": "이력서 맞춤화",
-      "prompt": "Resume Matcher로 내 마스터 이력서를 이 채용 공고에 맞춰 줘:\n\n<여기에 채용 공고 붙여 넣기>",
-      "promptWithJob": "Resume Matcher로 이력서 {resumeId}를 이 채용 공고에 맞춰 줘:\n\n{job}",
-      "note": "채용 공고가 여러 개인가요? 각 공고를 jobs/ 폴더에 .md 또는 .txt 파일로 저장하고, 그 폴더의 모든 공고에 맞춰 이력서를 맞춤화해 달라고 에이전트에게 요청하세요. 각각 대시보드에 표시됩니다."
+    "apply": {
+      "heading": "2. 새 지원",
+      "description": "채용 공고나 링크를 어떤 언어로든 붙여 넣고, 지원하는 국가를 선택하세요.",
+      "action": "새 지원",
+      "needsMaster": "먼저 마스터 이력서를 추가하세요.",
+      "needsBase": "마스터 이력서가 업로드되었습니다. 첫 지원 전에 에이전트가 한 번 읽습니다. 1단계의 버튼을 사용하세요."
     },
-    "enhance": {
-      "title": "이력서 개선",
-      "prompt": "Resume Matcher로 이력서 {resumeId}의 글머리 항목을 개선해 줘. 내가 빠뜨린 성과, 수치, 도구에 대해 먼저 물어보고, 내 답변으로 이력서를 업데이트해 줘. 내가 말하지 않은 내용은 추가하지 마."
+    "applications": {
+      "heading": "3. 내 지원 현황",
+      "emptyTitle": "아직 지원 건이 없습니다",
+      "emptyDescription": "추가한 공고마다 단계, 이력서, 답변과 함께 여기에 표시됩니다.",
+      "untitled": "맞춤 이력서",
+      "score": "키워드 확인 {score}%",
+      "resume": "이력서",
+      "answersCount": "답변: {total}개 중 {ready}개 준비됨",
+      "answersNone": "답변: 아직 없음",
+      "waiting": "{count}개가 내 입력을 기다리는 중",
+      "open": "열기",
+      "noResume": "아직 이력서 없음"
     },
-    "regenerate": {
-      "title": "에이전트로 다시 쓰기",
-      "prompt": "Resume Matcher로 이력서 {resumeId}의 <다시 쓸 경력, 프로젝트 또는 기술>을 다시 써 줘: <개선할 점>. 모든 사실은 그대로 유지하고, 저장하기 전에 변경 사항을 보여 줘."
+    "faq": {
+      "heading": "채용 담당자 답변",
+      "description": "채용 담당자가 통화에서 묻는 질문입니다. 자기소개, 퇴사 이유, 다음에 원하는 것 등. 한 번 답하면 모든 지원에서 다시 씁니다.",
+      "open": "답변 열기"
+    }
+  },
+  "answers": {
+    "title": "채용 담당자 답변",
+    "subtitle": "어떤 직무든 채용 담당자가 통화에서 묻는 질문입니다. 한 번 답하면 모든 지원에서 다시 씁니다.",
+    "applicationTitle": "이 지원 건의 답변",
+    "applicationSubtitle": "이 공고와 국가에 맞춰 작성됨",
+    "loadFailed": "답변을 불러오지 못했습니다.",
+    "saveFailed": "답변을 저장하지 못했습니다. 다시 시도하세요.",
+    "deleteFailed": "질문을 삭제하지 못했습니다. 다시 시도하세요.",
+    "addFailed": "질문을 추가하지 못했습니다. 다시 시도하세요.",
+    "status": {
+      "ready": "준비됨",
+      "draft": "초안, 확인 필요",
+      "needs_input": "내 입력 대기 중"
     },
-    "coverLetter": {
-      "title": "자기소개서 작성",
-      "prompt": "Resume Matcher로 이력서 {resumeId}가 맞춤화된 채용 공고에 맞는 자기소개서를 작성하고, 그 이력서에 저장해 줘."
+    "counts": {
+      "ready": "준비됨 {count}개",
+      "draft": "확인 필요 {count}개",
+      "needs_input": "입력 대기 {count}개"
     },
-    "outreach": {
-      "title": "아웃리치 메시지 작성",
-      "prompt": "Resume Matcher로 이력서 {resumeId}가 맞춤화된 채용 공고의 채용 담당자에게 보낼 짧은 메시지를 작성하고, 그 이력서에 저장해 줘."
+    "answerLabel": "질문에 대한 답변: {question}",
+    "placeholder": "답변을 입력하세요...",
+    "save": "저장",
+    "confirm": "준비됨으로 표시",
+    "copy": "복사",
+    "copied": "답변을 복사했습니다",
+    "saved": "답변을 저장했습니다",
+    "deleted": "질문을 삭제했습니다",
+    "delete": "삭제",
+    "draftHint": "에이전트가 초안으로 작성했습니다. 확인한 뒤 준비됨으로 표시하세요.",
+    "addLabel": "질문 추가",
+    "addPlaceholder": "채용 담당자가 물어본 질문",
+    "add": "질문 추가",
+    "emptyTitle": "아직 답변이 없습니다",
+    "emptyDescription": "아래에서 질문을 추가하세요.",
+    "openResume": "이력서 열기",
+    "deleteTitle": "이 질문을 삭제할까요?",
+    "deleteDescription": "질문과 답변이 삭제됩니다.",
+    "questions": {
+      "salary_expectation": "이 직무의 희망 급여는 얼마인가요?",
+      "work_authorization": "이 직무가 있는 국가에서 일할 자격이 있나요, 아니면 비자 스폰서가 필요한가요?",
+      "reason_for_leaving": "현재 직장을 떠나려는 이유는 무엇인가요?",
+      "management_experience": "관리 경험을 간단히 설명해 주세요.",
+      "about_yourself": "자기소개를 해 주세요.",
+      "next_role": "다음 직무에서 무엇을 원하나요?",
+      "biggest_achievement": "가장 자랑스러운 성과는 무엇인가요?",
+      "setback": "일이 잘못되었던 경험과 그때 어떻게 대처했는지 말해 주세요.",
+      "questions_for_us": "저희에게 궁금한 점이 있나요?",
+      "why_role": "왜 이 회사의 이 직무를 원하나요?",
+      "strengths": "주요 강점은 무엇인가요?",
+      "why_fit": "왜 이 직무에 잘 맞나요?",
+      "why_country": "왜 이 직무가 있는 국가로 옮기고 싶나요?"
     },
-    "interviewPrep": {
+    "elsewhere": "급여와 취업 자격은 직무에 따라 달라지므로 각 지원에서 답합니다. 통보 기간, 현재 보수, 이주, 근무 형태, 언어는 마스터 이력서에 들어 있습니다.",
+    "elsewhereLink": "마스터 이력서 열기",
+    "fromMaster": "마스터 이력서에서",
+    "fromMasterHint": "마스터 이력서에서 가져온 내용입니다. 모든 지원에서 바꾸려면 거기서 수정하고, 이 지원에서만 다르게 답하려면 여기에 입력하세요.",
+    "aboutYou": {
+      "title": "나에 대해 (마스터 이력서에서)",
+      "description": "채용 담당자는 이것들도 묻습니다. 어떤 직무든 답이 같으므로 마스터 이력서에 보관하고 여기서 다시 묻지 않습니다.",
+      "missing": "아직 답하지 않음",
+      "edit": "마스터 이력서에서 답하기"
+    },
+    "fill": "답변 채우기",
+    "fillRunning": "작성 중"
+  },
+  "sections": {
+    "label": "섹션",
+    "applications": "지원 현황",
+    "board": "보드",
+    "career": "마스터 이력서",
+    "answers": "답변",
+    "settings": "설정"
+  },
+  "activity": {
+    "title": "활동",
+    "label": "받은 답장을 붙여 넣거나 메모를 작성하세요",
+    "hint": "받은 이메일을 그대로 붙여 넣으세요. 어떤 언어든 괜찮습니다. 불합격 통보, 면접 안내, 입사 제안, 채용 담당자의 질문이면 이 지원 건이 알맞은 단계로 이동합니다.",
+    "placeholder": "여기에 메시지를 붙여 넣으세요…",
+    "add": "추가",
+    "addNote": "메모로만 저장",
+    "failed": "저장하지 못했습니다. 다시 시도하세요.",
+    "moved": "{status} 단계로 이동했습니다",
+    "undone": "{status} 단계로 되돌렸습니다",
+    "undo": "실행 취소",
+    "suggested": "{status} 단계에 해당할 수 있습니다",
+    "moveThere": "{status} 단계로 이동",
+    "saved": "활동 목록에 저장했습니다.",
+    "empty": "아직 아무것도 없습니다. 답장, 메모, 단계 이동이 여기에 표시됩니다.",
+    "movedFromTo": "{from} 단계에서 {to} 단계로 이동했습니다",
+    "reply": "답장",
+    "note": "메모",
+    "delete": "이 항목 삭제",
+    "signals": {
+      "rejection": "답장: 불합격",
+      "offer": "답장: 입사 제안",
+      "interview": "답장: 면접 안내",
+      "response": "답장: 채용 담당자의 질문",
+      "received": "답장: 지원서 접수"
+    }
+  },
+  "fit": {
+    "title": "이 공고와의 적합도",
+    "gapQuestion": "{keyword} 관련 경험",
+    "kinds": {
+      "required": "필수",
+      "preferred": "우대"
+    },
+    "onFile": "기록됨",
+    "haveThis": "경험 있음",
+    "describeLabel": "{keyword} 관련해서 어떤 일을 했나요?",
+    "describePlaceholder": "어디에서, 얼마 동안 했고 어떤 결과가 있었는지 적어 주세요. 본인의 표현이 가장 좋습니다.",
+    "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+    "save": "내 마스터 이력서에 추가",
+    "bands": {
+      "strong": "높은 일치도",
+      "good": "지원해 볼 만함",
+      "stretch": "다소 무리"
+    },
+    "covered": "이 공고가 요구하는 {total}가지 중 {covered}가지가 마스터 이력서에 있습니다.",
+    "requiredCovered": "필수 요건은 {percent}% 충족합니다.",
+    "advice": {
+      "strong": "이력서가 이미 이 공고와 같은 표현으로 쓰여 있습니다. 몇 가지 부족한 점만 확인하고 지원서를 만드세요.",
+      "good": "대부분 충족합니다. 부족한 점을 살펴보고 실제로 갖춘 것은 추가하세요. 나머지는 빠져 있다는 점을 알고 지원하세요.",
+      "stretch": "이 공고는 이력서에 없는 것을 많이 요구합니다. 빠뜨린 경험을 추가하거나, 이 공고에 시간을 들일 가치가 있는지 판단하세요."
+    },
+    "strongTitle": "강점 ({count})",
+    "strongEmpty": "아직 이력서에 이 공고의 요건과 일치하는 내용이 없습니다.",
+    "gapsTitle": "부족한 점 ({count})",
+    "gapsEmpty": "부족한 점이 없습니다. 공고가 요구하는 모든 것이 이력서에 있습니다.",
+    "gapsHint": "해당하는 경험이 있다면 알려 주세요. 마스터 이력서에 추가됩니다. 그대로 둔 부족한 점은 경험으로 적지 않습니다.",
+    "addedNote": "마스터 이력서에 추가됨: {count}개. 에이전트가 이 지원을 만들 때 사용합니다.",
+    "emptyTitle": "아직 이 공고를 읽지 않았습니다",
+    "emptyAgent": "에이전트가 공고의 요구 사항을 읽고 요건마다 마스터 이력서와 대조합니다. 끝나는 즉시 일치도, 이력서에 있는 것, 부족한 점이 여기에 표시됩니다.",
+    "emptyModel": "앱이 공고의 요구 사항을 뽑아 마스터 이력서와 비교합니다. 무언가를 작성하기 전에 일치도, 강점, 부족한 점을 먼저 볼 수 있습니다.",
+    "showAll": "{count}개 모두 보기",
+    "partlyCovered": "{count}가지는 일부만 있습니다.",
+    "partlyTitle": "일부 충족 ({count})",
+    "judgedNote": "에이전트가 요건을 하나씩 마스터 이력서와 대조했습니다. 각 항목 아래의 인용문은 이력서에 있는 문장입니다.",
+    "wordMatchNote": "이것은 단어 일치입니다. 공고와 똑같은 표현이 이력서에 있는지만 보기 때문에, 같은 내용을 다른 말로 썼다면 낮게 나옵니다.",
+    "judgingTitle": "에이전트가 이 공고를 마스터 이력서와 비교하고 있습니다",
+    "gapsOnlyPartly": "완전히 빠진 것은 없습니다. 이력서에 일부만 있는 항목을 확인하세요."
+  },
+  "rejection": {
+    "title": "이 불합격이 알려 주는 것",
+    "stageLabel": "어느 단계에서 끝났나요?",
+    "stages": {
+      "resume": "서류 단계",
+      "screen": "첫 연락 이후",
+      "interview": "면접 이후",
+      "offer": "입사 제안 단계"
+    },
+    "stageHints": {
+      "resume": "사람의 답장이 없었습니다. 서류만으로 결정되었습니다.",
+      "screen": "채용 담당자가 메일이나 전화를 했고, 거기서 멈췄습니다.",
+      "interview": "팀과 이야기를 나눴지만, 다른 사람이 선택되었습니다.",
+      "offer": "입사 제안까지 갔지만 성사되지 않았습니다."
+    },
+    "guideTitle": "보완할 점",
+    "guide": {
+      "resume": {
+        "1": "이력서가 통과하지 못하고 있습니다. 이 페이지에 있는 공고 대비 부족한 점과 비교해 보고, 정직하게 채울 수 있는 것은 채우세요.",
+        "2": "공고의 직무명과 핵심 요건을 공고에 쓰인 표현 그대로 요약과 첫 글머리 항목에 넣으세요.",
+        "3": "해당 국가의 관행을 확인하세요: 분량, 언어, 레이아웃. 2단 구성이거나 너무 긴 이력서는 사람이 읽기도 전에 탈락할 수 있습니다."
+      },
+      "screen": {
+        "1": "이력서는 통하고 있습니다. 막히는 곳은 첫 대화입니다. 급여, 퇴사 통보 기간, 취업 자격에 대한 답변을 점검하세요.",
+        "2": "내가 누구이고 왜 이 직무인지 1분 안에 말할 수 있도록 준비하고, 소리 내어 연습하세요.",
+        "3": "급여가 문제였다면 이 국가에서 통용되는 방식으로 희망 범위를 제시하고, 더 일찍 말하세요."
+      },
+      "interview": {
+        "1": "거의 다 왔습니다. 받은 질문을 기억이 남아 있을 때 모두 적어 두세요.",
+        "2": "가장 아쉬웠던 답변 두 개를 골라 각각 이야기로 만드세요: 상황, 내가 한 일, 달라진 점.",
+        "3": "짧고 정중한 메시지로 채용 담당자에게 피드백을 요청하세요. 답해 주는 경우가 많고, 솔직한 한 줄도 큰 도움이 됩니다."
+      },
+      "offer": {
+        "1": "회사의 최종 선택은 받았습니다. 무엇 때문에 무산되었는지 적어 두세요: 급여, 입사일, 근무지, 업무 범위.",
+        "2": "다음 처우 협의 전에 기준을 정해 두세요: 최저 급여, 가장 늦은 입사일, 양보하지 않을 것.",
+        "3": "연락을 이어 가세요. 한 번 나를 원했던 팀에는 다른 자리가 나는 경우가 많습니다."
+      }
+    },
+    "reasonLabel": "회사 측이 말한 내용",
+    "reasonPlaceholder": "회사 측이 밝힌 이유가 있다면 적으세요.",
+    "lessonsLabel": "앞으로 바꿀 점",
+    "lessonsHint": "한두 줄로 적으세요. 홈 화면에 표시되고, 다음 지원 전에 에이전트에게 전달됩니다.",
+    "lessonsPlaceholder": "예: 마이그레이션 프로젝트를 맨 앞에 쓰기. 시스템 설계 면접 준비하기.",
+    "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+    "save": "저장",
+    "saved": "저장했습니다.",
+    "review": "이 불합격 검토하기",
+    "reviewRunning": "검토 중"
+  },
+  "applicationPage": {
+    "notFoundTitle": "지원",
+    "stage": "단계",
+    "appliedOn": "지원일: {date}",
+    "openPosting": "공고 열기",
+    "refreshFailed": "이 페이지를 새로 고치지 못했습니다. 보이는 내용이 최신이 아닐 수 있습니다.",
+    "errors": {
+      "analyse": "공고를 읽지 못했습니다. 다시 시도하세요.",
+      "translate": "공고를 번역하지 못했습니다. 다시 시도하세요."
+    },
+    "analyse": "공고 읽기",
+    "tailorHere": "내 이력서 만들기",
+    "markApplied": "지원했어요",
+    "next": {
+      "label": "다음 단계",
+      "prepare": {
+        "title": "에이전트에게 이 지원 준비 맡기기",
+        "description": "공고를 읽고 마스터 이력서가 얼마나 맞는지 보여 줍니다. 그런 다음 이 공고와 국가에 맞춘 이력서, 자기소개서, 채용 담당자 답변, 그리고 회사에 대해 읽은 내용을 담은 면접 준비를 작성합니다. 아무것도 전송되지 않습니다. 읽고, 고치고, 결정하는 것은 본인입니다."
+      },
+      "read": {
+        "title": "공고 읽기 맡기기",
+        "description": "필요하면 영어로 번역하고, 요건을 뽑아내고, 마스터 이력서와 비교합니다. 그런 다음 지원할지 결정하세요."
+      },
+      "make": {
+        "title": "결정한 다음 지원서 만들기",
+        "description": "먼저 아래의 부족한 점을 살펴보고 실제로 있는 경험을 추가하세요. 그런 다음 세 가지 문서를 요청하세요: 이 공고와 국가에 맞춘 이력서, 자기소개서, 채용 담당자 질문에 대한 답변."
+      },
+      "send": {
+        "title": "보낼 준비 완료",
+        "description": "문서 작성이 끝났습니다. 지원서를 보낸 다음 여기에서 표시하세요."
+      },
+      "wait": {
+        "title": "답장을 기다리는 중",
+        "description": "답장이 오면 활동에 메시지를 붙여 넣으세요. 지원 건이 알맞은 단계로 자동 이동합니다."
+      },
+      "reply": {
+        "title": "답장이 왔습니다",
+        "description": "저장해 둔 답변으로 질문에 답하고, 첫 통화를 준비하세요."
+      },
+      "interview": {
+        "title": "면접 준비하기",
+        "description": "공고를 다시 읽고, 예상 질문과 들려줄 이야기를 살펴보세요."
+      },
+      "offer": {
+        "title": "입사 제안을 받았습니다",
+        "description": "답장하기 전에 급여, 퇴사 통보 기간, 입사일에 대한 답변을 확인하세요."
+      }
+    },
+    "prep": {
       "title": "면접 준비",
-      "prompt": "Resume Matcher로 이력서 {resumeId}와 그 이력서가 맞춤화된 채용 공고를 읽고 면접 준비를 도와줘: 예상 질문, 들려줄 사례, 내가 물어볼 질문.",
-      "note": "에이전트는 자체 채팅에서 답합니다. 에이전트 모드에서는 면접 준비 내용이 이력서에 저장되지 않습니다."
+      "empty": "아직 저장된 준비 내용이 없습니다.",
+      "questions": "예상 질문",
+      "research": "회사에 대해",
+      "researchNone": "이 준비에는 회사에 대해 읽은 내용이 없습니다.",
+      "fit": "잘 맞는 이유",
+      "practiseHint": "먼저 답을 소리 내어 말해 보세요. 그런 다음 질문을 열어 비교하세요.",
+      "showAnswer": "답변 예시",
+      "showPoints": "준비할 내용",
+      "remember": "기억할 것",
+      "noAnswer": "마스터 이력서에 이 질문에 쓸 내용이 아직 없습니다. 면접 전에 생각해 두세요.",
+      "gaps": "대비할 부족한 점",
+      "stories": "들려줄 이야기",
+      "toAsk": "면접관에게 물어볼 질문",
+      "open": "준비 내용 읽기",
+      "write": "면접 준비하기"
     },
-    "improveWriting": {
-      "title": "문장 개선",
-      "prompt": "Resume Matcher로 이력서 {resumeId}의 문장을 개선해 줘: 문장 라운드를 두 번 진행하고(모든 줄을 기준에 따라 평가하고, 모든 사실을 유지한 채 약한 줄을 다시 쓰고, 확인), 저장해 줘."
+    "posting": {
+      "title": "채용 공고",
+      "version": "버전",
+      "english": "영어",
+      "original": "원문",
+      "originalIn": "원문({language})",
+      "foreign": "이 공고의 언어: {language}",
+      "foreignHint": "결정하기 전에 읽을 수 있도록 영어 버전을 받으세요. 원문은 그대로 유지됩니다.",
+      "translate": "영어로 번역",
+      "foreignAgent": "에이전트가 공고를 읽을 때 영어 버전을 작성합니다. 원문은 그대로 유지됩니다."
+    },
+    "documents": {
+      "title": "내 문서",
+      "resume": "이력서",
+      "coverLetter": "자기소개서",
+      "answers": "채용 담당자 답변",
+      "open": "열기",
+      "notWritten": "아직 작성되지 않음",
+      "emptyTitle": "아직 작성된 문서가 없습니다",
+      "emptyDescription": "이 공고에 맞춘 이력서, 자기소개서, 채용 담당자 답변, 면접 준비가 작성되면 여기에 표시됩니다.",
+      "prep": "면접 준비",
+      "prepSummary": "예상 질문: {questions}. 회사에 대한 메모: {notes}.",
+      "read": "읽기",
+      "write": "작성하기"
+    }
+  },
+  "apply": {
+    "title": "새 지원",
+    "subtitle": "공고를 추가하세요. 보드에 저장되고, 무언가를 작성하기 전에 얼마나 맞는지 먼저 볼 수 있습니다.",
+    "subtitleAgent": "공고를 추가하세요. 보드에 저장되고 에이전트에게 전달되며, 에이전트가 얼마나 맞는지 보여 주고 문서를 작성합니다.",
+    "linkLabel": "공고 링크",
+    "linkHint": "선택 사항입니다. 앱이 페이지를 읽어 아래 텍스트를 채웁니다. 일부 채용 사이트는 이를 차단합니다. 그럴 때는 텍스트를 붙여 넣으세요.",
+    "linkRead_action": "링크 읽기",
+    "linkReading": "읽는 중…",
+    "linkRead": "페이지에서 {count}자를 읽었습니다. 아래 텍스트를 확인하세요.",
+    "linkFailed": "해당 페이지를 읽지 못했습니다. 대신 공고 텍스트를 붙여 넣으세요.",
+    "postingLabel": "채용 공고",
+    "postingHint": "어떤 언어든 괜찮습니다. 요건까지 포함해 전체를 붙여 넣으세요.",
+    "postingPlaceholder": "여기에 채용 공고를 붙여 넣으세요…",
+    "tooLong": "여기에 넣을 수 있는 공고 길이를 넘었습니다. 직무와 관련 없는 부분을 지우세요.",
+    "roleLabel": "직무명",
+    "companyLabel": "회사",
+    "optionalHint": "비워 두면 가능한 경우 공고에서 읽어 옵니다.",
+    "locationLabel": "도시",
+    "locationHint": "또는 “원격”.",
+    "saveFailed": "공고를 저장하지 못했습니다. 다시 시도하세요.",
+    "save": "공고 저장",
+    "saveHint": "아직 아무것도 작성되거나 전송되지 않습니다. 적합도를 본 다음 결정하세요.",
+    "saveHintAgent": "저장하면 에이전트가 작업을 시작합니다. 에이전트 세션을 열어 둘 필요가 없습니다. 아무것도 전송되지 않습니다. 작성된 내용을 읽고 결정하세요.",
+    "saveAndPrepare": "저장하고 준비",
+    "saveHintQueued": "공고가 저장되고 에이전트를 기다립니다. 지원 페이지에서 시작할 수 있습니다. 아무것도 전송되지 않습니다."
+  },
+  "career": {
+    "title": "내 마스터 이력서",
+    "subtitle": "나에 관한 모든 것을 담은 단 하나의 기록입니다. 모든 직무, 숫자, 이야기, 규칙이 들어갑니다. 누구에게도 보내지 않으며, 공고마다 여기서 이력서를 만들어 냅니다.",
+    "loadFailed": "마스터 이력서를 불러오지 못했습니다.",
+    "saveFailed": "저장하지 못했습니다. 다시 시도하세요.",
+    "questionStatus": {
+      "open": "내 입력 대기 중",
+      "answered": "마스터 이력서에 추가됨",
+      "merged": "마스터 이력서에 추가됨",
+      "skipped": "건너뜀",
+      "document": "문서에서 읽음"
+    },
+    "answerPlaceholder": "본인의 표현으로 답하세요. 수치, 이름, 성과가 가장 도움이 됩니다.",
+    "saveAnswer": "답변 저장",
+    "skip": "건너뛰기",
+    "deleteQuestion": "이 질문 삭제",
+    "ownNote": "이력서에 추가할 내용",
+    "kinds": {
+      "resume": "이력서(CV)",
+      "cover_letter": "자기소개서",
+      "job_description": "채용 공고",
+      "notes": "메모"
+    },
+    "sources": {
+      "heading": "3. 기타 문서",
+      "description": "예전 이력서, 자기소개서, 거쳐 온 직무나 원하는 직무의 채용 공고. 마스터 이력서에 빠진 내용이 있는지 에이전트가 읽습니다.",
+      "kindLabel": "무엇을 추가하나요?",
+      "upload": "파일 업로드",
+      "uploading": "파일 읽는 중…",
+      "uploadHint": "PDF, DOCX, TXT 또는 Markdown. 한 번에 최대 10개, 파일당 4 MB까지.",
+      "added": "추가된 파일: {count}개.",
+      "failedTitle": "일부 파일을 추가하지 못했습니다",
+      "pasteLabel": "또는 텍스트 붙여 넣기",
+      "pastePlaceholder": "프로젝트 설명, 인사 평가, 면접에서 들려주는 이야기…",
+      "pasteAdd": "텍스트 추가",
+      "remove": "{title} 삭제"
+    },
+    "questions": {
+      "heading": "2. 대기 중인 질문",
+      "open": "내 입력 대기 중: {count}개",
+      "description": "에이전트는 한 번에 다섯 개를 넘지 않는 적은 질문만 하며, 이력서에 필요하지만 마스터 이력서에 없는 것만 묻습니다. 빠진 수치, 팀 규모, 날짜 같은 것입니다. 문서에 적힌 미해결 질문도 여기에 있습니다. 여기나 에이전트의 채팅에서 답하거나 건너뛰세요.",
+      "noAgent": "문서에 적어 둔 미해결 질문이 여기에 표시됩니다. 그 밖에 빠진 내용은 아래에서 추가하세요.",
+      "ask": "이력서에 부족한 것을 물어보게 하기",
+      "emptyTitle": "아직 질문이 없습니다",
+      "emptyDescription": "먼저 마스터 이력서를 올리세요. 질문은 거기에 빠진 내용에서 나옵니다.",
+      "general": "일반",
+      "addsHint": "저장한 답변은 모두 마스터 이력서에 기록됩니다.",
+      "skipAll": "대기 중인 질문 {count}개 건너뛰기"
+    },
+    "own": {
+      "heading": "직접 추가하기",
+      "description": "마스터 이력서에 아직 없는 내용입니다. 지원 페이지에서 추가한 부족 요건도 여기에 들어옵니다.",
+      "topicLabel": "주제",
+      "topicPlaceholder": "예: 인시던트 대응",
+      "factLabel": "내가 한 일",
+      "factPlaceholder": "어디에서, 얼마 동안 했고 어떤 결과가 있었는지.",
+      "add": "내 마스터 이력서에 추가"
+    },
+    "master": {
+      "heading": "4. 이력서에 반영하기",
+      "description": "이력서는 마스터 이력서를 구조화한 사본에서 만들어집니다. 새 버전을 올리거나 답변을 추가한 뒤에는 에이전트에게 그 사본을 최신으로 맞추게 하세요.",
+      "waiting": "이력서에 아직 반영되지 않은 새 답변: {count}개",
+      "build": "마스터 이력서로 업데이트"
+    },
+    "document": {
+      "heading": "1. 문서",
+      "upload": "마스터 이력서 업로드",
+      "replace": "새 버전 업로드",
+      "uploading": "파일을 읽는 중…",
+      "failed": "파일을 읽지 못했습니다. PDF, DOCX, Markdown 또는 텍스트 파일로 시도해 보세요.",
+      "hint": "PDF, DOCX, Markdown 또는 텍스트, 최대 4 MB.",
+      "emptyTitle": "아직 마스터 이력서가 없습니다",
+      "emptyDescription": "경력을 가장 자세히 정리한 문서를 올리세요. 긴 파일 하나여도 괜찮습니다. 여기 있는 내용은 어디에도 전송되지 않습니다.",
+      "noDocumentTitle": "아직 문서가 없습니다",
+      "noDocument": "이 마스터 이력서는 앱에서 만들어져 바탕이 되는 문서가 없습니다. 문서를 올리거나 아래 질문에 답해 내용을 추가하세요.",
+      "meta": "{count}자, {date} 업데이트",
+      "about": "보내기 위한 문서가 아니라 나의 전체 기록입니다. PDF로, 또는 수정해서 다시 업로드할 수 있는 텍스트 파일로 사본을 내려받을 수 있습니다. 보내는 이력서는 각 지원 페이지에서 만들고, 디자인도 거기서 고릅니다.",
+      "downloadPdf": "PDF 내려받기",
+      "downloadText": "텍스트 파일 내려받기",
+      "downloadFailed": "PDF를 만들지 못했습니다. 다시 시도하거나 텍스트 파일을 내려받으세요.",
+      "viewLabel": "내 마스터 이력서",
+      "uploaded": "마스터 이력서를 저장했습니다.",
+      "replaced": "새 버전을 저장했습니다. 이전 버전은 '기타 문서'에 보관됩니다.",
+      "questionsFound": "문서에서 찾은 미해결 질문: {count}개. 아래에 나열되어 있습니다.",
+      "needsBaseTitle": "아직 이력서용으로 읽지 않았습니다",
+      "needsBase": "이력서는 이 문서를 구조화한 사본에서 만들어집니다. 에이전트에게 한 번 읽게 하세요. 그러면 새 지원을 시작할 수 있습니다.",
+      "needsBaseModel": "앱이 이 문서를 이력서용으로 읽지 못했습니다. 설정에서 모델을 확인한 뒤 다시 올려 주세요.",
+      "showAll": "문서 전체 보기",
+      "showLess": "접기",
+      "replacedAgent": "이력서에는 아직 이전 버전이 쓰이고 있습니다. 에이전트에게 이 버전으로 업데이트하게 하세요."
+    },
+    "aboutTopic": "나에 대해",
+    "about": {
+      "current_compensation": "현재 보수는 얼마인가요?",
+      "notice_period": "퇴사 통보 기간은 얼마이며, 언제부터 근무할 수 있나요?",
+      "relocation": "직무를 위해 이주할 의향이 있나요?",
+      "work_mode": "원격, 하이브리드, 출근 중 어떤 근무 형태를 선호하나요?",
+      "languages": "어떤 언어를 어느 수준으로 구사하나요?"
+    },
+    "questionPurpose": "이력서의 이 문장을 위해: {line}"
+  },
+  "insights": {
+    "heading": "내 지원 현황이 알려 주는 것",
+    "sent": "지원 완료",
+    "replyRate": "사람이 답장함",
+    "interviews": "면접",
+    "offers": "입사 제안",
+    "focusTitle": "불합격 대부분({count}건)이 여기서 끝납니다: {stage}",
+    "gapsTitle": "공고마다 요구하지만 이력서에 없는 것",
+    "gapsHint": "숫자는 해당 요건을 요구하는 공고 수입니다. 해당하는 경험이 있다면 마스터 이력서에 추가하세요.",
+    "waitingTitle": "아직 답장 없음",
+    "waitingDays": "{days}일째입니다. 짧게 후속 연락을 해도 괜찮습니다.",
+    "lessonsTitle": "바꾸기로 한 것"
+  },
+  "agentRun": {
+    "running": {
+      "title": "에이전트가 마스터 이력서를 읽고 있습니다",
+      "body": "문서를 읽어 이력서의 바탕이 되는 사본에 반영한 다음, 문서에 빠진 내용을 질문합니다. 보통 1~2분 걸립니다. 계속 작업해도 됩니다. 이 페이지는 자동으로 갱신됩니다.",
+      "short": "읽는 중"
+    },
+    "done": {
+      "title": "에이전트가 마스터 이력서를 읽었습니다",
+      "hide": "숨기기"
+    },
+    "failed": {
+      "title": "에이전트가 마스터 이력서를 읽지 못했습니다",
+      "retry": "다시 시도"
+    },
+    "notRead": "이력서는 이 문서의 구조화된 사본에서 만들어지는데, 아직 아무것도 이 문서를 읽지 않았습니다.",
+    "start": "에이전트에게 읽히기",
+    "startFailed": "시작하지 못했습니다. 잠시 후 다시 시도하세요.",
+    "auto": {
+      "label": "열린 에이전트가 없으면 Claude Code 시작",
+      "description": "대기 중인 에이전트 세션이 없을 때 마스터 이력서를 올리거나 공고를 저장하면, 앱이 이 컴퓨터에서 Claude Code를 실행해 작업합니다. 지원 전체를 준비하는 데는 마스터 이력서를 한 번 읽는 것보다 훨씬 많은 사용량이 듭니다. 사용량은 모델과 문서 길이에 따라 달라지며, 본인의 Claude Code 사용량에 포함됩니다.",
+      "saveFailed": "이 설정을 저장하지 못했습니다."
+    },
+    "startApp": "지금 Claude Code 시작",
+    "queued": {
+      "title": "에이전트를 기다리는 중",
+      "body": "마스터 이력서가 대기열에 있습니다. 이 프로젝트에서 이 앱의 스킬을 불러온 에이전트 세션이 열리면 바로 읽습니다. 나중이어도 사라지는 것은 없습니다.",
+      "pickingUp": "에이전트가 작업을 받고 있습니다",
+      "short": "대기 중"
+    },
+    "ask": {
+      "running": "에이전트가 이력서에 아직 부족한 것을 확인하고 있습니다",
+      "body": "마스터 이력서와 답변을 읽고, 이력서의 한 문장에 빠진 사실만 묻습니다. 마스터 이력서는 언젠가 채워집니다. 빠진 것이 없으면 그렇다고 알리고 아무것도 묻지 않습니다. 보통 1분 정도 걸립니다.",
+      "done": "에이전트가 마스터 이력서를 확인했습니다",
+      "failed": "에이전트가 마스터 이력서를 확인하지 못했습니다",
+      "short": "확인 중"
+    },
+    "application": {
+      "running": "에이전트가 이 지원을 준비하고 있습니다",
+      "body": "먼저 공고를 읽어 적합도가 일찍 표시됩니다. 그런 다음 이력서, 자기소개서, 채용 담당자 답변, 면접 준비를 작성합니다. 지원 전체에는 시간이 걸리며, 30분 정도 걸리는 경우가 많습니다. 이 페이지를 떠나도 됩니다. 내용은 자동으로 채워집니다.",
+      "queued": "이 공고가 대기열에 있습니다. 이 프로젝트에서 이 앱의 스킬을 불러온 에이전트 세션이 열리면 바로 지원 전체를 준비합니다. 나중이어도 사라지는 것은 없습니다.",
+      "done": "에이전트가 이 지원을 준비했습니다",
+      "failed": "에이전트가 이 지원을 끝내지 못했습니다",
+      "start": "내 에이전트에게 맡기기",
+      "progress": "지금까지 완료된 것",
+      "written": "(완료)",
+      "pending": "(아직)",
+      "steps": {
+        "posting": "공고 읽기",
+        "fit": "적합도 판단",
+        "resume": "이력서",
+        "coverLetter": "자기소개서",
+        "answers": "채용 담당자 답변",
+        "prep": "면접 준비"
+      },
+      "queuedStart": "이 공고는 저장되어 대기 중입니다. 버튼을 누르면 앱이 이 컴퓨터에서 Claude Code를 시작해 지원 전체를 준비합니다. 에이전트 세션을 열어 둘 필요가 없습니다."
+    },
+    "answers": {
+      "running": "에이전트가 답변을 작성하고 있습니다",
+      "body": "비어 있는 답변을 마스터 이력서에서 초안으로 작성하며, 지원의 경우 공고도 함께 사용합니다. 이미 있는 답변은 그대로 둡니다. 보통 몇 분 걸립니다. 계속 작업해도 됩니다. 이 페이지는 자동으로 업데이트됩니다.",
+      "queued": "답변이 대기열에 있습니다. 이 프로젝트에서 이 앱의 스킬을 불러온 에이전트 세션이 열리면 바로 작성됩니다. 나중이어도 사라지는 것은 없습니다.",
+      "queuedStart": "답변이 대기 중입니다. 버튼을 누르면 앱이 이 컴퓨터에서 Claude Code를 시작해 작성합니다. 에이전트 세션을 열어 둘 필요가 없습니다.",
+      "done": "에이전트가 답변을 작성했습니다",
+      "failed": "에이전트가 답변을 작성하지 못했습니다"
+    },
+    "rejection": {
+      "running": "에이전트가 이 불합격을 검토하고 있습니다",
+      "body": "공고, 보낸 내용, 상대의 답장을 읽고, 무엇이 결정적이었을 가능성이 가장 높은지와 바꿀 점을 저장합니다. 여기에 쓴 내용은 그대로 남습니다. 보통 몇 분 걸립니다.",
+      "queued": "검토가 대기열에 있습니다. 이 프로젝트에서 이 앱의 스킬을 불러온 에이전트 세션이 열리면 바로 진행됩니다. 나중이어도 사라지는 것은 없습니다.",
+      "queuedStart": "검토가 대기 중입니다. 버튼을 누르면 앱이 이 컴퓨터에서 Claude Code를 시작해 진행합니다. 에이전트 세션을 열어 둘 필요가 없습니다.",
+      "done": "에이전트가 이 불합격을 검토했습니다",
+      "failed": "에이전트가 이 불합격을 검토하지 못했습니다"
     }
   }
 }

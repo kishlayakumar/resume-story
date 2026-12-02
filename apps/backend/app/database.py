@@ -1,4 +1,4 @@
-"""SQLAlchemy data layer for Resume Matcher (SQLite, or PostgreSQL via DATABASE_URL).
+"""SQLAlchemy data layer for Resume Story (SQLite, or PostgreSQL via DATABASE_URL).
 
 This is a behavior-preserving replacement for the original TinyDB wrapper. The
 ``Database`` facade keeps the same method names/signatures and returns **plain
@@ -35,10 +35,15 @@ from app.db_engine import (
 )
 from app.db_url import validate_schema_name
 from app.models import (
+    AgentTask,
+    Answer,
     ApiKey,
     Application,
+    ApplicationEvent,
     Improvement,
     Job,
+    ProfileDocument,
+    ProfileQuestion,
     QueueItem,
     Resume,
     TailoringPreview,
@@ -61,8 +66,9 @@ _JOB_CORE_FIELDS = frozenset({"job_id", "content", "resume_id", "created_at"})
 ProcessingFinishOutcome = Literal["committed", "stale", "missing"]
 QueueDeleteOutcome = Literal["deleted", "missing", "in_progress"]
 
-# A user keeps at most this many master resumes (career tracks).
-MAX_MASTER_RESUMES = 5
+# A user keeps at most this many master resumes: one by default, up to five
+# career tracks when MAX_MASTER_RESUMES is raised in the environment.
+MAX_MASTER_RESUMES = settings.max_master_resumes
 
 # A resume's formatting remembers the save order of this many recent builder sessions.
 TEMPLATE_SETTINGS_SESSIONS_KEPT = 20
@@ -130,7 +136,7 @@ def _now() -> str:
 
 
 class Database:
-    """Async SQLAlchemy facade for resume matcher data."""
+    """Async SQLAlchemy facade for the app's data."""
 
     def __init__(
         self,
@@ -297,6 +303,88 @@ class Database:
             "role": row.role,
             "applied_at": row.applied_at,
             "notes": row.notes,
+            "rejection_stage": row.rejection_stage,
+            "rejection_reason": row.rejection_reason,
+            "lessons": row.lessons,
+            "position": row.position,
+            "created_at": row.created_at,
+            "updated_at": row.updated_at,
+        }
+
+    @staticmethod
+    def _event_to_dict(row: ApplicationEvent) -> dict[str, Any]:
+        return {
+            "event_id": row.event_id,
+            "application_id": row.application_id,
+            "kind": row.kind,
+            "body": row.body,
+            "from_status": row.from_status,
+            "to_status": row.to_status,
+            "signal": row.signal,
+            "evidence": row.evidence,
+            "created_at": row.created_at,
+        }
+
+    @staticmethod
+    def _document_to_dict(
+        row: ProfileDocument, *, with_content: bool = True
+    ) -> dict[str, Any]:
+        content = row.content or ""
+        doc: dict[str, Any] = {
+            "document_id": row.document_id,
+            "kind": row.kind,
+            "title": row.title,
+            "filename": row.filename,
+            "characters": len(content),
+            "excerpt": " ".join(content.split())[:240],
+            "created_at": row.created_at,
+        }
+        if with_content:
+            doc["content"] = content
+        return doc
+
+    @staticmethod
+    def _question_to_dict(row: ProfileQuestion) -> dict[str, Any]:
+        return {
+            "question_id": row.question_id,
+            "key": row.key,
+            "topic": row.topic,
+            "question": row.question,
+            "purpose": row.purpose or "",
+            "answer": row.answer,
+            "status": row.status,
+            "source": row.source,
+            "job_id": row.job_id,
+            "position": row.position,
+            "created_at": row.created_at,
+            "updated_at": row.updated_at,
+        }
+
+    @staticmethod
+    def _agent_task_to_dict(row: AgentTask) -> dict[str, Any]:
+        return {
+            "task_id": row.task_id,
+            "kind": row.kind,
+            "subject_id": row.subject_id,
+            "status": row.status,
+            "worker": row.worker,
+            "summary": row.summary,
+            "error": row.error,
+            "cost_usd": row.cost_usd,
+            "created_at": row.created_at,
+            "started_at": row.started_at,
+            "finished_at": row.finished_at,
+        }
+
+    @staticmethod
+    def _answer_to_dict(row: Answer) -> dict[str, Any]:
+        return {
+            "answer_id": row.answer_id,
+            "resume_id": row.resume_id,
+            "key": row.key,
+            "question": row.question,
+            "answer": row.answer,
+            "status": row.status,
             "position": row.position,
             "created_at": row.created_at,
             "updated_at": row.updated_at,
@@ -638,6 +726,8 @@ class Database:
             await session.execute(
                 delete(TailoringPreview).where(TailoringPreview.source_id == resume_id)
             )
+            # A deleted resume takes the answers written for its application with it.
+            await session.execute(delete(Answer).where(Answer.resume_id == resume_id))
             was_default = row.is_default_master
             await session.delete(row)
             if was_default:
@@ -1229,17 +1319,23 @@ class Database:
         company: str | None = None,
         role: str | None = None,
         notes: str | None = None,
+        metadata: dict[str, Any] | None = None,
     ) -> dict[str, Any]:
-        """Commit a pasted job and its tracker card together, or roll back both."""
+        """Commit a pasted job and its tracker card together, or roll back both.
+
+        ``metadata`` holds what else is known about the posting (country,
+        location, link, language) and is stored beside company and role.
+        """
+        details: dict[str, Any] = copy.deepcopy(metadata) if metadata else {}
+        if company or role:
+            details.update({"company": company, "role": role})
         async with self._write_session() as session:
             job = Job(
                 job_id=str(uuid4()),
                 content=content,
                 resume_id=resume_id,
                 created_at=_now(),
-                metadata_json=(
-                    {"company": company, "role": role} if company or role else {}
-                ),
+                metadata_json=details,
             )
             session.add(job)
             await session.flush()
@@ -1269,7 +1365,9 @@ class Database:
         """Create a tracker card, deduped on (job_id, resume_id).
 
         If a card for the same job+resume already exists it is returned as-is
-        (survives double-submit / retried confirms).
+        (survives double-submit / retried confirms). A job saved before its
+        resume existed has a card holding the master resume: that card takes
+        the new resume and, if it is still in Saved, moves to ``status``.
         """
         # A replay needs only a read. Recheck under the reservation before an
         # insert so concurrent new cards still share the position allocation.
@@ -1281,6 +1379,30 @@ class Database:
             )
             if found is not None:
                 return self._application_to_dict(found)
+            # A card that holds a master resume is waiting for this job's resume.
+            waiting = (
+                await session.execute(
+                    select(Application.application_id)
+                    .join(Resume, Resume.resume_id == Application.resume_id)
+                    .where(Application.job_id == job_id, Resume.is_master.is_(True))
+                    .limit(1)
+                )
+            ).first()
+        if waiting is not None:
+            claimed = await self.claim_job_application(
+                job_id=job_id,
+                resume_id=resume_id,
+                master_resume_id=master_resume_id,
+                company=company,
+                role=role,
+            )
+            if claimed is not None:
+                if claimed["status"] == "saved" and status != "saved":
+                    moved = await self.update_application(
+                        claimed["application_id"], {"status": status}
+                    )
+                    return moved or claimed
+                return claimed
         async with self._write_session() as session:
             existing = await session.execute(
                 select(Application).where(
@@ -1361,7 +1483,15 @@ class Database:
             new_status = updates.get("status", old_status)
             target_position = updates.get("position", None)
 
-            for key in ("company", "role", "applied_at", "notes"):
+            for key in (
+                "company",
+                "role",
+                "applied_at",
+                "notes",
+                "rejection_stage",
+                "rejection_reason",
+                "lessons",
+            ):
                 if key in updates:
                     setattr(row, key, updates[key])
 
@@ -1398,10 +1528,131 @@ class Database:
                 ordered.insert(target_position, row)
                 for index, item in enumerate(ordered):
                     item.position = index
+                if old_status != new_status:
+                    session.add(
+                        ApplicationEvent(
+                            event_id=str(uuid4()),
+                            application_id=application_id,
+                            kind="status",
+                            body="",
+                            from_status=old_status,
+                            to_status=new_status,
+                            created_at=_now(),
+                        )
+                    )
 
             row.updated_at = _now()
             await session.commit()
             return self._application_to_dict(row)
+
+    async def claim_job_application(
+        self,
+        *,
+        job_id: str,
+        resume_id: str,
+        master_resume_id: str | None,
+        company: str | None = None,
+        role: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Point the job's saved card at the resume tailored for it.
+
+        A job saved before any resume exists gets a card that holds the master
+        resume. Returns that card, now holding ``resume_id``, or None when the
+        job has no such card.
+        """
+        async with self._write_session() as session:
+            cards = (
+                (
+                    await session.execute(
+                        select(Application)
+                        .where(Application.job_id == job_id)
+                        .order_by(Application.created_at)
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            for card in cards:
+                if card.resume_id == resume_id:
+                    return self._application_to_dict(card)
+            incoming = await session.get(Resume, resume_id)
+            if incoming is None or incoming.is_master:
+                return None
+            for card in cards:
+                held = await session.get(Resume, card.resume_id)
+                if held is None or not held.is_master:
+                    continue
+                card.resume_id = resume_id
+                card.master_resume_id = master_resume_id
+                card.company = card.company or company
+                card.role = card.role or role
+                card.updated_at = _now()
+                await session.commit()
+                return self._application_to_dict(card)
+            return None
+
+    async def list_applications_for_job(self, job_id: str) -> list[dict[str, Any]]:
+        """The tracker cards of one job, oldest first."""
+        async with self._session() as session:
+            result = await session.execute(
+                select(Application)
+                .where(Application.job_id == job_id)
+                .order_by(Application.created_at)
+            )
+            return [self._application_to_dict(row) for row in result.scalars().all()]
+
+    # -- Card timeline --------------------------------------------------------
+
+    async def add_application_event(
+        self,
+        application_id: str,
+        *,
+        kind: str,
+        body: str = "",
+        signal: str | None = None,
+        evidence: str | None = None,
+    ) -> dict[str, Any] | None:
+        """Add a note or a pasted reply to a card's timeline; None when the card is gone."""
+        async with self._write_session() as session:
+            if await session.get(Application, application_id) is None:
+                return None
+            row = ApplicationEvent(
+                event_id=str(uuid4()),
+                application_id=application_id,
+                kind=kind,
+                body=body,
+                signal=signal,
+                evidence=evidence,
+                created_at=_now(),
+            )
+            session.add(row)
+            await session.commit()
+            return self._event_to_dict(row)
+
+    async def list_application_events(
+        self, application_id: str | None = None
+    ) -> list[dict[str, Any]]:
+        """A card's timeline, oldest first; every card's when no id is given."""
+        async with self._session() as session:
+            stmt = select(ApplicationEvent)
+            if application_id is not None:
+                stmt = stmt.where(ApplicationEvent.application_id == application_id)
+            result = await session.execute(
+                stmt.order_by(ApplicationEvent.created_at, ApplicationEvent.event_id)
+            )
+            return [self._event_to_dict(row) for row in result.scalars().all()]
+
+    async def delete_application_event(
+        self, application_id: str, event_id: str
+    ) -> bool:
+        """Remove one timeline entry of a card."""
+        async with self._write_session() as session:
+            row = await session.get(ApplicationEvent, event_id)
+            if row is None or row.application_id != application_id:
+                return False
+            await session.delete(row)
+            await session.commit()
+            return True
 
     async def bulk_update_applications(
         self, application_ids: list[str], status: str
@@ -1421,6 +1672,18 @@ class Database:
                     and row.applied_at is None
                 ):
                     row.applied_at = _now()
+                if row.status != status:
+                    session.add(
+                        ApplicationEvent(
+                            event_id=str(uuid4()),
+                            application_id=application_id,
+                            kind="status",
+                            body="",
+                            from_status=row.status,
+                            to_status=status,
+                            created_at=_now(),
+                        )
+                    )
                 row.status = status
                 row.position = 20_000_000 + moved  # provisional, renumbered below
                 row.updated_at = _now()
@@ -1439,6 +1702,11 @@ class Database:
             if row is None:
                 return False
             status = row.status
+            await session.execute(
+                delete(ApplicationEvent).where(
+                    ApplicationEvent.application_id == application_id
+                )
+            )
             await session.delete(row)
             await session.flush()
             await self._renumber(session, status)
@@ -1455,6 +1723,11 @@ class Database:
                 if row is None:
                     continue
                 affected.add(row.status)
+                await session.execute(
+                    delete(ApplicationEvent).where(
+                        ApplicationEvent.application_id == application_id
+                    )
+                )
                 await session.delete(row)
                 deleted += 1
             await session.flush()
@@ -1462,6 +1735,512 @@ class Database:
                 await self._renumber(session, status)
             await session.commit()
         return deleted
+
+    # -- Answers to recruiter questions -------------------------------------
+
+    @staticmethod
+    def _answer_scope(resume_id: str | None) -> Any:
+        if resume_id is None:
+            return Answer.resume_id.is_(None)
+        return Answer.resume_id == resume_id
+
+    async def list_answers(self, resume_id: str | None = None) -> list[dict[str, Any]]:
+        """Answers of one application, or the reusable ones when ``resume_id`` is None."""
+        async with self._session() as session:
+            result = await session.execute(
+                select(Answer)
+                .where(self._answer_scope(resume_id))
+                .order_by(Answer.position, Answer.created_at)
+            )
+            return [self._answer_to_dict(row) for row in result.scalars().all()]
+
+    async def get_answer(self, answer_id: str) -> dict[str, Any] | None:
+        """Get one answer by ID."""
+        async with self._session() as session:
+            row = await session.get(Answer, answer_id)
+            return self._answer_to_dict(row) if row else None
+
+    async def save_answers(
+        self,
+        resume_id: str | None,
+        items: list[dict[str, Any]],
+        *,
+        replace: bool = False,
+        only_if_empty: bool = False,
+    ) -> list[dict[str, Any]]:
+        """Add or update answers in one scope and return the whole scope.
+
+        An item updates the stored row with the same ``key``, else the one with
+        the same question (ignoring case and spacing), else it is appended.
+        ``replace`` removes the rows no item matched. ``only_if_empty`` writes
+        nothing when the scope already has rows, which seeds a scope exactly once
+        even when two requests race.
+        """
+        async with self._write_session() as session:
+            rows = list(
+                (
+                    await session.execute(
+                        select(Answer)
+                        .where(self._answer_scope(resume_id))
+                        .order_by(Answer.position, Answer.created_at)
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            if only_if_empty and rows:
+                return [self._answer_to_dict(row) for row in rows]
+
+            def fold(text: str) -> str:
+                return " ".join(text.casefold().split())
+
+            by_key = {row.key: row for row in rows if row.key}
+            by_question = {fold(row.question): row for row in rows}
+            position = max((row.position for row in rows), default=-1) + 1
+            kept: set[str] = set()
+            now = _now()
+            for item in items:
+                key = item.get("key") or None
+                row = (by_key.get(key) if key else None) or by_question.get(
+                    fold(item["question"])
+                )
+                if row is None:
+                    row = Answer(
+                        answer_id=str(uuid4()),
+                        resume_id=resume_id,
+                        key=key,
+                        question=item["question"],
+                        answer=item.get("answer", ""),
+                        status=item["status"],
+                        position=position,
+                        created_at=now,
+                        updated_at=now,
+                    )
+                    position += 1
+                    session.add(row)
+                    rows.append(row)
+                    by_question[fold(row.question)] = row
+                    if key:
+                        by_key[key] = row
+                else:
+                    row.question = item["question"]
+                    row.answer = item.get("answer", "")
+                    row.status = item["status"]
+                    row.key = row.key or key
+                    row.updated_at = now
+                kept.add(row.answer_id)
+            if replace:
+                for row in [row for row in rows if row.answer_id not in kept]:
+                    await session.delete(row)
+                    rows.remove(row)
+            await session.commit()
+            return [self._answer_to_dict(row) for row in rows]
+
+    async def update_answer(
+        self, answer_id: str, updates: dict[str, Any]
+    ) -> dict[str, Any] | None:
+        """Change an answer's question, text or status; None when it is gone."""
+        async with self._write_session() as session:
+            row = await session.get(Answer, answer_id)
+            if row is None:
+                return None
+            for field in ("question", "answer", "status", "key"):
+                if field in updates:
+                    setattr(row, field, updates[field])
+            row.updated_at = _now()
+            await session.commit()
+            return self._answer_to_dict(row)
+
+    async def delete_answer(self, answer_id: str) -> bool:
+        """Delete one answer; False when it is already gone."""
+        async with self._write_session() as session:
+            row = await session.get(Answer, answer_id)
+            if row is None:
+                return False
+            await session.delete(row)
+            await session.commit()
+            return True
+
+    async def count_answers(self) -> dict[str | None, dict[str, int]]:
+        """Answer counts by status for every scope (None is the reusable set)."""
+        async with self._session() as session:
+            result = await session.execute(
+                select(Answer.resume_id, Answer.status, func.count()).group_by(
+                    Answer.resume_id, Answer.status
+                )
+            )
+            counts: dict[str | None, dict[str, int]] = {}
+            for resume_id, status, total in result:
+                counts.setdefault(resume_id, {})[status] = int(total)
+            return counts
+
+    async def list_applications_overview(self) -> list[dict[str, Any]]:
+        """Every application with its job, resume, score and card, newest first.
+
+        One read for the home page. An application is a tracker card; a tailored
+        resume that has no card (older data) is listed as well. ``resume_id`` is
+        None while the job is saved and no resume has been written for it.
+        """
+        async with self._session() as session:
+            cards = (
+                (
+                    await session.execute(
+                        select(Application).order_by(Application.created_at.desc())
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            tailored = {
+                row.resume_id: row
+                for row in (
+                    await session.execute(
+                        select(
+                            Resume.resume_id,
+                            Resume.title,
+                            Resume.processing_status,
+                            Resume.created_at,
+                            Resume.updated_at,
+                        ).where(
+                            Resume.is_master.is_(False), Resume.parent_id.is_not(None)
+                        )
+                    )
+                ).all()
+            }
+            improvements = {
+                row.tailored_resume_id: row
+                for row in (
+                    await session.execute(
+                        select(Improvement).where(
+                            Improvement.tailored_resume_id.in_(list(tailored))
+                        )
+                    )
+                ).scalars()
+            }
+            job_ids = {card.job_id for card in cards} | {
+                row.job_id for row in improvements.values()
+            }
+            jobs = {
+                row.job_id: row
+                for row in (
+                    await session.execute(select(Job).where(Job.job_id.in_(job_ids)))
+                ).scalars()
+            }
+
+            def entry(
+                card: Application | None, resume_id: str | None
+            ) -> dict[str, Any]:
+                resume = tailored.get(resume_id) if resume_id else None
+                improvement = improvements.get(resume_id) if resume_id else None
+                job_id = card.job_id if card else getattr(improvement, "job_id", None)
+                job = jobs.get(job_id) if job_id else None
+                details = (job.metadata_json or {}) if job else {}
+                record = (improvement.ats_score or {}) if improvement else {}
+                score = record.get("score")
+                return {
+                    "resume_id": resume.resume_id if resume else None,
+                    "title": resume.title if resume else None,
+                    "processing_status": resume.processing_status if resume else None,
+                    "created_at": card.created_at if card else resume.created_at,
+                    "updated_at": card.updated_at if card else resume.updated_at,
+                    "job_id": job.job_id if job else None,
+                    "company": (card.company if card else None)
+                    or details.get("company"),
+                    "role": details.get("role") or (card.role if card else None),
+                    "country": details.get("country"),
+                    "location": details.get("location"),
+                    "language": details.get("language"),
+                    "application_id": card.application_id if card else None,
+                    "status": card.status if card else None,
+                    "score": score.get("overall_score")
+                    if isinstance(score, dict)
+                    else None,
+                }
+
+            overview = [entry(card, card.resume_id) for card in cards]
+            carded = {card.resume_id for card in cards}
+            overview.extend(
+                entry(None, resume_id)
+                for resume_id in tailored
+                if resume_id not in carded
+            )
+            overview.sort(key=lambda item: item["created_at"] or "", reverse=True)
+            return overview
+
+    # -- Career file: source documents and the questions that fill the gaps --
+
+    async def add_profile_document(
+        self, *, kind: str, title: str, content: str, filename: str | None = None
+    ) -> dict[str, Any]:
+        """Store one source document of the career file."""
+        row = ProfileDocument(
+            document_id=str(uuid4()),
+            kind=kind,
+            title=title,
+            filename=filename,
+            content=content,
+            created_at=_now(),
+        )
+        async with self._write_session() as session:
+            session.add(row)
+            await session.commit()
+        return self._document_to_dict(row)
+
+    async def list_profile_documents(
+        self, *, with_content: bool = False
+    ) -> list[dict[str, Any]]:
+        """The career file's documents, oldest first."""
+        async with self._session() as session:
+            result = await session.execute(
+                select(ProfileDocument).order_by(
+                    ProfileDocument.created_at, ProfileDocument.document_id
+                )
+            )
+            return [
+                self._document_to_dict(row, with_content=with_content)
+                for row in result.scalars().all()
+            ]
+
+    async def get_profile_document(self, document_id: str) -> dict[str, Any] | None:
+        async with self._session() as session:
+            row = await session.get(ProfileDocument, document_id)
+            return self._document_to_dict(row) if row else None
+
+    async def delete_profile_document(self, document_id: str) -> bool:
+        async with self._write_session() as session:
+            row = await session.get(ProfileDocument, document_id)
+            if row is None:
+                return False
+            await session.delete(row)
+            await session.commit()
+            return True
+
+    async def list_profile_questions(self) -> list[dict[str, Any]]:
+        """The career file's questions in the order they were asked."""
+        async with self._session() as session:
+            result = await session.execute(
+                select(ProfileQuestion).order_by(
+                    ProfileQuestion.position, ProfileQuestion.created_at
+                )
+            )
+            return [self._question_to_dict(row) for row in result.scalars().all()]
+
+    async def save_profile_questions(
+        self,
+        items: list[dict[str, Any]],
+        *,
+        limit: int,
+        max_waiting: int | None = None,
+        refused: list[str] | None = None,
+    ) -> list[dict[str, Any]] | None:
+        """Add questions, or update the ones already asked.
+
+        An item updates the row with its ``question_id``, else the row with its
+        ``key``, else the row asking the same question (case and spacing
+        ignored). Returns the whole list, or None when the new rows would pass
+        ``limit``.
+
+        ``max_waiting`` bounds how many questions an agent may have waiting for
+        the user at once. A new question from the agent that comes without an
+        answer and is not about a job is an ask; an ask over the bound is not
+        saved, and its wording is appended to ``refused``.
+        """
+
+        def fold(text_: str) -> str:
+            return " ".join(text_.lower().split())
+
+        async with self._write_session() as session:
+            rows = list(
+                (
+                    await session.execute(
+                        select(ProfileQuestion).order_by(
+                            ProfileQuestion.position, ProfileQuestion.created_at
+                        )
+                    )
+                )
+                .scalars()
+                .all()
+            )
+            by_id = {row.question_id: row for row in rows}
+            by_key = {row.key: row for row in rows if row.key}
+            by_text = {fold(row.question): row for row in rows}
+            now = _now()
+            waiting = sum(
+                1
+                for row in rows
+                if row.source == "agent" and row.status == "open" and not row.job_id
+            )
+            for item in items:
+                question = (item.get("question") or "").strip()
+                row = (
+                    by_id.get(item.get("question_id") or "")
+                    or by_key.get(item.get("key") or "")
+                    or by_text.get(fold(question))
+                )
+                if row is None:
+                    if not question:
+                        continue
+                    if len(rows) >= limit:
+                        return None
+                    is_ask = (
+                        (item.get("source") or "agent") == "agent"
+                        and not (item.get("answer") or "").strip()
+                        and not item.get("job_id")
+                        and not item.get("key")
+                    )
+                    if is_ask and max_waiting is not None:
+                        if waiting >= max_waiting:
+                            if refused is not None:
+                                refused.append(question)
+                            continue
+                        waiting += 1
+                    row = ProfileQuestion(
+                        question_id=str(uuid4()),
+                        key=item.get("key") or None,
+                        question=question,
+                        topic="",
+                        answer="",
+                        status="open",
+                        source=item.get("source") or "agent",
+                        job_id=item.get("job_id"),
+                        position=len(rows),
+                        created_at=now,
+                    )
+                    session.add(row)
+                    rows.append(row)
+                    by_text[fold(question)] = row
+                    if row.key:
+                        by_key[row.key] = row
+                elif question:
+                    row.question = question
+                for key in ("topic", "answer", "status", "purpose"):
+                    if item.get(key) is not None:
+                        setattr(row, key, item[key])
+                # Who gave the answer changes when the user edits one read from a document.
+                if item.get("source") is not None and item.get("question_id"):
+                    row.source = item["source"]
+                row.updated_at = now
+            await session.commit()
+            return [self._question_to_dict(row) for row in rows]
+
+    async def update_profile_question(
+        self, question_id: str, updates: dict[str, Any]
+    ) -> dict[str, Any] | None:
+        async with self._write_session() as session:
+            row = await session.get(ProfileQuestion, question_id)
+            if row is None:
+                return None
+            for key in ("topic", "question", "answer", "status", "source"):
+                if key in updates and updates[key] is not None:
+                    setattr(row, key, updates[key])
+            row.updated_at = _now()
+            await session.commit()
+            return self._question_to_dict(row)
+
+    async def delete_profile_question(self, question_id: str) -> bool:
+        async with self._write_session() as session:
+            row = await session.get(ProfileQuestion, question_id)
+            if row is None:
+                return False
+            await session.delete(row)
+            await session.commit()
+            return True
+
+    # -- Work handed to the user's agent ------------------------------------
+
+    async def create_agent_task(
+        self, kind: str, subject_id: str | None = None
+    ) -> dict[str, Any]:
+        """Queue a task for the user's agent. ``subject_id`` is what it is about."""
+        async with self._write_session() as session:
+            row = AgentTask(
+                task_id=str(uuid4()),
+                kind=kind,
+                subject_id=subject_id,
+                status="queued",
+                created_at=_now(),
+            )
+            session.add(row)
+            await session.commit()
+            return self._agent_task_to_dict(row)
+
+    async def get_agent_task(self, task_id: str) -> dict[str, Any] | None:
+        async with self._session() as session:
+            row = await session.get(AgentTask, task_id)
+            return self._agent_task_to_dict(row) if row else None
+
+    async def latest_agent_task(
+        self, kind: str, subject_id: str | None = None
+    ) -> dict[str, Any] | None:
+        """The newest task of one kind (about one subject), whatever its state."""
+        query = select(AgentTask).where(AgentTask.kind == kind)
+        if subject_id is not None:
+            query = query.where(AgentTask.subject_id == subject_id)
+        async with self._session() as session:
+            result = await session.execute(
+                query.order_by(AgentTask.created_at.desc(), AgentTask.task_id).limit(1)
+            )
+            row = result.scalars().first()
+            return self._agent_task_to_dict(row) if row else None
+
+    async def next_queued_agent_task(self) -> dict[str, Any] | None:
+        """The task that has waited longest for an agent, if any."""
+        async with self._session() as session:
+            result = await session.execute(
+                select(AgentTask)
+                .where(AgentTask.status == "queued")
+                .order_by(AgentTask.created_at, AgentTask.task_id)
+                .limit(1)
+            )
+            row = result.scalars().first()
+            return self._agent_task_to_dict(row) if row else None
+
+    async def claim_agent_task(
+        self, task_id: str, worker: str
+    ) -> dict[str, Any] | None:
+        """Give a queued task to ``worker``. None when it is no longer waiting.
+
+        The write reservation makes this the one place a task changes hands, so
+        an open session and the app can never both take the same task.
+        """
+        async with self._write_session() as session:
+            row = await session.get(AgentTask, task_id)
+            if row is None or row.status != "queued":
+                return None
+            row.status = "running"
+            row.worker = worker
+            row.started_at = _now()
+            await session.commit()
+            return self._agent_task_to_dict(row)
+
+    async def finish_agent_task(
+        self,
+        task_id: str,
+        *,
+        summary: str | None,
+        error: str | None,
+        cost_usd: float | None = None,
+    ) -> dict[str, Any] | None:
+        """Record how a running task ended. None when it is not running."""
+        async with self._write_session() as session:
+            row = await session.get(AgentTask, task_id)
+            if row is None or row.status != "running":
+                return None
+            row.status = "failed" if error else "done"
+            row.summary = summary
+            row.error = error
+            row.cost_usd = cost_usd
+            row.finished_at = _now()
+            await session.commit()
+            return self._agent_task_to_dict(row)
+
+    async def get_jobs(self, job_ids: list[str]) -> dict[str, dict[str, Any]]:
+        """Several jobs by id, in one read."""
+        if not job_ids:
+            return {}
+        async with self._session() as session:
+            result = await session.execute(select(Job).where(Job.job_id.in_(job_ids)))
+            return {row.job_id: self._job_to_dict(row) for row in result.scalars()}
 
     # -- Encrypted API key store (sync; read on the LLM hot path) -----------
 
@@ -1554,6 +2333,11 @@ class Database:
                 await session.execute(delete(QueueItem))
                 await session.execute(delete(TailoringPreview))
                 await session.execute(delete(Application))
+                await session.execute(delete(ApplicationEvent))
+                await session.execute(delete(ProfileDocument))
+                await session.execute(delete(ProfileQuestion))
+                await session.execute(delete(AgentTask))
+                await session.execute(delete(Answer))
                 await session.execute(delete(Improvement))
                 await session.execute(delete(Job))
                 await session.execute(delete(Resume))

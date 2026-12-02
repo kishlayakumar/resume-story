@@ -36,25 +36,6 @@
     "popupBlocked": "Se bloqueó la ventana emergente. Permite las ventanas emergentes o abre manualmente esta URL: {url}",
     "resumeDeleted": "Este currículum se eliminó. Sube o selecciona otro."
   },
-  "home": {
-    "brandLine1": "Currículum",
-    "brandLine2": "Matcher",
-    "docs": "Guía de uso",
-    "launchApp": "Iniciar app"
-  },
-  "community": {
-    "follow": "Seguir a @srbhr",
-    "star": "Destacar",
-    "starOnGithub": "Destacar en GitHub",
-    "sponsor": "Patrocinar",
-    "discord": "Discord",
-    "joinDiscord": "Unirse a Discord",
-    "contributors": "Colaboradores",
-    "settingsPrompt": "¿Te gusta Resume Matcher?",
-    "sponsorProject": "Patrocina el proyecto",
-    "joinTheDiscord": "Únete al Discord",
-    "aboutTitle": "Acerca de"
-  },
   "nav": {
     "dashboard": "Panel",
     "builder": "Constructor de CV",
@@ -63,7 +44,8 @@
     "backToDashboard": "Volver al Panel",
     "goToSettings": "Ir a Configuración",
     "applicationTracker": "Seguimiento de candidaturas",
-    "queue": "Cola de adaptación"
+    "queue": "Cola de adaptación",
+    "answers": "Respuestas para reclutadores"
   },
   "dashboard": {
     "title": "Panel",
@@ -104,9 +86,9 @@
       "failed": "Falló el procesamiento",
       "pending": "Pendiente"
     },
-    "llmNotConfiguredTitle": "[ LLM NO CONFIGURADO ]",
+    "llmNotConfiguredTitle": "LLM no configurado",
     "llmNotConfiguredMessage": "> Faltan claves API. La personalización del currículum está deshabilitada hasta configurarlo en Ajustes.",
-    "setupRequiredTitle": "[ CONFIGURACIÓN REQUERIDA ]",
+    "setupRequiredTitle": "Configuración requerida",
     "setupRequiredMessage": "> Configura la clave API en Ajustes para habilitar la personalización del currículum.",
     "uploadDialog": {
       "success": "Currículum subido con éxito.",
@@ -240,12 +222,12 @@
       "deleteDescription": "¿Seguro que quieres eliminar \"{name}\"? Esta acción no se puede deshacer."
     },
     "previewTabs": {
-      "resume": "CURRÍCULUM",
-      "coverLetter": "CARTA",
-      "outreach": "MENSAJE",
-      "jdMatch": "COINCIDENCIA JD",
-      "interviewPrep": "PREPARACIÓN",
-      "atsCheck": "REVISIÓN ATS",
+      "resume": "Currículum",
+      "coverLetter": "Carta",
+      "outreach": "Mensaje",
+      "jdMatch": "Coincidencia JD",
+      "interviewPrep": "Preparación",
+      "atsCheck": "Revisión ATS",
       "writing": "Redacción"
     },
     "pageSize": {
@@ -262,7 +244,9 @@
       "coverLetterFooter": "Consejo: adapta primero para mejores resultados.",
       "outreachFooter": "Consejo: manténlo breve y personalizado.",
       "interviewPrepDescription": "Genera preparación para entrevistas según tu currículum adaptado y la descripción del puesto.",
-      "interviewPrepFooter": "Consejo: úsalo después de adaptar el currículum para preparar respuestas veraces basadas en evidencia."
+      "interviewPrepFooter": "Consejo: úsalo después de adaptar el currículum para preparar respuestas veraces basadas en evidencia.",
+      "agentTitle": "{title}: aún sin escribir",
+      "agentDescription": "Esto se escribe junto con la candidatura. Abre la página de la candidatura para que se escriba."
     },
     "regenerateDialog": {
       "title": "¿Regenerar {title}?",
@@ -353,7 +337,7 @@
         "description": "Puntúa el currículum guardado frente a esta descripción del puesto. La pestaña REVISIÓN ATS comprueba cómo se lee el propio PDF.",
         "loading": "Cargando la puntuación ATS…",
         "notCalculated": "Aún no se ha calculado la puntuación ATS de este currículum.",
-        "noKeywords": "Este puesto no tiene palabras clave guardadas, así que no hay nada con qué puntuarlo. Vuelve a adaptar el currículum con un proveedor de IA configurado, o pide a tu agente de programación que ejecute set_job_keywords para este puesto.",
+        "noKeywords": "Este puesto no tiene palabras clave guardadas, así que no hay nada con qué puntuarlo. Se leen del anuncio cuando se prepara la candidatura: abre la candidatura e iníciala allí, o vuelve a adaptar el currículum con tu propio modelo de IA.",
         "loadFailed": "No se pudo cargar la puntuación ATS guardada. Prueba Recalcular o recarga la página.",
         "lastCalculated": "Último cálculo: {date}",
         "recalculate": "Recalcular",
@@ -434,7 +418,7 @@
           "website": "Sitio web"
         },
         "placeholders": {
-          "projectName": "Resume Matcher",
+          "projectName": "Resume Story",
           "role": "Creador",
           "years": "Mar 2023",
           "github": "github.com/usuario/proyecto",
@@ -444,20 +428,20 @@
       }
     },
     "formatting": {
-      "panelTitle": "Plantilla y formato",
-      "template": "Plantilla",
+      "panelTitle": "Diseño y formato",
+      "template": "Diseños",
       "templates": {
         "swissSingle": {
           "name": "Una columna",
-          "description": "Diseño tradicional de ancho completo con máxima densidad de contenido"
+          "description": "Una columna. El software que filtra currículums lo lee en orden, de arriba abajo."
         },
         "swissTwoColumn": {
           "name": "Dos columnas",
-          "description": "Columna principal centrada en experiencia con barra lateral para habilidades"
+          "description": "Dos columnas: habilidades y formación en una barra lateral. El software de filtrado puede leer dos columnas en desorden."
         },
         "modern": {
           "name": "Moderno",
-          "description": "Acentos coloridos con colores de tema personalizables"
+          "description": "Una columna, con los títulos de sección en azul."
         },
         "modernTwoColumn": {
           "name": "Moderno de dos columnas",
@@ -465,7 +449,7 @@
         },
         "latex": {
           "name": "LaTeX",
-          "description": "Diseño académico clásico con tipografía serif y encabezados con líneas"
+          "description": "Una columna con el estilo tipográfico habitual en ingeniería e investigación."
         },
         "clean": {
           "name": "Limpio",
@@ -487,13 +471,6 @@
           "name": "Deedy",
           "description": "Diseño de dos columnas con nombre en trazo fino, columna izquierda estrecha y encabezados en gris claro"
         }
-      },
-      "accentColor": "Color de acento",
-      "accentColors": {
-        "blue": "Azul",
-        "green": "Verde",
-        "orange": "Naranja",
-        "red": "Rojo"
       },
       "pageSize": "Tamaño de página",
       "margins": "Márgenes (mm)",
@@ -520,17 +497,26 @@
       "options": "Opciones",
       "compactMode": "Modo compacto",
       "contactIcons": "Iconos de contacto",
-      "effectiveOutput": "Salida efectiva",
-      "effectiveMargins": "Márgenes (mm): S{top} I{bottom} Izq{left} Der{right}",
-      "effectiveSectionGap": "Espacio entre secciones",
-      "effectiveItemGap": "Espacio entre elementos",
-      "effectiveLineHeight": "Interlineado",
-      "effectiveBaseFont": "Fuente base",
-      "effectiveHeaderScale": "Escala de encabezados",
-      "effectiveHeaderFont": "Fuente de encabezados",
-      "effectiveBodyFont": "Fuente del cuerpo",
-      "compactHint": "El modo compacto reduce el espaciado y el interlineado. Los márgenes y la fuente base se mantienen.",
-      "resetDefaults": "Restablecer valores"
+      "resetDefaults": "Restablecer valores",
+      "fineTune": "Ajustar el formato",
+      "layout": {
+        "bestFit": "El más adecuado",
+        "bestFitFor": "El más adecuado para {country}",
+        "countryFacts": "Papel {paper}, {pages} páginas como máximo.",
+        "pageLimit": "{pages} páginas como máximo.",
+        "photo": {
+          "leave_out": "Sin foto.",
+          "optional": "Allí la foto es opcional.",
+          "expected": "Allí se espera una foto, y estos diseños no tienen sitio para ella."
+        },
+        "inUse": "En uso",
+        "use": "Usar este diseño",
+        "retired": "{name} ya no se ofrece. Tu currículum lo conserva hasta que elijas otro diseño.",
+        "overLimit": "Con este diseño el currículum ocupa {pages} páginas. Un currículum para un empleo tiene {max} como máximo.",
+        "fit": "Ajustar a {max} páginas",
+        "fitted": "Espaciado reducido para caber en {max} páginas.",
+        "cannotFit": "No cabe en {max} páginas ni con el espaciado más ajustado. Quita algo: oculta una sección o elimina una viñeta."
+      }
     },
     "personalInfoForm": {
       "placeholders": {
@@ -594,8 +580,8 @@
         }
       },
       "templateLabel": "Plantilla: {template}",
-      "runButton": "REVISAR",
-      "rerunButton": "REVISAR DE NUEVO",
+      "runButton": "Revisar",
+      "rerunButton": "Revisar de nuevo",
       "running": "REVISANDO...",
       "emptyState": "Ejecuta una revisión para ver cómo lee un ATS este currículum con la plantilla actual.",
       "saveFirst": "Guarda el currículum antes de ejecutar una revisión.",
@@ -713,7 +699,8 @@
       "applyNote": "Los cambios aplicados van al editor y se guardan como cualquier edición.",
       "discard": "Descartar",
       "applyChanges": "Aplicar cambios",
-      "checkError": "No se pudo puntuar la redacción."
+      "checkError": "No se pudo puntuar la redacción.",
+      "agentDescription": "Esto puntúa la redacción del currículum tal como está ahora. Tu agente hace dos rondas de redacción en cada currículum que escribe, así que no hay nada que iniciar desde aquí."
     }
   },
   "enrichment": {
@@ -815,12 +802,12 @@
     "matchScore": "Puntuación de Coincidencia",
     "suggestions": "Sugerencias",
     "keywords": "Palabras Clave a Incluir",
-    "setupRequiredTitle": "[ CONFIGURACIÓN REQUERIDA ]",
+    "setupRequiredTitle": "Configuración requerida",
     "noApiKeyMessage": "> No hay clave API configurada. La personalización requiere un proveedor LLM.",
     "configureApiKey": "Configurar clave API",
     "configureApiKeyFirst": "Configura primero la clave API",
     "charactersCount": "{count} caracteres",
-    "footerTagline": "MOTOR DE OPTIMIZACIÓN CON IA",
+    "footerTagline": "Motor de optimización con IA",
     "diffModal": {
       "title": "Revisar resultados de ajuste de IA",
       "subtitle": "Revisa cuidadosamente los cambios para asegurar que no se haya agregado información falsa",
@@ -963,19 +950,43 @@
       "error": "No se pudieron aplicar las palabras clave. Inténtalo de nuevo.",
       "scoreChange": "Puntuación ATS {before} → {after}",
       "limitReached": "Puedes añadir hasta {max} palabras clave a un currículum."
+    },
+    "countryLabel": "País al que postulas",
+    "countryPlaceholder": "Alemania",
+    "countryHint": "Define la extensión, el tamaño de papel y los datos personales del currículum, y cómo se responde sobre salario y permiso de trabajo.",
+    "countryGuide": {
+      "title": "Qué esperan los reclutadores en {country}",
+      "document": "Documento",
+      "length": "Extensión",
+      "lengthValue": "Hasta {pages} páginas, {paper}",
+      "photo": "Foto",
+      "photoValues": {
+        "leave_out": "No la incluyas",
+        "optional": "Opcional",
+        "expected": "Se espera"
+      },
+      "personal": "Datos personales",
+      "language": "Idioma",
+      "salary": "Salario",
+      "workAuthorization": "Permiso de trabajo",
+      "paper": {
+        "A4": "A4",
+        "LETTER": "Carta (EE. UU.)"
+      },
+      "unknown": "No hay convenciones registradas para este país. Tu agente usa valores seguros: A4, dos páginas, sin foto."
     }
   },
   "settings": {
     "title": "Configuración",
-    "subtitle": "Configura tus preferencias",
+    "subtitle": "Tu idioma, quién hace el trabajo de IA y tus datos.",
     "aiProvider": "Proveedor de IA",
     "aiProviderDescription": "Selecciona tu proveedor de IA preferido para el análisis de CV",
     "apiKey": "Clave API",
     "apiKeyPlaceholder": "Ingresa tu clave API",
     "saveApiKey": "Guardar Clave API",
-    "contentLanguage": "Idioma del Contenido",
+    "contentLanguage": "Idioma del contenido",
     "contentLanguageDescription": "Idioma para contenido generado (currículums, cartas de presentación)",
-    "uiLanguage": "Idioma de la Interfaz",
+    "uiLanguage": "Idioma de la interfaz",
     "uiLanguageDescription": "Idioma para la interfaz de usuario",
     "languageTitle": "Idioma",
     "display": {
@@ -988,12 +999,12 @@
     "lightMode": "Claro",
     "darkMode": "Oscuro",
     "systemMode": "Sistema",
-    "dangerZone": "Zona de peligro",
+    "dangerZone": "Borrar datos",
     "clearApiKeys": "Borrar claves API",
-    "clearApiKeysDescription": "Elimina todas las claves API guardadas de la configuración. Esta acción no se puede deshacer.",
+    "clearApiKeysDescription": "Elimina todas las claves de API guardadas. No se puede deshacer.",
     "resetDatabase": "Restablecer base de datos",
-    "resetDatabaseDescription": "Elimina TODOS los datos, incluyendo currículums, trabajos y contenido generado. Esta acción no se puede deshacer.",
-    "llmConfigurationTitle": "Configuración de LLM",
+    "resetDatabaseDescription": "Lo borra todo: tu currículum principal, candidaturas, currículums y respuestas. No se puede deshacer.",
+    "llmConfigurationTitle": "Quién hace el trabajo de IA",
     "providerLabel": "Proveedor",
     "statusCards": {
       "llm": "LLM",
@@ -1019,7 +1030,7 @@
       "updateError": "No se pudo actualizar la clave API"
     },
     "setupRequired": {
-      "title": "[ CONFIGURACIÓN REQUERIDA ]",
+      "title": "Configuración requerida",
       "description": "> No hay clave API configurada. Añade la clave API de tu proveedor LLM abajo para habilitar la personalización del currículum."
     },
     "systemStatus": {
@@ -1042,14 +1053,13 @@
       "claudeCliName": "Suscripción a Claude (vía Claude Code)",
       "claudeCliShortName": "Plan Claude",
       "claudeCliWarningTitle": "Úsalo bajo tu propio riesgo",
-      "claudeCliWarning": "Anthropic no permite que aplicaciones de terceros envíen solicitudes a través de los planes Claude Free, Pro o Max, y esta opción podría considerarse una de ellas. Anthropic puede aplicar esta norma sin previo aviso; para un acceso garantizado, usa una clave de API de Anthropic. Resume Matcher nunca ve ni almacena tus credenciales de Claude: ejecuta tu propia CLI de Claude Code, en la que inicias sesión tú mismo con `claude auth login`. Las solicitudes cuentan para los límites de uso de tu plan de Claude, y Anthropic puede cargarlas a créditos de uso en su lugar.",
+      "claudeCliWarning": "Anthropic no permite que aplicaciones de terceros envíen solicitudes a través de los planes Claude Free, Pro o Max, y esta opción podría considerarse una de ellas. Anthropic puede aplicar esta norma sin previo aviso; para un acceso garantizado, usa una clave de API de Anthropic. Resume Story nunca ve ni almacena tus credenciales de Claude: ejecuta tu propia CLI de Claude Code, en la que inicias sesión tú mismo con `claude auth login`. Las solicitudes cuentan para los límites de uso de tu plan de Claude, y Anthropic puede cargarlas a créditos de uso en su lugar.",
       "communityBuilt": "Función creada por la comunidad.",
       "chatgptName": "Plan de ChatGPT (Iniciar sesión con ChatGPT)",
       "agentShortName": "Agente de código",
       "agentName": "Tu agente de código (Claude Code, Codex, Cursor o Copilot)",
       "agentNoteTitle": "No necesitas clave de API",
-      "agentNote": "Tu agente de código hace el trabajo de IA: lee tu currículum y las descripciones de empleo, escribe las versiones adaptadas y las guarda aquí con el comando resume-matcher. La aplicación no hace llamadas de IA propias, así que sus botones de IA te dan un prompt para pegar en tu agente.",
-      "agentGuideLink": "Guía de configuración del agente",
+      "agentNote": "Tu agente de código hace el trabajo de IA. La app le entrega lo que subes y guardas, como tu currículum principal o un anuncio de empleo, y él escribe aquí el resultado. La app no hace llamadas de IA por su cuenta.",
       "chatgptShortName": "Plan ChatGPT",
       "chatgptWarningTitle": "Versión preliminar",
       "chatgptWarning": "Usa Sign in with ChatGPT, el inicio de sesión oficial de OpenAI para apps de código abierto, que está en versión preliminar y puede cambiar. Funciona con ChatGPT Plus y Pro. Las solicitudes van desde tu equipo directamente a la API de OpenAI, y los tokens de inicio de sesión se guardan cifrados en este equipo. El uso cuenta para los límites de tu plan de ChatGPT: en Plus, el límite de cinco horas se comparte con tus otras apps que usan tu plan; Pro no tiene límite de cinco horas. Para un acceso garantizado, usa una clave API de OpenAI.",
@@ -1061,7 +1071,7 @@
       "apiKeyPlaceholder": "sk-...",
       "apiKeyNotRequiredPlaceholder": "No se requiere para modelos locales",
       "apiKeyOptionalPlaceholder": "Déjalo en blanco si tu servidor no requiere autenticación",
-      "leaveBlankToKeepExistingKey": "DEJA EN BLANCO PARA MANTENER LA CLAVE EXISTENTE",
+      "leaveBlankToKeepExistingKey": "Deja en blanco para mantener la clave existente",
       "baseUrlLabel": "URL base (opcional)",
       "baseUrlPlaceholder": "p. ej. https://api.openai.com/v1",
       "baseUrlDescription": "Sobrescribe la URL base para usar un proxy/agregador. Déjalo en blanco para usar la URL predeterminada del proveedor.",
@@ -1079,13 +1089,13 @@
       "reasoningEffortDescription": "Solo afecta a modelos con capacidad de razonamiento (familia gpt-5, Claude 3.7+, DeepSeek R1, OpenAI o1/o3). Los proveedores no compatibles descartan este valor automáticamente.",
       "testConnection": "Probar conexión",
       "errorPrefix": "ERROR: {error}",
-      "connectionSuccessful": "CONEXIÓN EXITOSA",
-      "connectionFailed": "CONEXIÓN FALLIDA",
+      "connectionSuccessful": "Conexión exitosa",
+      "connectionFailed": "Conexión fallida",
       "connectionDetails": "Proveedor: {provider} | Modelo: {model}",
-      "testPromptLabel": "TEXTO DE PRUEBA",
-      "modelOutputLabel": "SALIDA DEL MODELO",
-      "reasoningContentLabel": "RAZONAMIENTO DEL MODELO",
-      "errorDetailLabel": "DETALLE DEL ERROR",
+      "testPromptLabel": "Texto de prueba",
+      "modelOutputLabel": "Salida del modelo",
+      "reasoningContentLabel": "Razonamiento del modelo",
+      "errorDetailLabel": "Detalle del error",
       "healthErrors": {
         "api_key_missing": "La clave API no está configurada. Añádela en Configuración.",
         "health_check_failed": "La verificación falló.",
@@ -1101,7 +1111,8 @@
       },
       "healthWarnings": {
         "empty_content": "El LLM devolvió contenido vacío en la verificación de salud."
-      }
+      },
+      "useOwnModel": "Usar un modelo con clave de API en su lugar"
     },
     "chatgpt": {
       "continue": "Continuar con ChatGPT",
@@ -1111,12 +1122,12 @@
       "disconnect": "Desconectar",
       "manageUsage": "Gestionar uso",
       "disconnected": "Desconectado de ChatGPT.",
-      "revocationUnconfirmed": "Se cerró la sesión en este equipo, pero OpenAI no confirmó que la sesión terminara. También puedes desconectar Resume Matcher en la configuración de ChatGPT.",
+      "revocationUnconfirmed": "Se cerró la sesión en este equipo, pero OpenAI no confirmó que la sesión terminara. También puedes desconectar Resume Story en la configuración de ChatGPT.",
       "returnConnected": "Conectado a tu plan de ChatGPT. Elige un modelo y guarda.",
       "returnCancelled": "Se canceló el inicio de sesión con ChatGPT.",
       "returnError": "No se completó el inicio de sesión con ChatGPT. Inténtalo de nuevo.",
       "planDeclined": "No se permitió el uso del plan de ChatGPT. Continúa con ChatGPT de nuevo y permítelo, o usa una clave API de OpenAI.",
-      "sameMachineOnly": "Inicia sesión desde un navegador en el equipo donde se ejecuta Resume Matcher.",
+      "sameMachineOnly": "Inicia sesión desde un navegador en el equipo donde se ejecuta Resume Story.",
       "signInFailed": "No se pudo iniciar el inicio de sesión con ChatGPT. Inténtalo de nuevo.",
       "disconnectFailed": "No se pudo desconectar ChatGPT. Inténtalo de nuevo.",
       "statusFailed": "No se pudo comprobar la conexión con ChatGPT.",
@@ -1127,7 +1138,7 @@
     "subscriptionRisk": {
       "claudeCli": {
         "title": "¿Usar tu plan de Claude aquí?",
-        "risk": "Anthropic no permite que aplicaciones de terceros envíen solicitudes a través de los planes Claude Free, Pro o Max. Resume Matcher ejecuta tu propia CLI de Claude Code y nunca ve tus credenciales, pero Anthropic podría considerarlo uso de terceros y tomar medidas sobre tu cuenta sin previo aviso.",
+        "risk": "Anthropic no permite que aplicaciones de terceros envíen solicitudes a través de los planes Claude Free, Pro o Max. Resume Story ejecuta tu propia CLI de Claude Code y nunca ve tus credenciales, pero Anthropic podría considerarlo uso de terceros y tomar medidas sobre tu cuenta sin previo aviso.",
         "usage": "Las solicitudes cuentan para los límites de uso de tu plan de Claude. Esta opción la creó la comunidad y puede dejar de funcionar si Anthropic cambia Claude Code o su política."
       },
       "chatgpt": {
@@ -1136,8 +1147,7 @@
         "usage": "Las solicitudes cuentan para los límites de uso de tu plan de ChatGPT, que compartes con otras aplicaciones que usan tu plan. Esta opción la creó la comunidad."
       },
       "mcpTitle": "Recomendado: deja que tu agente de código haga el trabajo",
-      "mcpBody": "¿Ya usas Claude Code, Codex, Cursor o Copilot? Elige Agente de código. Tu agente hace el trabajo de IA en su propia aplicación, y Resume Matcher guarda, revisa y genera el resultado. No necesitas clave de API.",
-      "mcpLink": "Guía de configuración del agente",
+      "mcpBody": "¿Ya usas Claude Code, Codex, Cursor o Copilot? Elige Agente de código. Tu agente hace el trabajo de IA en su propia aplicación, y Resume Story guarda, revisa y genera el resultado. No necesitas clave de API.",
       "alternative": "¿Prefieres un acceso garantizado? Vuelve y usa una clave de API o un modelo local como Ollama.",
       "back": "No, volver",
       "accept": "Sí, acepto el riesgo"
@@ -1170,9 +1180,9 @@
     "footer": {
       "status": {
         "checking": "Comprobando...",
-        "ready": "ESTADO: LISTO",
-        "setupRequired": "ESTADO: CONFIGURACIÓN REQUERIDA",
-        "offline": "ESTADO: SIN CONEXIÓN"
+        "ready": "Estado: listo",
+        "setupRequired": "Estado: configuración requerida",
+        "offline": "Estado: sin conexión"
       }
     },
     "errors": {
@@ -1234,7 +1244,8 @@
     "pageCountPlural": "{count} páginas",
     "pageOfTotal": "Página {page} de {total}",
     "zoomIn": "Acercar",
-    "zoomOut": "Alejar"
+    "zoomOut": "Alejar",
+    "pageCountOver": "{count} páginas, límite {max}"
   },
   "resume": {
     "personalInfo": {
@@ -1413,7 +1424,7 @@
       "upload": {
         "kicker": "Archivo existente",
         "title": "Subir un currículum",
-        "description": "Empieza con un archivo PDF o DOCX y deja que Resume Matcher lo convierta en tu perfil maestro.",
+        "description": "Empieza con un archivo PDF o DOCX y deja que Resume Story lo convierta en tu perfil maestro.",
         "action": "Subir currículum"
       },
       "wizard": {
@@ -1443,8 +1454,8 @@
       "next": "Desplazar a la derecha",
       "hint": "Desplázate para ver más etapas"
     },
-    "title": "Seguimiento de candidaturas",
-    "subtitle": "Controla en qué punto está cada currículum adaptado de tu proceso.",
+    "title": "Tablero",
+    "subtitle": "En qué punto está cada candidatura. Arrastra una tarjeta para moverla, o ábrela y elige su etapa.",
     "addApplication": "Añadir candidatura",
     "columns": {
       "saved": "Guardado",
@@ -1475,13 +1486,13 @@
       "saveNotes": "Guardar notas",
       "resumeUnavailable": "El currículum enviado ya no está disponible.",
       "loadFailed": "No se pudo cargar esta candidatura.",
-      "editResume": "Editar currículum"
+      "editResume": "Editar currículum",
+      "openApplication": "Abrir candidatura"
     },
     "followUp": {
       "due": "Hacer seguimiento",
       "title": "Seguimiento",
       "description": "Días desde el envío: {days}",
-      "agentHint": "En modo agente, pide a tu agente de código que escriba el correo de seguimiento.",
       "draft": "Redactar correo de seguimiento",
       "drafting": "Redactando…",
       "failed": "No se pudo redactar el correo de seguimiento.",
@@ -1592,49 +1603,539 @@
       "clearFailed": "No se pudo vaciar la cola. Inténtalo de nuevo."
     }
   },
-  "agentPrompt": {
-    "instructions": "Pega este prompt en tu agente de código (Claude Code, Codex, Cursor o Copilot) abierto en la carpeta de Resume Matcher. El agente hace el trabajo de IA y guarda el resultado aquí.",
-    "refresh": "Esta página se actualiza sola a medida que tu agente guarda su trabajo.",
-    "copy": "Copiar prompt",
-    "copied": "Copiado",
-    "modeTitle": "El modo agente está activado",
-    "tailorPageMessage": "En modo agente, tu agente de código adapta los currículums. Pega abajo la descripción del empleo y copia el prompt para tu agente.",
-    "queuePageMessage": "En modo agente, tu agente de código se encarga de los lotes. Guarda cada descripción de empleo como archivo .md o .txt en la carpeta jobs/ y pide a tu agente que adapte tu currículum a cada empleo de esa carpeta.",
-    "getPrompt": "Obtener prompt para tu agente",
-    "createMaster": {
-      "title": "Crea tu currículum principal",
-      "prompt": "Usa Resume Matcher para crear mi currículum principal a partir de este archivo: <ruta a tu currículum en PDF o DOCX>. Si no tengo un archivo de currículum, hazme preguntas y créalo conmigo."
+  "overview": {
+    "title": "Tus candidaturas",
+    "subtitle": "Entra un currículum principal. Para cada empleo y país salen un currículum, una carta de presentación y respuestas para reclutadores, con seguimiento hasta que te respondan.",
+    "loadFailed": "No se pudieron cargar tus candidaturas.",
+    "master": {
+      "heading": "1. Tu currículum principal",
+      "description": "Todo sobre ti, en un solo lugar: cada puesto, cifra e historia. Nunca se envía a nadie. De él se saca un currículum para cada oferta.",
+      "fallbackTitle": "Currículum principal",
+      "open": "Ver",
+      "emptyTitle": "Sube tu currículum principal",
+      "emptyDescription": "El relato más completo de tu carrera que tengas, en PDF, DOCX, Markdown o texto. Puede ser largo: es para ti, no para quien selecciona.",
+      "notRead": "Subido, aún sin leer"
     },
-    "tailor": {
-      "title": "Adapta tu currículum",
-      "prompt": "Usa Resume Matcher para adaptar mi currículum principal a este empleo:\n\n<pega aquí la descripción del empleo>",
-      "promptWithJob": "Usa Resume Matcher para adaptar el currículum {resumeId} a este empleo:\n\n{job}",
-      "note": "¿Varios empleos? Guarda cada descripción como archivo .md o .txt en la carpeta jobs/ y pide a tu agente que adapte tu currículum a cada empleo de esa carpeta. Cada uno aparece en el panel."
+    "apply": {
+      "heading": "2. Nueva candidatura",
+      "description": "Pega un anuncio de empleo o su enlace, en cualquier idioma, y elige el país al que postulas.",
+      "action": "Nueva candidatura",
+      "needsMaster": "Añade primero tu currículum principal.",
+      "needsBase": "Tu currículum principal está subido. Antes de la primera candidatura, tu agente lo lee una vez: usa el botón del paso 1."
     },
-    "enhance": {
-      "title": "Mejora tu currículum",
-      "prompt": "Usa Resume Matcher para mejorar las viñetas del currículum {resumeId}. Pregúntame por los resultados, cifras y herramientas que omití, y luego actualiza el currículum con mis respuestas. No añadas nada que no te haya dicho."
+    "applications": {
+      "heading": "3. Tus candidaturas",
+      "emptyTitle": "Aún no hay candidaturas",
+      "emptyDescription": "Cada empleo que añades aparece aquí con su etapa, su currículum y sus respuestas.",
+      "untitled": "Currículum adaptado",
+      "score": "Palabras clave {score}%",
+      "resume": "Currículum",
+      "answersCount": "Respuestas: {ready} de {total} listas",
+      "answersNone": "Respuestas: ninguna todavía",
+      "waiting": "{count} esperan tu respuesta",
+      "open": "Abrir",
+      "noResume": "Aún sin currículum"
     },
-    "regenerate": {
-      "title": "Reescribe con tu agente",
-      "prompt": "Usa Resume Matcher para reescribir <qué experiencia, proyectos o habilidades> en el currículum {resumeId}: <qué mejorar>. Mantén todos los datos verídicos y muéstrame los cambios antes de guardarlos."
+    "faq": {
+      "heading": "Respuestas para reclutadores",
+      "description": "Lo que pregunta quien selecciona en una llamada: háblame de ti, por qué te vas, qué buscas ahora. Responde una vez y cada candidatura lo reutiliza.",
+      "open": "Abrir respuestas"
+    }
+  },
+  "answers": {
+    "title": "Respuestas para reclutadores",
+    "subtitle": "Lo que pregunta quien selecciona en una llamada, sea cual sea el puesto. Responde una vez y cada candidatura lo reutiliza.",
+    "applicationTitle": "Respuestas de la candidatura",
+    "applicationSubtitle": "Escritas para este empleo y este país",
+    "loadFailed": "No se pudieron cargar las respuestas.",
+    "saveFailed": "No se pudo guardar la respuesta. Inténtalo de nuevo.",
+    "deleteFailed": "No se pudo eliminar la pregunta. Inténtalo de nuevo.",
+    "addFailed": "No se pudo añadir la pregunta. Inténtalo de nuevo.",
+    "status": {
+      "ready": "Lista",
+      "draft": "Borrador, revísalo",
+      "needs_input": "Espera tu respuesta"
     },
-    "coverLetter": {
-      "title": "Escribe una carta de presentación",
-      "prompt": "Usa Resume Matcher para escribir una carta de presentación para el currículum {resumeId}, para el empleo al que se adaptó, y guárdala en ese currículum."
+    "counts": {
+      "ready": "{count} listas",
+      "draft": "{count} por revisar",
+      "needs_input": "{count} esperan tu respuesta"
     },
-    "outreach": {
-      "title": "Escribe un mensaje de contacto",
-      "prompt": "Usa Resume Matcher para escribir un mensaje breve al responsable de contratación del empleo al que se adaptó el currículum {resumeId}, y guárdalo en ese currículum."
+    "answerLabel": "Respuesta a: {question}",
+    "placeholder": "Escribe tu respuesta...",
+    "save": "Guardar",
+    "confirm": "Marcar como lista",
+    "copy": "Copiar",
+    "copied": "Respuesta copiada",
+    "saved": "Respuesta guardada",
+    "deleted": "Pregunta eliminada",
+    "delete": "Eliminar",
+    "draftHint": "Tu agente la escribió como borrador. Revísala y márcala como lista.",
+    "addLabel": "Añadir una pregunta",
+    "addPlaceholder": "Una pregunta que te hizo un reclutador",
+    "add": "Añadir pregunta",
+    "emptyTitle": "Aún no hay respuestas",
+    "emptyDescription": "Añade una pregunta abajo.",
+    "openResume": "Abrir currículum",
+    "deleteTitle": "¿Eliminar esta pregunta?",
+    "deleteDescription": "Se eliminan la pregunta y su respuesta.",
+    "questions": {
+      "salary_expectation": "¿Cuáles son tus expectativas salariales para este puesto?",
+      "work_authorization": "¿Tienes permiso para trabajar en el país de este puesto, o necesitas patrocinio de visado?",
+      "reason_for_leaving": "¿Por qué quieres dejar tu puesto actual?",
+      "management_experience": "Describe brevemente tu experiencia de gestión.",
+      "about_yourself": "Háblame de ti.",
+      "next_role": "¿Qué buscas en tu próximo puesto?",
+      "biggest_achievement": "¿De qué logro te sientes más orgulloso?",
+      "setback": "Cuéntame una ocasión en que algo salió mal y qué hiciste.",
+      "questions_for_us": "¿Qué preguntas tienes para nosotros?",
+      "why_role": "¿Por qué quieres este puesto, en esta empresa?",
+      "strengths": "¿Cuáles son tus principales fortalezas?",
+      "why_fit": "¿Por qué encajas bien en este puesto?",
+      "why_country": "¿Por qué quieres mudarte al país de este puesto?"
     },
-    "interviewPrep": {
-      "title": "Prepárate para la entrevista",
-      "prompt": "Usa Resume Matcher para leer el currículum {resumeId} y el empleo al que se adaptó, y ayúdame a preparar la entrevista: preguntas probables, las historias que contar y preguntas para hacerles.",
-      "note": "Tu agente responde en su propio chat. En modo agente, la preparación de la entrevista no se guarda en el currículum."
+    "elsewhere": "El salario y el permiso de trabajo dependen del puesto, así que se responden en cada candidatura. Tu preaviso, remuneración actual, traslado, modalidad de trabajo e idiomas forman parte de tu currículum principal.",
+    "elsewhereLink": "Abrir tu currículum principal",
+    "fromMaster": "De tu currículum principal",
+    "fromMasterHint": "Tomado de tu currículum principal. Cámbialo allí para cambiarlo en todas las candidaturas, o escribe aquí para responder distinto en esta.",
+    "aboutYou": {
+      "title": "Sobre ti, de tu currículum principal",
+      "description": "Quien selecciona también pregunta esto. Es igual para todos los puestos, así que se guarda en tu currículum principal y no se vuelve a pedir aquí.",
+      "missing": "Aún sin responder",
+      "edit": "Responder en tu currículum principal"
     },
-    "improveWriting": {
-      "title": "Mejorar la redacción",
-      "prompt": "Usa Resume Matcher para mejorar la redacción del currículum {resumeId}: haz dos rondas de redacción (revisa cada línea con la rúbrica, reescribe las débiles conservando cada hecho, verifica) y guarda."
+    "fill": "Rellenar las respuestas",
+    "fillRunning": "Escribiendo ahora"
+  },
+  "sections": {
+    "label": "Secciones",
+    "applications": "Candidaturas",
+    "board": "Tablero",
+    "career": "CV principal",
+    "answers": "Respuestas",
+    "settings": "Configuración"
+  },
+  "activity": {
+    "title": "Actividad",
+    "label": "Pega la respuesta que recibiste o escribe una nota",
+    "hint": "Pega el correo tal como llegó, en cualquier idioma. Un rechazo, una invitación a entrevista, una oferta o una pregunta del reclutador mueve esta candidatura a la etapa correcta.",
+    "placeholder": "Pega aquí el mensaje…",
+    "add": "Añadir",
+    "addNote": "Guardar solo como nota",
+    "failed": "No se pudo guardar. Inténtalo de nuevo.",
+    "moved": "Movida a {status}",
+    "undone": "Devuelta a {status}",
+    "undo": "Deshacer",
+    "suggested": "Esto podría ir en {status}",
+    "moveThere": "Mover a {status}",
+    "saved": "Guardado en la lista de actividad.",
+    "empty": "Aún no hay nada. Aquí aparecen las respuestas, las notas y los cambios de etapa.",
+    "movedFromTo": "Movida de {from} a {to}",
+    "reply": "Respuesta",
+    "note": "Nota",
+    "delete": "Eliminar esta entrada",
+    "signals": {
+      "rejection": "Respuesta: rechazo",
+      "offer": "Respuesta: oferta",
+      "interview": "Respuesta: invitación a entrevista",
+      "response": "Respuesta: pregunta del reclutador",
+      "received": "Respuesta: candidatura recibida"
+    }
+  },
+  "fit": {
+    "title": "Cómo encajas en este empleo",
+    "gapQuestion": "Tu experiencia con {keyword}",
+    "kinds": {
+      "required": "Obligatorio",
+      "preferred": "Deseable"
+    },
+    "onFile": "En tu expediente",
+    "haveThis": "Lo tengo",
+    "describeLabel": "¿Qué hiciste con {keyword}?",
+    "describePlaceholder": "Dónde, durante cuánto tiempo y qué resultado tuvo. Mejor con tus propias palabras.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "save": "Añadir a mi currículum principal",
+    "bands": {
+      "strong": "Coincidencia alta",
+      "good": "Vale la pena postular",
+      "stretch": "Un reto"
+    },
+    "covered": "Tu currículum principal muestra {covered} de las {total} cosas que pide este anuncio.",
+    "requiredCovered": "Cubre el {percent}% de las obligatorias.",
+    "advice": {
+      "strong": "Tu currículum ya habla el idioma de este anuncio. Revisa las pocas brechas y luego prepara la candidatura.",
+      "good": "Cubres la mayor parte. Mira las brechas: añade lo que de verdad tienes y postula sabiendo que lo demás falta.",
+      "stretch": "El anuncio pide muchas cosas que tu currículum no muestra. Añade lo que hayas dejado fuera o decide si este empleo merece tu tiempo."
+    },
+    "strongTitle": "Puntos fuertes ({count})",
+    "strongEmpty": "Nada en tu currículum coincide todavía con los requisitos de este anuncio.",
+    "gapsTitle": "Brechas ({count})",
+    "gapsEmpty": "Sin brechas. Tu currículum muestra todo lo que pide el anuncio.",
+    "gapsHint": "Si tienes alguna de estas, dilo. Se añade a tu currículum principal. Una brecha que dejes sin tocar nunca se afirma.",
+    "addedNote": "Añadido a tu currículum principal: {count}. Tu agente los usa al preparar esta candidatura.",
+    "emptyTitle": "Este anuncio aún no se ha leído",
+    "emptyAgent": "Tu agente lee lo que pide el anuncio y valora cada requisito frente a tu currículum principal. La coincidencia, lo que muestras y las brechas aparecen aquí en cuanto lo haya hecho.",
+    "emptyModel": "La aplicación extrae lo que pide el anuncio y lo compara con tu currículum principal. Ves la coincidencia, los puntos fuertes y las brechas antes de que se escriba nada.",
+    "showAll": "Mostrar los {count}",
+    "partlyCovered": "Muestra {count} más en parte.",
+    "partlyTitle": "En parte ({count})",
+    "judgedNote": "Tu agente leyó cada requisito frente a tu currículum principal. La línea entre comillas bajo cada uno es de tu currículum.",
+    "wordMatchNote": "Esto es una coincidencia de palabras: solo encuentra las palabras exactas del anuncio en tu currículum, así que sale baja cuando tu currículum dice lo mismo con otras palabras.",
+    "judgingTitle": "Tu agente está comparando este anuncio con tu currículum principal",
+    "gapsOnlyPartly": "No falta nada por completo. Mira lo que tu currículum muestra solo en parte."
+  },
+  "rejection": {
+    "title": "Qué te dice este rechazo",
+    "stageLabel": "¿Dónde terminó?",
+    "stages": {
+      "resume": "En el currículum",
+      "screen": "Tras el primer contacto",
+      "interview": "Tras una entrevista",
+      "offer": "En la oferta"
+    },
+    "stageHints": {
+      "resume": "No respondió ninguna persona. La decisión se tomó solo con tus documentos.",
+      "screen": "Un reclutador te escribió o te llamó, y ahí se quedó.",
+      "interview": "Hablaste con el equipo y eligieron a otra persona.",
+      "offer": "Llegaste a la oferta y no se concretó."
+    },
+    "guideTitle": "En qué trabajar",
+    "guide": {
+      "resume": {
+        "1": "Tu currículum no está pasando el filtro. Compáralo con las brechas del anuncio en esta página y cierra las que puedas cerrar con honestidad.",
+        "2": "Pon el título del puesto y los requisitos principales del anuncio en tu resumen y en tus primeras viñetas, con las mismas palabras del anuncio.",
+        "3": "Revisa las convenciones del país: extensión, idioma y formato. Un currículum a dos columnas o demasiado largo puede quedar descartado antes de que lo lea una persona."
+      },
+      "screen": {
+        "1": "Tu currículum funciona; el proceso se detiene en la primera conversación. Revisa tus respuestas sobre salario, plazo de preaviso y permiso de trabajo.",
+        "2": "Prepara una presentación de un minuto sobre quién eres y por qué quieres este puesto, y practícala en voz alta.",
+        "3": "Si el problema fue el sueldo, da un rango como se acostumbra en este país y dilo antes."
+      },
+      "interview": {
+        "1": "Estuviste cerca. Anota todas las preguntas que te hicieron mientras aún las recuerdas.",
+        "2": "Elige las dos respuestas que peor salieron y arma una historia para cada una: la situación, lo que hiciste y lo que cambió.",
+        "3": "Pide comentarios al reclutador en un mensaje breve y amable. Muchos responden, y una sola línea sincera vale mucho."
+      },
+      "offer": {
+        "1": "Fuiste su elección. Anota qué lo frustró: sueldo, fecha de inicio, ubicación o alcance del puesto.",
+        "2": "Define tus límites antes de la próxima conversación sobre una oferta: el sueldo mínimo, la fecha de inicio más tardía y aquello a lo que no vas a renunciar.",
+        "3": "Mantén vivo el contacto. Un equipo que ya te quiso una vez suele tener otra vacante."
+      }
+    },
+    "reasonLabel": "Qué dijeron",
+    "reasonPlaceholder": "El motivo que dieron, si lo hubo.",
+    "lessonsLabel": "Qué voy a cambiar",
+    "lessonsHint": "Una o dos líneas. Se muestran en tu página de inicio y tu agente las recibe antes de la próxima candidatura.",
+    "lessonsPlaceholder": "Por ejemplo: empezar por el proyecto de migración; preparar la ronda de diseño de sistemas.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "save": "Guardar",
+    "saved": "Guardado.",
+    "review": "Revisar este rechazo",
+    "reviewRunning": "Revisando ahora"
+  },
+  "applicationPage": {
+    "notFoundTitle": "Candidatura",
+    "stage": "Etapa",
+    "appliedOn": "Enviada el {date}",
+    "openPosting": "Abrir el anuncio",
+    "refreshFailed": "No se pudo actualizar esta página. Lo que ves puede estar desactualizado.",
+    "errors": {
+      "analyse": "No se pudo leer el anuncio. Inténtalo de nuevo.",
+      "translate": "No se pudo traducir el anuncio. Inténtalo de nuevo."
+    },
+    "analyse": "Leer el anuncio",
+    "tailorHere": "Crear mi currículum",
+    "markApplied": "Ya la envié",
+    "next": {
+      "label": "Siguiente paso",
+      "prepare": {
+        "title": "Haz que tu agente prepare esta candidatura",
+        "description": "Lee el anuncio y muestra cómo encaja tu currículum principal. Después escribe un currículum para este empleo y este país, una carta de presentación, las respuestas para reclutadores y una preparación de entrevista con lo que pueda leer sobre la empresa. No se envía nada: tú lo lees, lo cambias y decides."
+      },
+      "read": {
+        "title": "Pide que se lea el anuncio",
+        "description": "Se traduce al inglés si hace falta, se extraen sus requisitos y se compara tu currículum principal con ellos. Después decides si postulas."
+      },
+      "make": {
+        "title": "Decide y luego prepara tu candidatura",
+        "description": "Mira primero las brechas de abajo y añade la experiencia que de verdad tienes. Después pide los tres documentos: un currículum para este empleo y este país, una carta de presentación y respuestas a las preguntas del reclutador."
+      },
+      "send": {
+        "title": "Lista para enviar",
+        "description": "Tus documentos están escritos. Envía la candidatura y luego márcala aquí."
+      },
+      "wait": {
+        "title": "Esperando respuesta",
+        "description": "Cuando te respondan, pega el mensaje en Actividad. La candidatura pasa sola a la etapa correcta."
+      },
+      "reply": {
+        "title": "Te respondieron",
+        "description": "Responde sus preguntas con tus respuestas guardadas y prepárate para una primera llamada."
+      },
+      "interview": {
+        "title": "Prepárate para la entrevista",
+        "description": "Vuelve a leer el anuncio y luego repasa las preguntas probables y las historias que vas a contar."
+      },
+      "offer": {
+        "title": "Tienes una oferta",
+        "description": "Revisa tus respuestas sobre salario, plazo de preaviso y fecha de inicio antes de responder."
+      }
+    },
+    "prep": {
+      "title": "Preparación de entrevista",
+      "empty": "Aún no hay preparación guardada.",
+      "questions": "Preguntas probables",
+      "research": "Sobre la empresa",
+      "researchNone": "No se leyó nada sobre la empresa para esta preparación.",
+      "fit": "Por qué encajas",
+      "practiseHint": "Di primero tu respuesta en voz alta. Después abre la pregunta y compara.",
+      "showAnswer": "Una respuesta",
+      "showPoints": "Qué preparar",
+      "remember": "Para recordar",
+      "noAnswer": "Tu currículum principal aún no tiene nada para esta. Piénsala antes de la entrevista.",
+      "gaps": "Brechas que preparar",
+      "stories": "Historias que contar",
+      "toAsk": "Preguntas para hacerles",
+      "open": "Leer la preparación",
+      "write": "Preparar la entrevista"
+    },
+    "posting": {
+      "title": "El anuncio",
+      "version": "Versión",
+      "english": "Inglés",
+      "original": "Original",
+      "originalIn": "Original ({language})",
+      "foreign": "Idioma de este anuncio: {language}",
+      "foreignHint": "Obtén una versión en inglés para leerla antes de decidir. El original queda como está.",
+      "translate": "Traducir al inglés",
+      "foreignAgent": "Tu agente escribe una versión en inglés cuando lee el anuncio. El original queda como está."
+    },
+    "documents": {
+      "title": "Tus documentos",
+      "resume": "Currículum",
+      "coverLetter": "Carta de presentación",
+      "answers": "Respuestas para reclutadores",
+      "open": "Abrir",
+      "notWritten": "Aún sin escribir",
+      "emptyTitle": "Aún no hay nada escrito",
+      "emptyDescription": "El currículum, la carta de presentación, las respuestas para reclutadores y la preparación de entrevista aparecen aquí cuando se escriben para este empleo.",
+      "prep": "Preparación de entrevista",
+      "prepSummary": "Preguntas probables: {questions}. Notas sobre la empresa: {notes}.",
+      "read": "Leer",
+      "write": "Escribirla"
+    }
+  },
+  "apply": {
+    "title": "Nueva candidatura",
+    "subtitle": "Añade el empleo. Se guarda en tu tablero y ves cómo encajas antes de que se escriba nada.",
+    "subtitleAgent": "Añade el empleo. Se guarda en tu tablero y pasa a tu agente, que muestra cómo encajas y escribe tus documentos.",
+    "linkLabel": "Enlace al anuncio",
+    "linkHint": "Opcional. La aplicación lee la página y rellena el texto de abajo. Algunos portales de empleo lo bloquean; en ese caso, pega el texto.",
+    "linkRead_action": "Leer el enlace",
+    "linkReading": "Leyendo…",
+    "linkRead": "Se leyeron {count} caracteres de la página. Revisa el texto de abajo.",
+    "linkFailed": "No se pudo leer esa página. Pega el texto del anuncio.",
+    "postingLabel": "El anuncio de empleo",
+    "postingHint": "En cualquier idioma. Pégalo completo, con los requisitos.",
+    "postingPlaceholder": "Pega aquí el anuncio de empleo…",
+    "tooLong": "Esto supera la longitud que admite un anuncio aquí. Quita las partes que no tratan del empleo.",
+    "roleLabel": "Puesto",
+    "companyLabel": "Empresa",
+    "optionalHint": "Si los dejas vacíos, se leen del anuncio cuando es posible.",
+    "locationLabel": "Ciudad",
+    "locationHint": "O “Remoto”.",
+    "saveFailed": "No se pudo guardar el empleo. Inténtalo de nuevo.",
+    "save": "Guardar el empleo",
+    "saveHint": "Todavía no se escribe ni se envía nada. Decides después de ver cómo encajas.",
+    "saveHintAgent": "Al guardar, tu agente empieza. No hace falta tener abierta una sesión del agente. No se envía nada: lees lo que escribió y decides.",
+    "saveAndPrepare": "Guardar y preparar",
+    "saveHintQueued": "El empleo se guarda y espera a tu agente. Puedes iniciarlo desde la página de la candidatura. No se envía nada."
+  },
+  "career": {
+    "title": "Tu currículum principal",
+    "subtitle": "El único registro de todo sobre ti: cada puesto, cifra, historia y regla. Nunca se envía a nadie. De él se saca un currículum para cada oferta.",
+    "loadFailed": "No se pudo cargar tu currículum principal.",
+    "saveFailed": "No se pudo guardar. Inténtalo de nuevo.",
+    "questionStatus": {
+      "open": "Espera tu respuesta",
+      "answered": "Añadido a tu currículum principal",
+      "merged": "Añadido a tu currículum principal",
+      "skipped": "Omitida",
+      "document": "De tu documento"
+    },
+    "answerPlaceholder": "Responde con tus propias palabras. Las cifras, los nombres y los resultados son lo que más ayuda.",
+    "saveAnswer": "Guardar respuesta",
+    "skip": "Omitir",
+    "deleteQuestion": "Eliminar esta pregunta",
+    "ownNote": "Algo que añadir a mi currículum",
+    "kinds": {
+      "resume": "Currículum o CV",
+      "cover_letter": "Carta de presentación",
+      "job_description": "Anuncio de empleo",
+      "notes": "Notas"
+    },
+    "sources": {
+      "heading": "3. Otros documentos",
+      "description": "Currículums antiguos, cartas de presentación y anuncios de puestos que tuviste o quieres. Tu agente los lee por si tu currículum principal omite algo.",
+      "kindLabel": "¿Qué vas a añadir?",
+      "upload": "Subir archivos",
+      "uploading": "Leyendo archivos…",
+      "uploadHint": "PDF, DOCX, TXT o Markdown. Hasta 10 a la vez, de 4 MB cada uno.",
+      "added": "Archivos añadidos: {count}.",
+      "failedTitle": "Algunos archivos no se pudieron añadir",
+      "pasteLabel": "O pega texto",
+      "pastePlaceholder": "La descripción de un proyecto, una evaluación de desempeño, una historia que cuentas en las entrevistas…",
+      "pasteAdd": "Añadir texto",
+      "remove": "Quitar {title}"
+    },
+    "questions": {
+      "heading": "2. Preguntas pendientes",
+      "open": "Esperan tu respuesta: {count}",
+      "description": "Tu agente hace pocas preguntas, nunca más de cinco a la vez, y solo sobre lo que un currículum necesita y tu currículum principal no dice: una cifra que falta, el tamaño de un equipo, una fecha. Las preguntas abiertas de tu documento también están aquí. Responde aquí o en su chat, u omítelas.",
+      "noAgent": "Aquí están las preguntas abiertas que lista tu documento. Añade abajo cualquier otra cosa que le falte.",
+      "ask": "Preguntar qué le falta a mi currículum",
+      "emptyTitle": "Aún no hay preguntas",
+      "emptyDescription": "Sube primero tu currículum principal. Las preguntas salen de lo que no dice.",
+      "general": "General",
+      "addsHint": "Cada respuesta que guardas se escribe en tu currículum principal.",
+      "skipAll": "Omitir las {count} preguntas pendientes"
+    },
+    "own": {
+      "heading": "Añade algo por tu cuenta",
+      "description": "Algo que tu currículum principal aún no dice. Un requisito que añadas desde la página de una candidatura también llega aquí.",
+      "topicLabel": "Tema",
+      "topicPlaceholder": "Por ejemplo: respuesta a incidentes",
+      "factLabel": "Qué hiciste",
+      "factPlaceholder": "Dónde, durante cuánto tiempo y qué resultado tuvo.",
+      "add": "Añadir a mi currículum principal"
+    },
+    "master": {
+      "heading": "4. Mantén tus currículums al día",
+      "description": "Los currículums se sacan de una copia estructurada de tu currículum principal. Tras una versión nueva o respuestas nuevas, pide a tu agente que ponga esa copia al día.",
+      "waiting": "Respuestas nuevas que tus currículums aún no usan: {count}",
+      "build": "Actualizar desde mi currículum principal"
+    },
+    "document": {
+      "heading": "1. El documento",
+      "upload": "Subir currículum principal",
+      "replace": "Subir una versión nueva",
+      "uploading": "Leyendo el archivo…",
+      "failed": "No se pudo leer ese archivo. Prueba con un PDF, DOCX, Markdown o archivo de texto.",
+      "hint": "PDF, DOCX, Markdown o texto, hasta 4 MB.",
+      "emptyTitle": "Aún no hay currículum principal",
+      "emptyDescription": "Sube el relato más completo de tu carrera que tengas. Un solo archivo largo está bien: nada de esto se envía nunca.",
+      "noDocumentTitle": "Aún no hay documento",
+      "noDocument": "Este currículum principal se creó en la app y no tiene un documento detrás. Sube uno, o amplíalo respondiendo a las preguntas de abajo.",
+      "meta": "{count} caracteres, actualizado el {date}",
+      "about": "Este es tu registro completo, no lo que envías. Descarga una copia en PDF, o como archivo de texto que puedes editar y volver a subir. El currículum que envías sale de cada candidatura, y allí eliges su diseño.",
+      "downloadPdf": "Descargar PDF",
+      "downloadText": "Descargar archivo de texto",
+      "downloadFailed": "No se pudo crear el PDF. Inténtalo de nuevo o descarga el archivo de texto.",
+      "viewLabel": "Tu currículum principal",
+      "uploaded": "Currículum principal guardado.",
+      "replaced": "Versión nueva guardada. La anterior se conserva en Otros documentos.",
+      "questionsFound": "Preguntas abiertas encontradas en él: {count}. Están listadas abajo.",
+      "needsBaseTitle": "Aún no se ha leído para tus currículums",
+      "needsBase": "Los currículums se sacan de una copia estructurada de este documento. Pide a tu agente que lo lea una vez; después podrás iniciar candidaturas.",
+      "needsBaseModel": "La app no pudo leer este documento para crear un currículum. Revisa tu modelo en Ajustes y vuelve a subirlo.",
+      "showAll": "Mostrar el documento completo",
+      "showLess": "Mostrar menos",
+      "replacedAgent": "Tus currículums aún usan la versión anterior. Pide a tu agente que los actualice a partir de esta."
+    },
+    "aboutTopic": "Sobre ti",
+    "about": {
+      "current_compensation": "¿Cuál es tu remuneración actual?",
+      "notice_period": "¿Cuál es tu plazo de preaviso, o cuándo puedes empezar?",
+      "relocation": "¿Estás dispuesto a mudarte por un puesto?",
+      "work_mode": "¿Prefieres trabajo remoto, híbrido o presencial?",
+      "languages": "¿Qué idiomas hablas y a qué nivel?"
+    },
+    "questionPurpose": "Para tu currículum: {line}"
+  },
+  "insights": {
+    "heading": "Qué te dicen tus candidaturas",
+    "sent": "Enviadas",
+    "replyRate": "Respondidas por una persona",
+    "interviews": "Entrevistas",
+    "offers": "Ofertas",
+    "focusTitle": "La mayoría de los rechazos ({count}) terminan aquí: {stage}",
+    "gapsTitle": "Te lo piden una y otra vez y falta en tu currículum",
+    "gapsHint": "El número indica cuántos de tus anuncios lo piden. Si tienes alguna de estas, añádela a tu currículum principal.",
+    "waitingTitle": "Aún sin respuesta",
+    "waitingDays": "desde hace {days} días. Un breve mensaje de seguimiento es razonable.",
+    "lessonsTitle": "Lo que decidiste cambiar"
+  },
+  "agentRun": {
+    "running": {
+      "title": "Tu agente está leyendo tu currículum principal",
+      "body": "Lee el documento y lo pasa a la copia de la que salen tus currículums; después pregunta lo que el documento no dice. Suele tardar uno o dos minutos. Puedes seguir trabajando: esta página se actualiza sola.",
+      "short": "Leyendo ahora"
+    },
+    "done": {
+      "title": "Tu agente leyó tu currículum principal",
+      "hide": "Ocultar"
+    },
+    "failed": {
+      "title": "Tu agente no pudo leer tu currículum principal",
+      "retry": "Reintentar"
+    },
+    "notRead": "Los currículums salen de una copia estructurada de este documento, y todavía nadie lo ha leído.",
+    "start": "Que tu agente lo lea",
+    "startFailed": "No se pudo iniciar esto. Vuelve a intentarlo en un momento.",
+    "auto": {
+      "label": "Iniciar Claude Code cuando no haya ningún agente abierto",
+      "description": "Si subes un currículum principal o guardas un anuncio cuando ninguna sesión de agente está escuchando, la app inicia Claude Code en este ordenador para hacer el trabajo. Una candidatura completa consume mucho más que una lectura de tu currículum principal; cuánto depende del modelo y de la longitud de los documentos. Cuenta en tu propio uso de Claude Code.",
+      "saveFailed": "No se pudo guardar este ajuste."
+    },
+    "startApp": "Iniciar Claude Code ahora",
+    "queued": {
+      "title": "Esperando a tu agente",
+      "body": "Tu currículum principal está en la cola. Se lee en cuanto haya una sesión del agente abierta en este proyecto con la skill de esta app cargada. No se pierde nada si eso ocurre más tarde.",
+      "pickingUp": "Tu agente se está encargando",
+      "short": "En la cola"
+    },
+    "ask": {
+      "running": "Tu agente está comprobando qué le falta todavía a tu currículum",
+      "body": "Lee tu currículum principal y tus respuestas, y solo pregunta por un dato que le falte a una línea de tu currículum. Un currículum principal se completa: cuando no falta nada, lo dice y no pregunta. Suele tardar un minuto.",
+      "done": "Tu agente revisó tu currículum principal",
+      "failed": "Tu agente no pudo revisar tu currículum principal",
+      "short": "Comprobando"
+    },
+    "application": {
+      "running": "Tu agente está preparando esta candidatura",
+      "body": "Primero lee el anuncio, para que el encaje se vea pronto. Después escribe el currículum, la carta de presentación, las respuestas para reclutadores y la preparación de entrevista. Una candidatura completa lleva su tiempo, a menudo cerca de media hora. Puedes salir de esta página: se rellena sola.",
+      "queued": "Este anuncio está en la cola. La candidatura completa se prepara en cuanto haya una sesión del agente abierta en este proyecto con la skill de esta app cargada. No se pierde nada si eso ocurre más tarde.",
+      "done": "Tu agente preparó esta candidatura",
+      "failed": "Tu agente no pudo terminar esta candidatura",
+      "start": "Pasárselo a mi agente",
+      "progress": "Hecho hasta ahora",
+      "written": "(hecho)",
+      "pending": "(aún no)",
+      "steps": {
+        "posting": "Anuncio leído",
+        "fit": "Encaje valorado",
+        "resume": "Currículum",
+        "coverLetter": "Carta de presentación",
+        "answers": "Respuestas para reclutadores",
+        "prep": "Preparación de entrevista"
+      },
+      "queuedStart": "Este anuncio está guardado y en espera. Pulsa el botón y la app inicia Claude Code en este ordenador para preparar la candidatura completa. No hace falta tener abierta una sesión del agente."
+    },
+    "answers": {
+      "running": "Tu agente está escribiendo tus respuestas",
+      "body": "Redacta cada respuesta vacía a partir de tu currículum principal y, en una candidatura, también del anuncio. Las respuestas que ya existen se quedan como están. Suele tardar unos minutos. Puedes seguir trabajando: esta página se actualiza sola.",
+      "queued": "Las respuestas están en la cola. Se escriben en cuanto haya una sesión del agente abierta en este proyecto con la skill de esta app cargada. No se pierde nada si eso ocurre más tarde.",
+      "queuedStart": "Las respuestas están en espera. Pulsa el botón y la app inicia Claude Code en este ordenador para escribirlas. No hace falta tener abierta una sesión del agente.",
+      "done": "Tu agente escribió tus respuestas",
+      "failed": "Tu agente no pudo escribir tus respuestas"
+    },
+    "rejection": {
+      "running": "Tu agente está revisando este rechazo",
+      "body": "Lee el anuncio, lo que enviaste y su respuesta, y guarda qué lo decidió con más probabilidad y qué cambiar. Lo que escribiste aquí se conserva. Suele tardar unos minutos.",
+      "queued": "La revisión está en la cola. Se hace en cuanto haya una sesión del agente abierta en este proyecto con la skill de esta app cargada. No se pierde nada si eso ocurre más tarde.",
+      "queuedStart": "La revisión está en espera. Pulsa el botón y la app inicia Claude Code en este ordenador para hacerla. No hace falta tener abierta una sesión del agente.",
+      "done": "Tu agente revisó este rechazo",
+      "failed": "Tu agente no pudo revisar este rechazo"
     }
   }
 }

@@ -71,11 +71,13 @@ beforeEach(() => {
 afterEach(() => vi.useRealTimers());
 
 describe('resume viewer in agent mode', () => {
-  it('hands Enhance to the agent instead of calling the app AI', async () => {
+  it("offers no Enhance: that is the app's own model, and no prompt stands in for it", async () => {
     render(<ResumeViewerPage />);
-    fireEvent.click(await screen.findByRole('button', { name: 'resumeViewer.enhanceResume' }));
+    expect(await screen.findByTestId('summary')).toHaveTextContent('Before');
 
-    expect(screen.getByRole('dialog', { name: 'agentPrompt.enhance.title' })).toBeInTheDocument();
+    // With the user's agent the same thing is the question round on the Master CV page.
+    expect(screen.queryByRole('button', { name: 'resumeViewer.enhanceResume' })).toBeNull();
+    expect(screen.queryByRole('dialog')).toBeNull();
     expect(vi.mocked(analyzeResume)).not.toHaveBeenCalled();
   });
 

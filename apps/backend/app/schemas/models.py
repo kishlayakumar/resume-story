@@ -571,7 +571,17 @@ class InterviewPrepQuestion(BaseModel):
 
     question: str
     focus_area: str | None = None
+    # An answer the candidate could give aloud, written from their own record.
+    answer: str | None = None
     suggested_answer_points: list[str] = Field(default_factory=list)
+
+
+class InterviewPrepResearch(BaseModel):
+    """One thing read about the employer, with the page it was read on."""
+
+    note: str
+    # The address of the page. A note without one is not research.
+    source: str | None = None
 
 
 class InterviewPrepSkillGap(BaseModel):
@@ -590,6 +600,11 @@ class InterviewPrepData(BaseModel):
     project_follow_ups: list[InterviewPrepQuestion]
     skill_gaps: list[InterviewPrepSkillGap]
     talking_points: list[str]
+    # What an agent that can search read about the employer. Empty from the
+    # app's own model, which cannot look anything up.
+    company_research: list[InterviewPrepResearch] = Field(default_factory=list)
+    # What the candidate can ask the interviewer.
+    questions_to_ask: list[str] = Field(default_factory=list)
 
 
 class ResumeFetchData(BaseModel):
@@ -1195,11 +1210,15 @@ class StatusResponse(BaseModel):
         default=False,
         description=(
             "True when the 'agent' provider is selected: the user's coding agent "
-            "does the AI work through the resume-matcher command or MCP, and the "
+            "does the AI work through the resume-story command or MCP, and the "
             "app makes no model calls of its own."
         ),
     )
     has_master_resume: bool
+    max_master_resumes: int = Field(
+        default=1,
+        description="How many master resumes this install keeps (MAX_MASTER_RESUMES).",
+    )
     database_stats: dict[str, Any]
 
 

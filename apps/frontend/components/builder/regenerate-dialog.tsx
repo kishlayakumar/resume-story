@@ -99,7 +99,7 @@ export const RegenerateDialog: React.FC<RegenerateDialogProps> = ({
                 className="w-full p-4 flex items-center justify-between bg-canvas hover:bg-panel transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm uppercase tracking-wider font-medium">
+                  <span className="font-mono text-sm font-medium">
                     {t('builder.regenerate.selectDialog.experience')}
                   </span>
                   <span className="font-mono text-xs text-ink-soft tabular-nums">
@@ -137,7 +137,7 @@ export const RegenerateDialog: React.FC<RegenerateDialogProps> = ({
                 className="w-full p-4 flex items-center justify-between bg-canvas hover:bg-panel transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm uppercase tracking-wider font-medium">
+                  <span className="font-mono text-sm font-medium">
                     {t('builder.regenerate.selectDialog.projects')}
                   </span>
                   <span className="font-mono text-xs text-ink-soft tabular-nums">
@@ -175,7 +175,7 @@ export const RegenerateDialog: React.FC<RegenerateDialogProps> = ({
                 className="w-full p-4 flex items-center justify-between bg-canvas hover:bg-panel transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-primary"
               >
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm uppercase tracking-wider font-medium">
+                  <span className="font-mono text-sm font-medium">
                     {t('builder.regenerate.selectDialog.skills')}
                   </span>
                 </div>

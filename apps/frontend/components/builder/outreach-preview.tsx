@@ -20,7 +20,7 @@ export function OutreachPreview({ content, className }: OutreachPreviewProps) {
     <div
       className={cn(
         'bg-white border-2 border-ink',
-        'shadow-sw-nested',
+        'rounded-lg shadow-sw-nested',
         'overflow-hidden',
         className
       )}
@@ -30,15 +30,11 @@ export function OutreachPreview({ content, className }: OutreachPreviewProps) {
         <div className="flex items-center gap-4">
           <div className="flex items-center gap-2">
             <BrandIcon name="linkedin" className="size-4 text-ink" />
-            <span className="font-mono text-xs uppercase">
-              {t('outreach.preview.channels.linkedin')}
-            </span>
+            <span className="font-mono text-xs">{t('outreach.preview.channels.linkedin')}</span>
           </div>
           <div className="flex items-center gap-2">
             <Envelope aria-hidden="true" className="size-4 text-ink-soft" />
-            <span className="font-mono text-xs uppercase">
-              {t('outreach.preview.channels.email')}
-            </span>
+            <span className="font-mono text-xs">{t('outreach.preview.channels.email')}</span>
           </div>
         </div>
       </div>
@@ -54,7 +50,7 @@ export function OutreachPreview({ content, className }: OutreachPreviewProps) {
 
             {/* Usage Tips */}
             <div className="pt-4 border-t border-paper">
-              <p className="font-mono text-xs text-steel uppercase mb-2">
+              <p className="font-mono text-xs text-steel mb-2">
                 {t('outreach.preview.howToUseTitle')}
               </p>
               <ul className="font-mono text-xs text-steel space-y-1">

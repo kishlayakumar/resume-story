@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 
-const STORAGE_KEY = 'resume_matcher_effects';
+const STORAGE_KEY = 'resume_story_effects';
 
 interface EffectsContextValue {
   enabled: boolean;
@@ -18,15 +18,24 @@ const EffectsContext = createContext<EffectsContextValue>({
 
 /**
  * Whether background effects are on. Client-only, like the UI language: the choice lives in
- * localStorage (default on), every access is guarded because storage can be blocked or full.
+ * localStorage, every access is guarded because storage can be blocked or full. Until the user
+ * chooses, `defaultEnabled` decides; the app passes false, so the page is a quiet desk.
  */
-export function EffectsProvider({ children }: { children: React.ReactNode }) {
-  // On for the first render so server and client markup agree; the stored choice lands after mount.
-  const [enabled, setEnabledState] = useState(true);
+export function EffectsProvider({
+  children,
+  defaultEnabled = true,
+}: {
+  children: React.ReactNode;
+  defaultEnabled?: boolean;
+}) {
+  // The default for the first render so server and client markup agree; the stored choice lands after mount.
+  const [enabled, setEnabledState] = useState(defaultEnabled);
 
   useEffect(() => {
     try {
-      if (localStorage.getItem(STORAGE_KEY) === 'false') setEnabledState(false);
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (stored === 'true') setEnabledState(true);
+      else if (stored === 'false') setEnabledState(false);
     } catch {
       // Storage unavailable: keep the default.
     }

@@ -50,6 +50,8 @@ export interface SystemStatus {
   /** The user's coding agent does the AI work; the app makes no model calls. */
   agent_mode?: boolean;
   has_master_resume: boolean;
+  /** How many master resumes this install keeps; one unless the server raises it. */
+  max_master_resumes?: number;
   database_stats: DatabaseStats;
 }
 
@@ -190,7 +192,7 @@ export const PROVIDER_INFO: Record<
      */
     chatgptSignIn?: boolean;
     /**
-     * The user's coding agent does the AI work through the resume-matcher command.
+     * The user's coding agent does the AI work through the resume-story command.
      * There is no key, model, endpoint or reasoning effort to configure.
      */
     agentMode?: boolean;

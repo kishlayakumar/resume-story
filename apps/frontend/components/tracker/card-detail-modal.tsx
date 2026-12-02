@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { SpinnerGap, PencilSimple } from '@phosphor-icons/react';
 import {
@@ -12,15 +13,24 @@ import {
   DialogDescription,
   DialogFooter,
 } from '@/components/ui/dialog';
-import { Button } from '@/components/ui/button';
+import { ReplyBox } from '@/components/application/reply-box';
+import { Button, buttonClass } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Label } from '@/components/ui/label';
 import { Alert } from '@/components/ui/alert';
-import { StatusIndicator } from '@/components/ui/status-indicator';
 import { FollowUpPanel } from '@/components/tracker/follow-up-panel';
 import { useTranslations } from '@/lib/i18n';
 import { formatDate } from '@/lib/format-date';
-import { getApplicationDetail, updateApplication, type ApplicationDetail } from '@/lib/api/tracker';
+import {
+  APPLICATION_STATUS_ORDER,
+  getApplicationDetail,
+  updateApplication,
+  type ApplicationDetail,
+  type ApplicationStatus,
+} from '@/lib/api/tracker';
+
+const SELECT =
+  'h-10 rounded-md border border-field bg-white px-3 text-sm text-ink focus-visible:outline-none focus-visible:border-primary focus-visible:ring-1 focus-visible:ring-primary disabled:opacity-50';
 
 interface CardDetailModalProps {
   applicationId: string | null;
@@ -43,18 +53,22 @@ export function CardDetailModal({
   const [savingNotes, setSavingNotes] = useState(false);
   const [notesError, setNotesError] = useState<string | null>(null);
 
+  // Bumped after a pasted reply so the card shown here reloads in its new column.
+  const [reloadKey, setReloadKey] = useState(0);
+
   useEffect(() => {
     if (!open || !applicationId) {
       setDetail(null);
       return;
     }
     let cancelled = false;
-    setLoading(true);
+    // A reload after a reply keeps the card on screen instead of flashing the spinner.
+    if (reloadKey === 0) setLoading(true);
     getApplicationDetail(applicationId)
       .then((data) => {
         if (cancelled) return;
         setDetail(data);
-        setNotes(data.notes ?? '');
+        if (reloadKey === 0) setNotes(data.notes ?? '');
         setNotesError(null);
       })
       .catch(() => {
@@ -66,7 +80,11 @@ export function CardDetailModal({
     return () => {
       cancelled = true;
     };
-  }, [open, applicationId]);
+  }, [open, applicationId, reloadKey]);
+
+  useEffect(() => {
+    setReloadKey(0);
+  }, [applicationId, open]);
 
   // Keep textarea Enter from bubbling to dialog/global handlers.
   const handleNotesKeyDown = (e: React.KeyboardEvent<HTMLTextAreaElement>) => {
@@ -89,6 +107,27 @@ export function CardDetailModal({
     }
   };
 
+  const [moving, setMoving] = useState(false);
+  const [moveError, setMoveError] = useState(false);
+
+  const handleMove = async (status: ApplicationStatus) => {
+    if (!applicationId || !detail || status === detail.status || moving) return;
+    setMoving(true);
+    setMoveError(false);
+    try {
+      const moved = await updateApplication(applicationId, { status });
+      // The dialog may show another card by the time the move finishes.
+      setDetail((current) =>
+        current?.application_id === moved.application_id ? { ...current, ...moved } : current
+      );
+      onUpdated();
+    } catch {
+      setMoveError(true);
+    } finally {
+      setMoving(false);
+    }
+  };
+
   const resumeAvailable = Boolean(detail?.resume);
 
   return (
@@ -107,16 +146,30 @@ export function CardDetailModal({
             </div>
           ) : detail ? (
             <div className="space-y-4">
-              <div className="flex items-center gap-3 font-mono text-xs uppercase text-ink-soft">
-                <StatusIndicator tone="neutral">
-                  {t(`tracker.columns.${detail.status}`)}
-                </StatusIndicator>
-                {detail.applied_at && (
+              <div className="flex flex-wrap items-center gap-3 font-sans text-sm text-ink-soft">
+                {/* Moving a card without dragging: pick its stage here. */}
+                <label className="flex items-center gap-2 font-medium text-ink">
+                  {t('applicationPage.stage')}
+                  <select
+                    className={SELECT}
+                    value={detail.status}
+                    disabled={moving}
+                    onChange={(e) => void handleMove(e.target.value as ApplicationStatus)}
+                  >
+                    {APPLICATION_STATUS_ORDER.map((status) => (
+                      <option key={status} value={status}>
+                        {t(`tracker.columns.${status}`)}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                {detail.applied_at && detail.status !== 'saved' && (
                   <span className="tabular-nums">
                     {formatDate(detail.applied_at, locale, { month: 'short', year: 'numeric' })}
                   </span>
                 )}
               </div>
+              {moveError && <Alert tone="error">{t('tracker.errors.moveFailed')}</Alert>}
 
               <div className="space-y-1">
                 <Label>{t('tracker.modal.jobDescription')}</Label>
@@ -156,6 +209,17 @@ export function CardDetailModal({
                 </div>
               </div>
 
+              <div className="border-t border-ink pt-4">
+                <ReplyBox
+                  applicationId={detail.application_id}
+                  idPrefix="card-reply"
+                  onChanged={() => {
+                    setReloadKey((key) => key + 1);
+                    onUpdated();
+                  }}
+                />
+              </div>
+
               {(detail.status === 'applied' || detail.status === 'no_response') && (
                 <FollowUpPanel
                   key={detail.application_id}
@@ -183,6 +247,14 @@ export function CardDetailModal({
         </DialogBody>
 
         <DialogFooter>
+          {detail && (
+            <Link
+              href={`/applications/${detail.application_id}`}
+              className={buttonClass({ variant: 'outline' })}
+            >
+              {t('tracker.modal.openApplication')}
+            </Link>
+          )}
           <Button
             type="button"
             onClick={() => {

@@ -71,10 +71,10 @@ function EnhancementCard({ enhancement }: EnhancementCardProps) {
       : t('enrichment.itemType.project');
 
   return (
-    <div className="border-2 border-ink bg-white shadow-sw-nested">
+    <div className="border-2 border-ink bg-white rounded-lg shadow-sw-nested">
       {/* Card header */}
       <div className="flex items-center gap-2 px-4 py-3 border-b border-ink bg-paper">
-        <span className="font-mono text-sm font-bold uppercase">{itemTypeLabel}</span>
+        <span className="font-mono text-sm font-bold">{itemTypeLabel}</span>
         <span aria-hidden="true" className="text-ink-soft">
           |
         </span>
@@ -87,7 +87,7 @@ function EnhancementCard({ enhancement }: EnhancementCardProps) {
           {/* Existing bullets - keeping */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-mono font-bold uppercase text-ink-soft">
+              <span className="text-xs font-mono font-bold text-ink-soft">
                 {t('enrichment.preview.keepingLabel')}
               </span>
               <span className="text-xs text-steel tabular-nums">
@@ -113,7 +113,7 @@ function EnhancementCard({ enhancement }: EnhancementCardProps) {
           {/* New bullets - adding */}
           <div>
             <div className="flex items-center gap-2 mb-2">
-              <span className="text-xs font-mono font-bold uppercase text-success">
+              <span className="text-xs font-mono font-bold text-success">
                 {t('enrichment.preview.addingLabel')}
               </span>
               <span className="text-xs text-success tabular-nums">

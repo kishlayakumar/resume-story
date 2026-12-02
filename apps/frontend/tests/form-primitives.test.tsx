@@ -13,21 +13,20 @@ describe('form primitives', () => {
     const field = screen.getByLabelText('field');
     expect(field).toHaveClass(
       'bg-white',
-      'border-ink',
+      'border-field',
       'aria-invalid:border-destructive',
       'focus-visible:border-primary'
     );
     expect(field.className).not.toContain('bg-transparent');
   });
 
-  it('defaults labels to the mono caption every call site already used', () => {
+  it('gives every label the one field-label style', () => {
     render(<Label>Email</Label>);
     expect(screen.getByText('Email')).toHaveClass(
-      'font-mono',
-      'text-xs',
-      'uppercase',
-      'tracking-wider',
-      'text-steel'
+      'font-sans',
+      'text-sm',
+      'font-medium',
+      'text-ink'
     );
   });
 });

@@ -46,7 +46,7 @@ async def seed_master_db(data_dir: Path, master: dict[str, Any]) -> str:
     """
     from app.database import Database
 
-    db = Database(db_path=data_dir / "resume_matcher.db")
+    db = Database(db_path=data_dir / "resume_story.db")
     try:
         doc = await db.create_resume(
             content="(seeded master resume)",

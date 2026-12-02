@@ -22,18 +22,11 @@ export function Alert({ tone = 'info', title, children, className, ref, ...props
     <div
       ref={ref}
       role={tone === 'error' || tone === 'warning' ? 'alert' : 'status'}
-      className={cn('rounded-none border-2 p-4', TONE[tone].box, className)}
+      className={cn('rounded-lg border p-4', TONE[tone].box, className)}
       {...props}
     >
       {title && (
-        <p
-          className={cn(
-            'mb-1 font-mono text-sm font-bold uppercase tracking-wider',
-            TONE[tone].label
-          )}
-        >
-          {title}
-        </p>
+        <p className={cn('mb-1 font-sans text-sm font-semibold', TONE[tone].label)}>{title}</p>
       )}
       {children && <div className="font-sans text-sm text-ink-soft text-pretty">{children}</div>}
     </div>

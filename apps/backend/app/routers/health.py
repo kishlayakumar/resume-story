@@ -5,7 +5,7 @@ import logging
 from fastapi import APIRouter
 
 from app.chatgpt_auth import is_connected as chatgpt_is_connected
-from app.database import db
+from app.database import MAX_MASTER_RESUMES, db
 from app.llm import AGENT_PROVIDER, check_llm_health, get_llm_config
 from app.schemas import HealthResponse, StatusResponse
 
@@ -76,5 +76,6 @@ async def get_status() -> StatusResponse:
         agent_mode=agent_mode,
         llm_healthy=llm_healthy,
         has_master_resume=has_master_resume,
+        max_master_resumes=MAX_MASTER_RESUMES,
         database_stats=db_stats,
     )

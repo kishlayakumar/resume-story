@@ -6,19 +6,27 @@ from pydantic import Field
 from app.config_cache import get_content_language
 from app.database import db
 from app.mcp_server.tools._shared import (
+    country_max_pages,
+    default_print_settings,
     keyword_score,
     render_failed_message,
     render_pdf,
     require_job,
     require_resume,
     require_valid_structured,
+    resume_job,
 )
 from app.pdf import PDFRenderError
 from app.routers.resumes import _grounding_master_data, _scorable_job_keywords
 from app.schemas.models import PageFitSettings
 from app.services import ats_parse
 from app.services.ats_parse.models import ParseCheckReport
-from app.services.page_fit import count_pdf_pages, page_limit
+from app.services.page_fit import (
+    count_pdf_pages,
+    page_fills,
+    page_limit,
+    print_margins,
+)
 from app.services.writing_quality import writing_report
 
 logger = logging.getLogger(__name__)
@@ -92,6 +100,8 @@ async def verify(
         "job_id": job_id,
         "template": fit.template,
         "page_count": None,
+        "page_fills": [],
+        "last_page_fill": None,
         "max_pages": max_pages,
         "score": score,
         "writing": writing_report(data, get_content_language()).model_dump(
@@ -107,6 +117,10 @@ async def verify(
         result["render_error"] = render_failed_message()
     else:
         result["page_count"] = count_pdf_pages(pdf_bytes)
+        result["page_fills"] = page_fills(pdf_bytes, print_margins(fit))
+        result["last_page_fill"] = (
+            result["page_fills"][-1] if result["page_fills"] else None
+        )
         report = await ats_parse.parse_check_pdf(pdf_bytes, data, fit)
         result["parse_check"] = report.model_dump()
     result["issues"] = _issues(
@@ -130,7 +144,14 @@ async def verify_resume(
 ) -> dict[str, Any]:
     """Render a saved resume once and report page count, ATS parse-check, keyword score and issues. Writes nothing.
 
-    job_id defaults to the job a tailored resume was saved for. With print_settings.cv_mode
+    job_id defaults to the job a tailored resume was saved for. Without print_settings the
+    resume's own formatting from the builder is used, else the paper size of the job's
+    country. Without max_pages the cap for a resume written for a job is two pages, or
+    the country's own limit where that is shorter (get_country_guide); a resume with no
+    job has no cap. page_fills says how far down each page the text reaches, from 0 to 1,
+    and last_page_fill is its last entry: three pages ending at 0.15 are about a seventh
+    of a page too long, and two pages ending at 0.4 leave room to put back lines that
+    answer the posting. With print_settings.cv_mode
     true (an academic CV) there is no page cap: max_pages is ignored and over_page_limit is
     never raised; page_count is still reported. Issue codes: over_page_limit,
     text_layer (the PDF has too little extractable text), multi_column, garbled_glyphs,
@@ -141,4 +162,10 @@ async def verify_resume(
     as the app's Writing score.
     """
     resume = await require_resume(resume_id)
-    return await verify(resume, job_id, print_settings or PageFitSettings(), max_pages)
+    job = await resume_job(resume, job_id)
+    return await verify(
+        resume,
+        job_id,
+        print_settings or await default_print_settings(resume, job),
+        max_pages if max_pages is not None else country_max_pages(job),
+    )

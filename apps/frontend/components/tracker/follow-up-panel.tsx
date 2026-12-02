@@ -20,7 +20,7 @@ interface FollowUpPanelProps {
 /** Draft a follow-up email for a card still waiting on a reply, or mark it No Response. */
 export function FollowUpPanel({ application, onMoved }: FollowUpPanelProps) {
   const { t } = useTranslations();
-  // Agent mode makes no model calls; the user's coding agent writes the email.
+  // Drafting calls the app's own model, so it is offered only with one.
   // While the first status load runs the mode is unknown, so drafting waits.
   // If that load fails, drafting is allowed; agent mode then fails generically.
   const statusCache = useOptionalStatusCache();
@@ -88,9 +88,7 @@ export function FollowUpPanel({ application, onMoved }: FollowUpPanelProps) {
         </p>
       )}
 
-      {agentMode ? (
-        <p className="font-mono text-xs text-steel">{t('tracker.followUp.agentHint')}</p>
-      ) : (
+      {!agentMode && (
         <Button
           type="button"
           size="sm"

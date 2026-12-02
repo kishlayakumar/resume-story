@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { sanitizeFilename } from '@/lib/utils/download';
+import { masterCvFilename, sanitizeFilename } from '@/lib/utils/download';
 
 describe('sanitizeFilename', () => {
   describe('Basic functionality', () => {
@@ -400,5 +400,22 @@ describe('sanitizeFilename', () => {
       const graphemeCount = Array.from(result.slice(0, -4)).length;
       expect(graphemeCount).toBeLessThanOrEqual(100);
     });
+  });
+});
+
+describe('masterCvFilename', () => {
+  it('names the file after the master CV, with the extension asked for', () => {
+    expect(masterCvFilename('Ada Lovelace master CV', 'pdf')).toBe('Ada Lovelace master CV.pdf');
+    expect(masterCvFilename('Ada Lovelace master CV', 'md')).toBe('Ada Lovelace master CV.md');
+  });
+
+  it('replaces characters a file name cannot hold', () => {
+    expect(masterCvFilename('CV: Ada / 2026?', 'md')).toBe('CV- Ada - 2026.md');
+  });
+
+  it('falls back when the title holds nothing usable', () => {
+    expect(masterCvFilename(null, 'pdf')).toBe('master-cv.pdf');
+    expect(masterCvFilename('   ', 'md')).toBe('master-cv.md');
+    expect(masterCvFilename('...', 'pdf')).toBe('master-cv.pdf');
   });
 });

@@ -175,7 +175,7 @@ describe('Dialog', () => {
     expect(close).toHaveFocus();
   });
 
-  it('applies the size and the Swiss chrome', () => {
+  it('applies the size and the dialog chrome', () => {
     openDialog();
     expect(screen.getByRole('dialog')).toHaveClass(
       'max-w-md',
@@ -183,14 +183,15 @@ describe('Dialog', () => {
       'border',
       'border-ink',
       'shadow-sw-lg',
-      'rounded-none'
+      'rounded-xl'
     );
   });
 
   it('keeps the title clear of the close button and left-aligned', () => {
     openDialog();
     const title = screen.getByRole('heading', { name: /título/ });
-    expect(title).toHaveClass('uppercase', 'text-balance', 'font-serif', 'text-2xl', 'font-bold');
+    expect(title).toHaveClass('text-balance', 'font-serif', 'text-2xl', 'font-semibold');
+    expect(title).not.toHaveClass('uppercase');
     expect(title.parentElement).toHaveClass('pr-14', 'text-left');
     expect(title.parentElement?.className).not.toContain('text-center');
   });

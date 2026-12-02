@@ -6,9 +6,11 @@ from mcp.server.mcpserver.exceptions import ToolError
 
 from app.config import settings
 from app.mcp_server.tools._shared import (
+    default_print_settings,
     render_failed_message,
     require_resume,
     require_structured,
+    resume_job,
 )
 from app.pdf import PDFRenderError, render_resume_pdf
 from app.schemas.models import PageFitSettings
@@ -22,10 +24,16 @@ async def export_resume_pdf(
     output_path: str | None = None,
     print_settings: PageFitSettings | None = None,
 ) -> dict[str, Any]:
-    """Render a saved resume to PDF and report its page count. Needs the web frontend running. Overwrites an existing file at output_path."""
+    """Render a saved resume to PDF and report its page count. Needs the web frontend running. Overwrites an existing file at output_path.
+
+    Without print_settings the file matches the builder: the formatting the user chose there,
+    else the paper size of the job's country.
+    """
     resume = await require_resume(resume_id)
     require_structured(resume)
-    fit = print_settings or PageFitSettings()
+    fit = print_settings or await default_print_settings(
+        resume, await resume_job(resume, None)
+    )
     path = (
         Path(output_path).expanduser()
         if output_path

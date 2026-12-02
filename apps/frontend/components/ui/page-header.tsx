@@ -9,7 +9,10 @@ type Children = { children: React.ReactNode };
 function PageHeaderRoot({ className, children }: Children & { className?: string }) {
   return (
     <header
-      className={cn('relative z-30 shrink-0 border-b border-ink bg-canvas p-8 md:p-12', className)}
+      className={cn(
+        'relative z-30 shrink-0 border-b border-ink bg-canvas px-4 pb-8 pt-6 md:px-12',
+        className
+      )}
     >
       {children}
     </header>
@@ -20,7 +23,7 @@ function Back({ href, children }: Children & { href: string }) {
   return (
     <Link
       href={href}
-      className={buttonClass({ variant: 'outline', size: 'sm', className: 'mb-8' })}
+      className={buttonClass({ variant: 'ghost', size: 'sm', className: 'mb-6 -ml-3' })}
     >
       <ArrowLeft aria-hidden="true" />
       {children}
@@ -32,7 +35,7 @@ function Title({ children, className }: Children & { className?: string }) {
   return (
     <h1
       className={cn(
-        'font-serif text-4xl font-bold uppercase leading-none tracking-tight text-balance text-ink md:text-5xl',
+        'font-serif text-3xl font-semibold leading-tight tracking-tight text-balance text-ink md:text-4xl',
         className
       )}
     >
@@ -42,12 +45,7 @@ function Title({ children, className }: Children & { className?: string }) {
 }
 
 function Subtitle({ children }: Children) {
-  return (
-    <p className="mt-4 max-w-[60ch] font-mono text-sm font-bold uppercase tracking-wide text-steel">
-      {'// '}
-      {children}
-    </p>
-  );
+  return <p className="mt-3 max-w-[60ch] font-sans text-base text-steel text-pretty">{children}</p>;
 }
 
 function Actions({ children }: Children) {

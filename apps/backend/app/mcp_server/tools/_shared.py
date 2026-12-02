@@ -1,5 +1,6 @@
 """Helpers and constants shared by the MCP tools."""
 
+import copy
 import functools
 import json
 import logging
@@ -10,7 +11,7 @@ from uuid import uuid4
 
 import anyio.to_thread
 from mcp.server.mcpserver.exceptions import ToolError
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, ValidationError
 
 from app.ai_limits import MAX_SOURCE_CHARACTERS
 from app.config import settings
@@ -25,11 +26,19 @@ from app.routers.resumes import (
     _validate_confirm_payload,
 )
 from app.schemas import ResumeData, normalize_resume_data
-from app.schemas.models import PageFitSettings
+from app.schemas.models import PageFitSettings, TemplateSettings
 from app.services.ats import compute_ats_score
+from app.services.country_guide import country_guide, find_country
 from app.services.improver import generate_improvements
 from app.services.page_fit import print_margins, resume_print_url
 from app.services.refiner import analyze_keyword_gaps, calculate_keyword_match
+from app.services.resume_cut import cut_source
+from app.services.resume_layout import (
+    OFFERED_LAYOUTS,
+    job_country,
+    max_pages_for,
+    recommended_layout,
+)
 from app.services.resume_preservation import (
     finalize_ai_resume,
     grounding_review_warnings,
@@ -57,6 +66,10 @@ AUTHORING_RULES = [
 ]
 
 
+#: Facts about the posting kept beside the job and inside its keywords.
+JOB_DETAIL_FIELDS: tuple[str, ...] = ("company", "role", "country", "location")
+
+
 class JobKeywords(BaseModel):
     """Requirements the agent extracted from a job description."""
 
@@ -64,6 +77,8 @@ class JobKeywords(BaseModel):
 
     company: str = ""
     role: str = ""
+    country: str = ""
+    location: str = ""
     required_skills: list[str] = Field(default_factory=list)
     preferred_skills: list[str] = Field(default_factory=list)
     experience_requirements: list[str] = Field(default_factory=list)
@@ -181,14 +196,108 @@ def summary(resume: dict[str, Any]) -> dict[str, Any]:
 
 
 def job_view(job: dict[str, Any]) -> dict[str, Any]:
+    country = job_country(job)
     return {
         "job_id": job["job_id"],
         "content": job.get("content"),
         "company": job.get("company"),
         "role": job.get("role"),
+        "country": country,
+        "location": job.get("location"),
+        # What a recruiter in that country expects; null until the country is known.
+        "country_guide": country_guide(country).model_dump() if country else None,
         "job_keywords": job.get("job_keywords"),
+        "source_url": job.get("source_url"),
+        # ISO 639-1 code of the posting's language, and its English version if stored.
+        "language": job.get("language"),
+        "translation": job.get("translation"),
         "created_at": job.get("created_at"),
     }
+
+
+def fit_from_template_settings(stored: dict[str, Any] | None) -> PageFitSettings | None:
+    """A resume's saved formatting as print settings; None when it has none or it is unusable."""
+    if not stored:
+        return None
+    margins = stored.get("margins") or {}
+    spacing = stored.get("spacing") or {}
+    font = stored.get("fontSize") or {}
+    values = {
+        "template": stored.get("template"),
+        "pageSize": stored.get("pageSize"),
+        "marginTop": margins.get("top"),
+        "marginBottom": margins.get("bottom"),
+        "marginLeft": margins.get("left"),
+        "marginRight": margins.get("right"),
+        "sectionSpacing": spacing.get("section"),
+        "itemSpacing": spacing.get("item"),
+        "lineHeight": spacing.get("lineHeight"),
+        "fontSize": font.get("base"),
+        "headerScale": font.get("headerScale"),
+        "headerFont": font.get("headerFont"),
+        "bodyFont": font.get("bodyFont"),
+        "compactMode": stored.get("compactMode"),
+        "showContactIcons": stored.get("showContactIcons"),
+        "accentColor": stored.get("accentColor"),
+    }
+    try:
+        return PageFitSettings(**{k: v for k, v in values.items() if v is not None})
+    except ValidationError:
+        logger.warning("Stored template settings are not valid print settings")
+        return None
+
+
+async def resume_job(
+    resume: dict[str, Any], job_id: str | None
+) -> dict[str, Any] | None:
+    """The given job, else the one a tailored resume was saved for."""
+    if job_id is None:
+        improvement = await db.get_improvement_by_tailored_resume(resume["resume_id"])
+        job_id = improvement["job_id"] if improvement else None
+    return await db.get_job(job_id) if job_id else None
+
+
+async def default_print_settings(
+    resume: dict[str, Any], job: dict[str, Any] | None
+) -> PageFitSettings:
+    """Print settings when the caller passes none.
+
+    The formatting the user chose in the builder wins. A resume never formatted
+    there prints on the paper size of its job's country (Letter in the US, A4
+    in Germany).
+    """
+    saved = fit_from_template_settings(resume.get("template_settings"))
+    if saved is not None:
+        return saved
+    guide = find_country(job_country(job)) if job else None
+    return PageFitSettings(pageSize=guide.page_size) if guide else PageFitSettings()
+
+
+def country_max_pages(job: dict[str, Any] | None) -> int | None:
+    """The longest a resume written for ``job`` may be; None without a job."""
+    return max_pages_for(job)
+
+
+def tailored_template_settings(
+    source: dict[str, Any], job: dict[str, Any]
+) -> dict[str, Any] | None:
+    """Formatting for a new tailored resume: the source's, on the country's paper size.
+
+    It takes the layout that fits the job's country unless the source already
+    uses another layout the builder offers: a choice the user made stands.
+    """
+    settings_ = copy.deepcopy(source.get("template_settings")) or None
+    guide = find_country(job_country(job))
+    chosen = (settings_ or {}).get("template")
+    if settings_ is not None and chosen not in OFFERED_LAYOUTS:
+        settings_["template"] = recommended_layout(job)
+    if guide is None:
+        return settings_
+    if settings_ is None:
+        settings_ = TemplateSettings().model_dump()
+        settings_["template"] = recommended_layout(job)
+    settings_["pageSize"] = guide.page_size
+    return settings_
 
 
 def keyword_updates(content: str, keywords: JobKeywords) -> dict[str, Any]:
@@ -204,11 +313,29 @@ def keyword_updates(content: str, keywords: JobKeywords) -> dict[str, Any]:
         "job_keywords": keywords.model_dump(),
         "job_keywords_hash": _hash_job_content(content),
     }
-    if keywords.company.strip():
-        updates["company"] = keywords.company.strip()
-    if keywords.role.strip():
-        updates["role"] = keywords.role.strip()
+    for field in JOB_DETAIL_FIELDS:
+        value = getattr(keywords, field).strip()
+        if value:
+            updates[field] = value
     return updates
+
+
+def with_job_details(
+    keywords: JobKeywords, details: dict[str, Any | None]
+) -> JobKeywords:
+    """``keywords`` with its blank company, role, country and location filled from ``details``.
+
+    Title match is scored on ``job_keywords["role"]``, so a role known only as a
+    tool argument or from the stored job has to be copied into the keywords.
+    """
+    filled = {
+        field: value.strip()
+        for field in JOB_DETAIL_FIELDS
+        if not getattr(keywords, field).strip()
+        and isinstance(value := details.get(field), str)
+        and value.strip()
+    }
+    return keywords.model_copy(update=filled) if filled else keywords
 
 
 def diff_paths(a: Any, b: Any, path: str = "") -> list[str]:
@@ -230,11 +357,18 @@ def diff_paths(a: Any, b: Any, path: str = "") -> list[str]:
 
 
 def tailoring_report(
-    original: dict[str, Any], candidate: dict[str, Any]
+    original: dict[str, Any], candidate: dict[str, Any], *, cut: bool = False
 ) -> dict[str, Any]:
-    """Run the same preservation checks as improve/confirm."""
+    """Run the same preservation checks as improve/confirm.
+
+    With ``cut`` the candidate may leave things out (see ``resume_cut``): the
+    source is first cut down to what the candidate kept, by deletion only, and
+    every check then runs against that. The result says what was left out.
+    """
     violations: list[str] = []
     report: dict[str, Any] = {}
+    if cut:
+        original, report["cuts"] = cut_source(original, candidate)
     repaired = ResumeData.model_validate(
         finalize_ai_resume(original, candidate, allow_appended_rows=True)
     ).model_dump()
@@ -261,7 +395,7 @@ def tailoring_report(
 
 def render_failed_message() -> str:
     return (
-        "PDF rendering failed. Make sure the Resume Matcher frontend is running "
+        "PDF rendering failed. Make sure the Resume Story frontend is running "
         f"at {settings.frontend_base_url} and can reach the backend."
     )
 
@@ -294,8 +428,14 @@ async def store_tailored_resume(
     candidate: dict[str, Any],
     title: str | None,
     track_application: bool,
+    applied: bool = True,
 ) -> dict[str, Any]:
-    """Save a validated tailored resume, link it to the job and add a tracker card."""
+    """Save a validated tailored resume, link it to the job and put it on the tracker.
+
+    The job's saved card takes the new resume and moves to Applied; a job with
+    no card gets one there. With ``applied`` false the card stays in Saved: the
+    resume was written before the user decided to send it.
+    """
     source_id = source["resume_id"]
     title = clean_title(title) or clean_title(job.get("role"))
     # The builder's last ATS score, as stored when preview confirmation saves a resume.
@@ -323,6 +463,7 @@ async def store_tailored_resume(
             "processed_data": candidate,
             "processing_status": "ready",
             "title": title,
+            "template_settings": tailored_template_settings(source, job),
         },
         improvements=generate_improvements(job.get("job_keywords") or {}),
         ats_score=ats_record,
@@ -334,11 +475,12 @@ async def store_tailored_resume(
                 job_id=job["job_id"],
                 resume_id=tailored["resume_id"],
                 master_resume_id=source_id,
-                status="applied",
+                status="applied" if applied else "saved",
                 company=job.get("company"),
                 role=title or job.get("role"),
             )
             result["application_id"] = application["application_id"]
+            result["application_status"] = application["status"]
         except Exception as e:  # noqa: BLE001 - tracker is non-critical
             logger.warning("Failed to create tracker application: %s", e)
     return result

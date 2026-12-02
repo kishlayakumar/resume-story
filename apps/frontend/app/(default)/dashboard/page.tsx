@@ -1,8 +1,8 @@
 'use client';
 
 import { SwissGrid } from '@/components/home/swiss-grid';
+import { ApplicationsHome } from '@/components/dashboard/applications-home';
 import { ResumeUploadDialog } from '@/components/dashboard/resume-upload-dialog';
-import { AgentPromptDialog, type AgentTask } from '@/components/agent/agent-prompt-dialog';
 import { useAgentRefresh } from '@/hooks/use-agent-refresh';
 import { MasterResumeChoiceDialog } from '@/components/dashboard/master-resume-choice-dialog';
 import { useState, useEffect, useCallback, useRef } from 'react';
@@ -73,8 +73,47 @@ const STATUS_TONE: Record<ResumeListItem['processing_status'], StatusTone> = {
 // Monogram fills: brand tokens only, each AA with white text (lowest: steel, 5.19:1).
 const MONOGRAM_FILLS = ['bg-primary', 'bg-ink', 'bg-success', 'bg-steel', 'bg-destructive'];
 const FILLER_FILLS = ['bg-panel', 'bg-panel-hover', 'bg-panel-hover', 'bg-panel'];
+// The home layout shown last time, so a reload does not flash the other one while /status loads.
+const HOME_LAYOUT_KEY = 'resume_story_home_layout';
+type HomeLayout = 'agent' | 'classic';
 
+function readHomeLayout(): HomeLayout | null {
+  try {
+    const stored = localStorage.getItem(HOME_LAYOUT_KEY);
+    return stored === 'agent' || stored === 'classic' ? stored : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Agent mode gets the guided applications home (master CV, new application, results).
+ * With the app's own model the classic module grid stays. /status decides; until it
+ * answers, the layout shown last time is used, and the classic grid when there is none.
+ */
 export default function DashboardPage() {
+  const { status, isLoading } = useStatusCache();
+  // `undefined` until the stored layout is read, which happens after the first paint.
+  const [remembered, setRemembered] = useState<HomeLayout | null | undefined>(undefined);
+  useEffect(() => {
+    setRemembered(readHomeLayout());
+  }, []);
+  const known: HomeLayout | null =
+    !isLoading && status ? (status.agent_mode ? 'agent' : 'classic') : null;
+  useEffect(() => {
+    if (!known) return;
+    try {
+      localStorage.setItem(HOME_LAYOUT_KEY, known);
+    } catch {
+      // Storage is a convenience here; the page works without it.
+    }
+  }, [known]);
+  const layout = known ?? remembered;
+  if (layout === undefined) return null;
+  return layout === 'agent' ? <ApplicationsHome /> : <ClassicDashboard />;
+}
+
+function ClassicDashboard() {
   const { t, locale } = useTranslations();
   const [masterResumeId, setMasterResumeId] = useState<string | null>(null);
   const [processingStatus, setProcessingStatus] = useState<ProcessingStatus>('loading');
@@ -90,7 +129,6 @@ export default function DashboardPage() {
   const [isDuplicating, setIsDuplicating] = useState(false);
   const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
   const [isMasterChoiceDialogOpen, setIsMasterChoiceDialogOpen] = useState(false);
-  const [agentTask, setAgentTask] = useState<AgentTask | null>(null);
   // Set by "Delete and re-upload": the next completed upload replaces the deleted default.
   const [reuploadReplacesDefault, setReuploadReplacesDefault] = useState(false);
   const router = useRouter();
@@ -543,11 +581,12 @@ export default function DashboardPage() {
     return Math.abs(hash);
   };
 
-  const atMasterLimit = 1 + otherMasters.length >= MAX_MASTER_RESUMES;
+  // The server's limit (one by default); the constant covers a status that predates it.
+  const maxMasters = systemStatus?.max_master_resumes ?? MAX_MASTER_RESUMES;
+  const atMasterLimit = 1 + otherMasters.length >= maxMasters;
   const showAddTrackTile =
     Boolean(masterResumeId) && !atMasterLimit && (isLlmConfigured || agentMode);
-  const openMasterChoice = () =>
-    agentMode ? setAgentTask('createMaster') : setIsMasterChoiceDialogOpen(true);
+  const openMasterChoice = () => setIsMasterChoiceDialogOpen(true);
   const totalCards =
     1 + otherMasters.length + tailoredResumes.length + 1 + (showAddTrackTile ? 1 : 0);
   const fillerCount = Math.max(0, (5 - (totalCards % 5)) % 5);
@@ -608,7 +647,7 @@ export default function DashboardPage() {
                       className="size-6 text-warning-text group-hover:text-white group-focus-visible/setup:text-white"
                     />
                     <div>
-                      <CardTitle className="text-lg uppercase text-warning-text mb-2 group-hover:text-white group-focus-visible/setup:text-white">
+                      <CardTitle className="text-lg text-warning-text mb-2 group-hover:text-white group-focus-visible/setup:text-white">
                         {t('dashboard.setupRequiredTitle')}
                       </CardTitle>
                       <CardDescription className="text-warning-text text-xs group-hover:text-white group-focus-visible/setup:text-white">
@@ -616,9 +655,7 @@ export default function DashboardPage() {
                       </CardDescription>
                       <div className="flex items-center gap-2 mt-4 text-warning-text group-hover:text-white group-focus-visible/setup:text-white">
                         <Gear aria-hidden="true" className="size-4" />
-                        <span className="font-mono text-xs font-bold uppercase">
-                          {t('nav.goToSettings')}
-                        </span>
+                        <span className="font-mono text-xs font-bold">{t('nav.goToSettings')}</span>
                       </div>
                     </div>
                   </div>
@@ -645,11 +682,10 @@ export default function DashboardPage() {
                     <Plus aria-hidden="true" className="size-6" />
                   </span>
                   <span className="block">
-                    <span className="block font-serif text-xl font-bold uppercase leading-none tracking-tight">
+                    <span className="block font-serif text-xl font-bold leading-none tracking-tight">
                       {t('dashboard.initializeMasterResume')}
                     </span>
                     <span className={cn('mt-2 block font-mono text-sm text-steel', TILE_WHITE)}>
-                      {'// '}
                       {t('dashboard.initializeSequence')}
                     </span>
                   </span>
@@ -824,12 +860,12 @@ export default function DashboardPage() {
                 aria-label={t('dashboard.addMasterTrack')}
                 onClick={openMasterChoice}
               >
-                <span className="flex items-center gap-2 font-serif text-lg font-bold uppercase leading-none tracking-tight">
+                <span className="flex items-center gap-2 font-serif text-lg font-bold leading-none tracking-tight">
                   <Plus aria-hidden="true" className="size-4 shrink-0" />
                   {t('dashboard.addMasterTrack')}
                 </span>
-                <span className={cn('block font-mono text-sm uppercase text-steel', TILE_WHITE)}>
-                  {t('dashboard.masterLimitReached', { max: MAX_MASTER_RESUMES })}
+                <span className={cn('block font-mono text-sm text-steel', TILE_WHITE)}>
+                  {t('dashboard.masterLimitReached', { max: maxMasters })}
                 </span>
               </button>
             </Card>
@@ -875,9 +911,7 @@ export default function DashboardPage() {
                       {title}
                     </Link>
                   </CardTitle>
-                  <CardDescription
-                    className={cn('mt-auto pt-4 uppercase tabular-nums', TILE_WHITE)}
-                  >
+                  <CardDescription className={cn('mt-auto pt-4 tabular-nums', TILE_WHITE)}>
                     {t('dashboard.edited', {
                       date: formatEditedDate(resume.updated_at || resume.created_at),
                     })}
@@ -894,16 +928,14 @@ export default function DashboardPage() {
               <Button
                 type="button"
                 className="size-20"
-                onClick={() => (agentMode ? setAgentTask('tailor') : router.push('/tailor'))}
-                disabled={agentMode ? !masterResumeId || !hasReadyMaster : !isTailorEnabled}
+                onClick={() => router.push('/tailor')}
+                disabled={!isTailorEnabled}
                 aria-label={t('dashboard.createResume')}
                 title={t('dashboard.createResume')}
               >
                 <Plus aria-hidden="true" className="size-8" />
               </Button>
-              <p className="text-xs font-mono mt-4 uppercase text-steel">
-                {t('dashboard.createResume')}
-              </p>
+              <p className="text-xs font-mono mt-4 text-steel">{t('dashboard.createResume')}</p>
             </div>
           </Card>
 
@@ -928,7 +960,6 @@ export default function DashboardPage() {
         </>
       )}
 
-      <AgentPromptDialog task={agentTask} onClose={() => setAgentTask(null)} />
       <MasterResumeChoiceDialog
         open={isMasterChoiceDialogOpen}
         onOpenChange={setIsMasterChoiceDialogOpen}

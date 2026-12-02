@@ -16,8 +16,9 @@ const WIDTH: Record<PageFrameWidth, string> = {
 };
 
 /**
- * The house page frame: background effect on canvas (grey pixel beams unless `effect` says
- * otherwise; `effectIntensity` is `idle` or `active`), 1px ink frame, 8px hard shadow. Server-safe.
+ * The house page container: the content column, centred on the desk, with no frame of
+ * its own (boxes inside carry the structure). The optional background effect is off
+ * unless the user turns it on in Settings; `effect` picks which one. Server-safe.
  */
 export function PageFrame({
   width = 'default',
@@ -37,14 +38,15 @@ export function PageFrame({
   return (
     <div
       className={cn(
-        'relative isolate flex w-full items-start justify-center bg-canvas px-4 py-12 md:px-8',
+        'relative isolate flex w-full items-start justify-center bg-canvas px-4 py-8 md:px-8',
         height === 'screen' ? 'h-dvh overflow-hidden' : 'min-h-screen'
       )}
     >
       <BackgroundEffect effect={effect} intensity={effectIntensity} />
       <div
+        data-page-frame
         className={cn(
-          'flex w-full flex-col border border-ink bg-canvas shadow-sw-lg',
+          'flex w-full flex-col bg-canvas',
           WIDTH[width],
           height === 'screen' && 'max-h-full overflow-hidden',
           className

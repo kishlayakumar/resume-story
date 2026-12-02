@@ -1,0 +1,28 @@
+Resume Story
+Copyright 2026 the Resume Story contributors
+
+This product is a modified version of Resume Matcher
+(https://github.com/srbhr/Resume-Matcher), copyright its authors and
+contributors, used under the Apache License, Version 2.0. A copy of the
+license is in the LICENSE file.
+
+Resume Story keeps Resume Matcher's resume editor, resume templates, PDF
+rendering, ATS scoring, tailoring pipeline, tracker board and MCP server, and
+changes or adds, among other things:
+
+  - the product's name, interface design and navigation;
+  - a career file (source documents and interview questions) from which the
+    master CV is built;
+  - job postings read from a link, language detection and English versions;
+  - conventions per country, applied to tailored resumes and answers;
+  - a fit report of the master CV against a job, before tailoring;
+  - recruiter answers, per application and reusable;
+  - a timeline per application, with employer replies read into board stages;
+  - rejection review and insights across applications;
+  - the agent skill and command-line tools for the above.
+
+Files changed in this fork are recorded, with the date and nature of each
+change, in the git history of this repository.
+
+"Resume Matcher" is the name of the original project and is used here only
+to describe the origin of this work.

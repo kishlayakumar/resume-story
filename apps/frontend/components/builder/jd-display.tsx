@@ -19,7 +19,7 @@ export function JDDisplay({ content }: JDDisplayProps) {
       {/* Header */}
       <div className="flex items-center gap-2 p-4 border-b border-paper bg-paper">
         <FileText aria-hidden="true" className="size-4 text-ink-soft" />
-        <h3 className="font-mono text-sm font-bold uppercase text-ink-soft">
+        <h3 className="font-mono text-sm font-bold text-ink-soft">
           {t('builder.jdMatch.jobDescriptionTitle')}
         </h3>
       </div>

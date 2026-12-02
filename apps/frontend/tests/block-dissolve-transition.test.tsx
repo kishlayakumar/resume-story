@@ -3,7 +3,6 @@ import { useReducedMotion } from 'motion/react';
 import Link from 'next/link';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { BlockDissolveProvider } from '@/components/effects/block-dissolve-provider';
-import Hero from '@/components/home/hero';
 import { EffectsProvider } from '@/lib/context/effects-context';
 import {
   BlockDissolveContext,
@@ -190,7 +189,7 @@ describe('click: the effect is skipped and the link behaves normally', () => {
   }
 
   it('when effects are off', async () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     renderCta();
     expectDefaultNavigation(await tap(link()));
   });
@@ -472,7 +471,7 @@ describe('idle preload', () => {
   });
 
   it('warms nothing when effects are off (the pending idle callback is cancelled)', () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
+    localStorage.setItem('resume_story_effects', 'false');
     renderCta();
     expect(cancelIdle).toHaveBeenCalledWith(7);
     for (const [run] of idle.mock.calls) run(); // even a stale callback does nothing
@@ -497,42 +496,5 @@ describe('idle preload', () => {
     advance(5000);
     expect(idle).not.toHaveBeenCalled();
     expect(prefetch).not.toHaveBeenCalled();
-  });
-});
-
-describe('Hero', () => {
-  function renderHero() {
-    return render(
-      <EffectsProvider>
-        <BlockDissolveProvider>
-          <Hero />
-        </BlockDissolveProvider>
-      </EffectsProvider>
-    );
-  }
-
-  it('runs the effect from the Launch CTA only', async () => {
-    renderHero();
-    const [github, docs, launch] = screen.getAllByRole('link');
-    expect(launch).toHaveAttribute('href', '/dashboard');
-
-    expect(await tap(github)).toBe(false);
-    expect(await tap(docs)).toBe(false);
-    expect(push).not.toHaveBeenCalled();
-    expect(overlay()).toBeNull();
-
-    expect(await tap(launch)).toBe(true);
-    expect(push).not.toHaveBeenCalled(); // Home is covered first
-    expect(phase()).toBe('cover');
-    advance(200);
-    expect(push).toHaveBeenCalledWith('/dashboard');
-  });
-
-  it('still navigates normally when effects are off', async () => {
-    localStorage.setItem('resume_matcher_effects', 'false');
-    renderHero();
-    const launch = screen.getByRole('link', { name: 'home.launchApp' });
-    expect(await tap(launch)).toBe(false);
-    expect(overlay()).toBeNull();
   });
 });

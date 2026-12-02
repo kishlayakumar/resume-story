@@ -24,13 +24,15 @@ interface WritingPanelProps {
   resumeData: ResumeData;
   /** Puts the accepted rewrite into the editor (it then saves like any edit). */
   onApply: (data: ResumeData) => void;
-  /** In agent mode the agent rewrites: the button asks for a prompt instead. */
+  /**
+   * True when the user's agent does the AI work. It runs its writing rounds when it
+   * writes the resume, so there is no rewrite to start from here: only the score.
+   */
   agentMode: boolean;
-  onAgentPrompt: () => void;
 }
 
 /** Writing score for the resume being edited, and the Improve writing action. */
-export function WritingPanel({ resumeData, onApply, agentMode, onAgentPrompt }: WritingPanelProps) {
+export function WritingPanel({ resumeData, onApply, agentMode }: WritingPanelProps) {
   const { t } = useTranslations();
   // Without an AI provider Improve writing is unavailable (unknown status: allow and report errors).
   const statusCache = useOptionalStatusCache();
@@ -75,10 +77,7 @@ export function WritingPanel({ resumeData, onApply, agentMode, onAgentPrompt }: 
   }, [improving]);
 
   const handleImprove = async () => {
-    if (agentMode) {
-      onAgentPrompt();
-      return;
-    }
+    if (agentMode) return;
     setImproving(true);
     setError(null);
     setProposal(null);
@@ -119,24 +118,24 @@ export function WritingPanel({ resumeData, onApply, agentMode, onAgentPrompt }: 
   return (
     <div className="space-y-4">
       <div className="border-2 border-ink bg-white p-4">
-        <h3 className="mb-2 font-mono text-sm font-bold uppercase">
-          {t('builder.writing.aboutTitle')}
-        </h3>
+        <h3 className="mb-2 font-mono text-sm font-bold">{t('builder.writing.aboutTitle')}</h3>
         <p className="text-sm leading-relaxed text-ink-soft">
-          {t('builder.writing.aboutDescription')}
+          {t(agentMode ? 'builder.writing.agentDescription' : 'builder.writing.aboutDescription')}
         </p>
-        <Button
-          className="mt-4"
-          onClick={() => void handleImprove()}
-          disabled={improving || (!agentMode && !canImprove)}
-        >
-          {improving ? (
-            <SpinnerGap className="size-4 animate-spin" aria-hidden="true" />
-          ) : (
-            <PencilSimpleLine className="size-4" aria-hidden="true" />
-          )}
-          {improving ? t('builder.writing.improving') : t('builder.writing.improve')}
-        </Button>
+        {!agentMode && (
+          <Button
+            className="mt-4"
+            onClick={() => void handleImprove()}
+            disabled={improving || !canImprove}
+          >
+            {improving ? (
+              <SpinnerGap className="size-4 animate-spin" aria-hidden="true" />
+            ) : (
+              <PencilSimpleLine className="size-4" aria-hidden="true" />
+            )}
+            {improving ? t('builder.writing.improving') : t('builder.writing.improve')}
+          </Button>
+        )}
         {!agentMode && !canImprove && (
           <p className="mt-2 text-sm text-ink-soft">{t('builder.writing.needsProvider')}</p>
         )}
@@ -159,10 +158,7 @@ export function WritingPanel({ resumeData, onApply, agentMode, onAgentPrompt }: 
           aria-labelledby="writing-proposal-heading"
           className="space-y-3 border-2 border-ink bg-white p-4"
         >
-          <h3
-            id="writing-proposal-heading"
-            className="font-mono text-sm font-bold uppercase tracking-wider"
-          >
+          <h3 id="writing-proposal-heading" className="font-mono text-sm font-bold">
             {t('builder.writing.reviewTitle')}
           </h3>
           {proposal.changes.length === 0 ? (
@@ -171,9 +167,7 @@ export function WritingPanel({ resumeData, onApply, agentMode, onAgentPrompt }: 
             <ul className="space-y-3">
               {proposal.changes.map((change) => (
                 <li key={change.path} className="border border-ink bg-info-tint p-3">
-                  <p className="font-mono text-xs uppercase tracking-wider text-ink-soft">
-                    {where(change.path)}
-                  </p>
+                  <p className="font-mono text-xs text-ink-soft">{where(change.path)}</p>
                   <del className="mt-1 block text-sm text-destructive line-through">
                     {change.before}
                   </del>

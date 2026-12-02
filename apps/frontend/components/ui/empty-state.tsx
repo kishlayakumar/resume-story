@@ -2,7 +2,7 @@ import * as React from 'react';
 import { cn } from '@/lib/utils';
 
 /**
- * Swiss empty state: left-aligned mono label, one line of copy, at most one action.
+ * Empty state: a left-aligned title, one line of copy, at most one action.
  * `framed` marks an empty list slot, a draft-like state where the pack allows dashed borders. Server-safe.
  */
 export function EmptyState({
@@ -22,11 +22,11 @@ export function EmptyState({
     <div
       className={cn(
         'flex flex-col items-start gap-2 text-left',
-        variant === 'framed' ? 'border border-dashed border-steel bg-paper p-6' : 'py-6',
+        variant === 'framed' ? 'rounded-lg border border-dashed border-field bg-paper p-6' : 'py-6',
         className
       )}
     >
-      <p className="font-mono text-xs font-bold uppercase tracking-wider text-ink">{title}</p>
+      <p className="font-sans text-base font-semibold text-ink">{title}</p>
       {description && (
         <p className="max-w-[60ch] text-sm text-ink-soft text-pretty">{description}</p>
       )}

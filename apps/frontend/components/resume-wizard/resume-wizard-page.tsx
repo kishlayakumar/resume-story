@@ -230,8 +230,8 @@ export function ResumeWizardPage() {
           )}
 
           {state.step === 'complete' && createdResumeId ? (
-            <section className="border-2 border-success bg-white p-6 shadow-sw-nested md:p-8">
-              <p className="font-mono text-xs font-bold uppercase tracking-wider text-success">
+            <section className="border-2 border-success bg-white p-6 rounded-lg shadow-sw-nested md:p-8">
+              <p className="font-mono text-xs font-bold text-success">
                 {t('resumeWizard.created.title')}
               </p>
               <p className="mt-3 font-sans text-sm">{t('resumeWizard.created.description')}</p>

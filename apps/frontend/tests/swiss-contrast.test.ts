@@ -97,8 +97,16 @@ describe('Swiss palette contrast (WCAG 2.2 AA)', () => {
     expect(contrast(token('ink'), token('warning'))).toBeGreaterThanOrEqual(4.5);
   });
 
-  it('keeps steel off panel (4.11:1 fails)', () => {
-    expect(contrast(token('steel'), token('panel'))).toBeLessThan(4.5);
+  it('keeps secondary text legible on panel fills too', () => {
+    expect(contrast(token('steel'), token('panel'))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it('keeps hairlines for decoration: a field outline is the stronger field colour', () => {
+    // A hairline alone never marks a control (it is far below 3:1 on purpose).
+    expect(contrast(token('line'), token('white'))).toBeLessThan(3);
+    for (const surface of ['white', 'canvas', 'paper']) {
+      expect(contrast(token('field'), token(surface))).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it('keeps the browser theme colour in sync with canvas', () => {

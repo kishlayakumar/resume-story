@@ -1,4 +1,4 @@
-"""resume-matcher CLI: argument parsing and calls through the MCP tools."""
+"""resume-story CLI: argument parsing and calls through the MCP tools."""
 
 import io
 import json
@@ -85,7 +85,12 @@ class TestParseArguments:
 async def test_help_lists_every_tool() -> None:
     code, out, _ = await cli("--help")
     assert code == 0
-    every_tool = tools.READ_ONLY_TOOLS + tools.ADDITIVE_TOOLS + tools.DESTRUCTIVE_TOOLS
+    every_tool = (
+        tools.READ_ONLY_TOOLS
+        + tools.WEB_TOOLS
+        + tools.ADDITIVE_TOOLS
+        + tools.DESTRUCTIVE_TOOLS
+    )
     listed = {line.split()[0] for line in out.split("Tools:\n", 1)[1].splitlines()}
     assert listed == {fn.__name__ for fn in every_tool}
 

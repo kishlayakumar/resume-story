@@ -32,7 +32,7 @@ function Box({ title, children }: { title: string; children: React.ReactNode }) 
   return (
     <section className="border-2 border-ink bg-white p-4 space-y-3">
       <div className="border-b border-panel-hover pb-2">
-        <h3 className="font-mono text-sm font-bold uppercase tracking-wider">{title}</h3>
+        <h3 className="font-mono text-sm font-bold">{title}</h3>
       </div>
       {children}
     </section>
@@ -88,7 +88,7 @@ export function AtsCheckView({
   return (
     <div className="p-6 space-y-4">
       <div className="flex items-center justify-between gap-4 border-2 border-ink bg-white p-4">
-        <p className="font-mono text-xs uppercase text-steel">
+        <p className="font-mono text-xs text-steel">
           {t('builder.atsCheck.templateLabel', { template: settings.template })}
         </p>
         <Button onClick={run} disabled={!resumeId || running} size="sm">
@@ -122,7 +122,7 @@ export function AtsCheckView({
               ] as const
             ).map(([key, value]) => (
               <div key={key} className="border-2 border-ink bg-white p-4">
-                <p className="font-mono text-xs font-bold uppercase text-steel">
+                <p className="font-mono text-xs font-bold text-steel">
                   {t(`builder.atsCheck.${key}`)}
                 </p>
                 <p className="font-serif text-4xl font-bold">
@@ -132,7 +132,7 @@ export function AtsCheckView({
               </div>
             ))}
           </div>
-          <p className="font-mono text-xs uppercase">
+          <p className="font-mono text-xs">
             {t(`builder.atsCheck.extractability.${report.extractability}`)}
           </p>
 
@@ -183,7 +183,7 @@ export function AtsCheckView({
                   {problemFields.map((field) => (
                     <li key={field.field} className="flex justify-between gap-4 text-xs">
                       <span className="font-mono break-all">{field.field}</span>
-                      <span className="font-mono font-bold uppercase shrink-0">
+                      <span className="font-mono font-bold shrink-0">
                         {t(`builder.atsCheck.fieldStatus.${field.status}`)}
                       </span>
                     </li>
