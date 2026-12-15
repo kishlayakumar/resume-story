@@ -7,8 +7,11 @@ itself, and names the app's folder in every command.
 
 import json
 import re
+import subprocess
 from pathlib import Path
 from typing import Any
+
+import pytest
 
 ROOT = Path(__file__).resolve().parents[4]
 MARKETPLACE = ROOT / ".claude-plugin/marketplace.json"
@@ -64,7 +67,9 @@ def test_every_tool_command_names_the_app_folder() -> None:
 
 def test_the_manual_fetches_the_app_from_the_plugin_s_own_repository() -> None:
     manifest = _json(_plugin_dir() / ".claude-plugin/plugin.json")
-    cloned = re.search(r"git clone (\S+?)(?:\.git)? ~/resume-story", _manual())
+    cloned = re.search(
+        r"git clone --branch \S+ --depth 1 (\S+?)(?:\.git)? ~/resume-story", _manual()
+    )
 
     assert cloned, "the manual no longer says how to fetch the app"
     assert cloned.group(1) == manifest["repository"]
@@ -81,6 +86,64 @@ def test_the_manual_fetches_the_app_from_the_plugin_s_own_repository() -> None:
     ]
     assert looked == sorted(looked)
     assert (ROOT / "apps/backend/app/mcp_server").is_dir()
+
+
+def _pinned_release() -> tuple[str, str]:
+    """The release tag and the commit the manual says it is written for."""
+    pin = re.search(
+        r"written for release `(v[\d.]+)` of the app, commit `([0-9a-f]+)`", _manual()
+    )
+    assert pin, "the manual no longer names the release it fetches"
+    return pin.group(1), pin.group(2)
+
+
+def test_the_manual_fetches_one_release_and_checks_its_commit() -> None:
+    """Code fetched at run time is a fixed release, verified before it runs.
+
+    A clone of the newest code would let whatever is pushed later run on the
+    user's machine; a tag alone can be moved. The commit is what is checked.
+    """
+    manual = _manual()
+    tag, commit = _pinned_release()
+
+    assert len(commit) == 40, "a short hash is not a check"
+    # Every command that fetches or moves the app names this release, and no other.
+    assert re.findall(r"--branch (\S+)", manual) == [tag]
+    assert re.findall(r"origin tag (\S+)", manual) == [tag]
+    assert re.findall(r"checkout --detach (\S+)", manual) == [tag]
+    assert re.findall(r"\b[0-9a-f]{40}\b", manual) == [commit, commit]
+    # The hash is compared before anything from the folder is installed or run.
+    folder = manual[manual.index("## The app folder") : manual.index("## The command")]
+    assert folder.count("rev-parse HEAD") == 2
+    assert f"must print `{commit}`" in folder
+    assert "install and run nothing from the folder" in folder
+    # Nothing fetches the newest code instead.
+    assert "git pull" not in manual and "--branch main" not in manual
+
+
+def test_the_pinned_release_is_that_commit_in_this_checkout() -> None:
+    """Where this checkout has the tag, the commit the manual checks is the tag's."""
+    tag, commit = _pinned_release()
+    try:
+        tagged = subprocess.run(
+            [
+                "git",
+                "-C",
+                str(ROOT),
+                "rev-parse",
+                "--verify",
+                "-q",
+                f"{tag}^{{commit}}",
+            ],
+            capture_output=True,
+            text=True,
+            timeout=10,
+        )
+    except (FileNotFoundError, subprocess.TimeoutExpired):
+        pytest.skip("git is not available")
+    if tagged.returncode != 0:
+        pytest.skip(f"this checkout has no tag {tag}")
+    assert tagged.stdout.strip() == commit
 
 
 def test_the_manual_says_where_the_data_is_and_never_to_delete_it(
@@ -105,7 +168,7 @@ def test_the_manual_says_where_the_data_is_and_never_to_delete_it(
     assert "`get_status` returns the place as `data_dir`" in folder
     assert "Never delete the data folder or that Docker volume" in folder
     # An update happens inside the folder that is there, and nowhere says otherwise.
-    assert "git -C <folder> pull" in folder
+    assert "git -C <folder> checkout --detach" in folder
     assert manual.count("git clone ") == 1
     assert "rm -rf" not in manual
 

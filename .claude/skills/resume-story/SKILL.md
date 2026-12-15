@@ -25,7 +25,7 @@ Work in this order: **set up** (once), **the master CV**, **one application per 
 
 They hold for everything in this file.
 
-- **Say what you will do and wait for a yes** before you fetch the app, install it or start it. In two lines: the app is downloaded from `https://github.com/kishlayakumar/resume-story`, the repository this skill comes from, into the folder they agree to; its Python and Node packages are installed inside that folder, or a Docker image is built from it; two servers are started that only this machine can reach. A request that already asks you to set Resume Story up is that yes.
+- **Say what you will do and wait for a yes** before you fetch the app, install it or start it. In two lines: the app is downloaded from `https://github.com/kishlayakumar/resume-story`, the repository this skill comes from, at the release this file names and checked against its commit, into the folder they agree to; its Python and Node packages are installed inside that folder, or a Docker image is built from it; two servers are started that only this machine can reach. A request that already asks you to set Resume Story up is that yes.
 - **Write in three places only:** the app folder, the data folder, and the one-line file `~/.config/resume-story/home`. The installers (uv, npm, Playwright's Chromium) keep their downloads in their own caches. Change nothing else on the machine: no system service or login item, no shell profile, no global package, and no `sudo`. If a step needs `sudo`, give the user the command to run themselves.
 - **The servers are for this machine alone.** They listen on `127.0.0.1`. Do not bind them to another address or open a port to the network unless the user asks for exactly that.
 - **Whatever you start can be stopped and removed:** see **Stop or remove** at the end of Set up. When the user asks what is running, tell them.
@@ -40,11 +40,16 @@ The app is a folder on the user's machine: a checkout of Resume Story, holding `
 2. the path written in `~/.config/resume-story/home`, when that file exists;
 3. `~/resume-story`.
 
-None of them: ask the user whether Resume Story is already on this machine in another folder. If it is not, ask where it may go (`~/resume-story` unless they name another folder) and fetch it:
+None of them: ask the user whether Resume Story is already on this machine in another folder. If it is not, ask where it may go (`~/resume-story` unless they name another folder) and fetch it.
+
+**This file is written for release `v2.0.0` of the app, commit `0a13a57acea7d3ca1603c9258740340724fb9692`.** Fetch that release, never the newest code, and check that it is that commit before anything from the folder is installed or run:
 
 ```bash
-git clone https://github.com/kishlayakumar/resume-story.git ~/resume-story
+git clone --branch v2.0.0 --depth 1 https://github.com/kishlayakumar/resume-story.git ~/resume-story
+git -C ~/resume-story rev-parse HEAD
 ```
+
+The second line must print `0a13a57acea7d3ca1603c9258740340724fb9692`. If it prints anything else, the release on GitHub is not the one this file was written for: install and run nothing from the folder, and tell the user what it printed.
 
 For any folder other than `~/resume-story`, write its absolute path to `~/.config/resume-story/home`, so the next session finds it. Then go on with **Set up**.
 
@@ -52,7 +57,15 @@ When `~/.resume-story/data` is already there, the user has used Resume Story on 
 
 - **The user's data is outside the app folder.** A new install keeps their master CV, jobs, applications and answers in `~/.resume-story/data`, so they are still there when the app is fetched again or moved. An install that already kept its data in `<folder>/apps/backend/data/` goes on using that folder, and Docker uses the `resume-data` volume. `get_status` returns the place as `data_dir`. Postings saved as files and exported documents are in `<folder>/jobs/`. All of it is on disk, so nothing is lost when a session closes or the machine restarts: the next session finds the app folder as above, starts the app if it is stopped, and reads where the user is with `get_status`. Never delete the data folder or that Docker volume on your own, and do not delete `<folder>` to repair or update the app: update it in place, as below. Removing anything is for the user to ask for (**Stop or remove**).
 - **Opened somewhere else.** Your shell may start each command in the folder the user opened you in. A tool command works from anywhere, because it names `<folder>`. Start every other command of this file with `cd <folder> &&`. If your harness asks the user to approve each file outside the folder it was opened in, tell them once that opening you in `<folder>` avoids that.
-- **An app older than this file.** When the command does not know a tool this file names (`resume-story --help` lists them), the app is older than this file. Ask the user, then update it: `git -C <folder> pull`, the install lines of **Set up** again, and start both servers again after stopping the two that run (`lsof -nP -iTCP:<port> -sTCP:LISTEN` shows each). With Docker, `docker compose up -d --build` again.
+- **An app older than this file.** When the command does not know a tool this file names (`resume-story --help` lists them), the app is older than this file. Ask the user, then move the folder to this file's release, in place, and check it as when fetching:
+
+  ```bash
+  git -C <folder> fetch origin tag v2.0.0
+  git -C <folder> checkout --detach v2.0.0
+  git -C <folder> rev-parse HEAD
+  ```
+
+  Do it only when `git -C <folder> status --short` prints nothing: a folder with changes of its own is someone's work on the code, and theirs to update. After the check, run the install lines of **Set up** again, and start both servers again after stopping the two that run (`lsof -nP -iTCP:<port> -sTCP:LISTEN` shows each). With Docker, `docker compose up -d --build` again.
 
 ## The command
 

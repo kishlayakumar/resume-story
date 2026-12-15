@@ -104,6 +104,15 @@ git config core.hooksPath .githooks
 
 See [`.githooks/README.md`](../.githooks/README.md) for details.
 
+## Releasing
+
+The skill never fetches the newest code. It fetches one release and checks its commit before anything is installed ("The app folder" in [`.claude/skills/resume-story/SKILL.md`](../.claude/skills/resume-story/SKILL.md)), so what runs on a user's machine is what was reviewed. When a change to the app is merged:
+
+1. Tag the merge commit and push the tag: `git tag -a v2.1.0 <commit> -m "Resume Story v2.1.0"`, then `git push origin v2.1.0`. A pushed tag is never moved or reused.
+2. In a pull request, put the new tag and the full commit hash in `SKILL.md`, everywhere the old ones are. `apps/backend/tests/unit/test_plugin_package.py` fails when they disagree with each other, or with the tag in your checkout.
+
+A change to the skill alone needs no release: the skill is installed from `main`.
+
 ## What helps most
 
 Pull requests and issues are welcome.
